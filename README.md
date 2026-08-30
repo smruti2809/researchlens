@@ -8,7 +8,7 @@ and trend/contradiction analysis.
 - Smruti Desai — Data Ingestion & Structured Paper Understanding
 - Anushka Pawar — RAG Generation & Automated Gap Discovery
 - Diya Singh — Embeddings, Vector DB & Multi-Paper Comparison
-- Aditiya Nirantar — Frontend, Integration & Trend/Contradiction Analysis
+- Aditya Nirantar — Frontend, Integration & Trend/Contradiction Analysis
 
 ## Repo layout
 
