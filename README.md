@@ -6,8 +6,8 @@ and trend/contradiction analysis.
 
 **Team**
 - Smruti Desai — Data Ingestion & Structured Paper Understanding
-- Diya Singh — Embeddings, Vector DB & Multi-Paper Comparison
 - Anushka Pawar — RAG Generation & Automated Gap Discovery
+- Diya Singh — Embeddings, Vector DB & Multi-Paper Comparison
 - Adiya Nirantar — Frontend, Integration & Trend/Contradiction Analysis
 
 ## Repo layout
