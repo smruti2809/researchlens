@@ -7,7 +7,8 @@ anthropic==0.34.2             # LLM calls for structured extraction / generation
 
 # Diya's layer (installed when she starts, not required for Smruti's part alone)
 sentence-transformers==3.0.1
-chromadb==0.5.5
+chromadb==0.5.4
+chroma-hnswlib==0.7.5
 
 # Anushka's / shared
 pydantic==2.9.2
