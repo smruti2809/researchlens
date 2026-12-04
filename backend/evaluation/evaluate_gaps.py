@@ -1,0 +1,137 @@
+"""
+[Member 2] Evaluate gap discovery against the frequency baseline.
+
+Runs four variants on the same records and reference labels:
+
+    1. baseline        - Review-1 frequency counting (method x dataset)
+    2. graph           - graph + double thresholds, no normalisation, no evidence
+    3. graph+norm      - + semantic concept normalisation
+    4. full            - + evidence-based ranking (the ResearchLens method)
+
+and reports precision, recall, F1 and precision@k for each.
+
+Usage (from backend/):
+    python -m evaluation.evaluate_gaps
+    python -m evaluation.evaluate_gaps --records my_records.json --labels my_labels.json --k 5
+    python -m evaluation.evaluate_gaps --semantic   # use Sentence Transformers
+
+Records file: {"records": [{"paper_id": ..., "fields": {...}}]}  (paper_store format)
+Labels file:  {"gaps": [["concept A", "concept B"], ...]}       (manually labelled)
+"""
+from __future__ import annotations
+
+import argparse
+import json
+from pathlib import Path
+
+from services import gap_discovery as gd
+from services import vocab
+
+HERE = Path(__file__).resolve().parent
+
+
+def _key(name: str) -> str:
+    for field in ("methods", "datasets", "tasks"):
+        canon = vocab.canonical(field, name)
+        if canon:
+            return canon.lower()
+    return vocab.simple_key(name)
+
+
+def pair(a: str, b: str) -> frozenset:
+    return frozenset({_key(a), _key(b)})
+
+
+def raw_pair(a: str, b: str) -> frozenset:
+    """Exact lower-case strings: the baseline has no alias knowledge."""
+    return frozenset({a.strip().lower(), b.strip().lower()})
+
+
+def scores(predicted: list[frozenset], gold: set[frozenset], k: int) -> dict:
+    unique = list(dict.fromkeys(predicted))
+    hits = [p for p in unique if p in gold]
+    precision = len(hits) / len(unique) if unique else 0.0
+    recall = len(set(hits)) / len(gold) if gold else 0.0
+    f1 = 2 * precision * recall / (precision + recall) if precision + recall else 0.0
+    top = unique[:k]
+    p_at_k = sum(1 for p in top if p in gold) / len(top) if top else 0.0
+    return {"predicted": len(unique), "correct": len(set(hits)), "precision": round(precision, 3),
+            "recall": round(recall, 3), "f1": round(f1, 3), f"precision@{k}": round(p_at_k, 3)}
+
+
+def _no_alias_mapping(records):
+    """Normalisation switched off: every raw string is its own concept."""
+    mapping = {}
+    for rec in records:
+        for field in gd.CONCEPT_FIELDS:
+            for term in rec["fields"].get(field, []):
+                mapping[(field, term)] = term.strip()
+    return mapping
+
+
+def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None) -> dict:
+    gold = {pair(a, b) for a, b in gold_pairs}
+    gold_raw = {raw_pair(a, b) for a, b in gold_pairs}
+    results = {}
+
+    # 1. Baseline: rank by lowest count first, as Review-1 did.
+    flagged = gd.frequency_baseline(records, threshold=1)
+    results["1_baseline"] = scores([raw_pair(g["method"], g["dataset"]) for g in flagged], gold_raw, k)
+
+    config = gd.GapConfig(top_k=1000)
+
+    # 2. Graph + thresholds without normalisation or evidence (rank by novelty only).
+    mapping = _no_alias_mapping(records)
+    graph = gd.build_concept_graph(records, mapping, config)
+    alpha, beta = gd.compute_thresholds(graph, config)
+    cands = gd.apply_double_threshold(graph, alpha, beta)["candidates"]
+    cands.sort(key=lambda e: graph.edges[e]["weight"])
+    results["2_graph"] = scores(
+        [raw_pair(graph.nodes[u]["name"], graph.nodes[v]["name"]) for u, v in cands], gold_raw, k
+    )
+
+    # 3. + normalisation (novelty-only ranking).
+    no_evidence = gd.GapConfig(top_k=1000, weights=(1.0, 0.0, 0.0, 0.0))
+    out = gd.find_gaps(records, no_evidence, embed_fn)
+    results["3_graph+norm"] = scores(
+        [pair(g["concept_a"]["name"], g["concept_b"]["name"]) for g in out["candidates"]], gold, k
+    )
+
+    # 4. Full method.
+    out = gd.find_gaps(records, config, embed_fn)
+    results["4_full"] = scores(
+        [pair(g["concept_a"]["name"], g["concept_b"]["name"]) for g in out["candidates"]], gold, k
+    )
+    results["_parameters"] = out["parameters"]
+    return results
+
+
+def main() -> None:
+    parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
+    parser.add_argument("--records", default=HERE / "sample_records.json")
+    parser.add_argument("--labels", default=HERE / "sample_labels.json")
+    parser.add_argument("--k", type=int, default=5)
+    parser.add_argument("--semantic", action="store_true", help="Use Sentence Transformers embeddings.")
+    args = parser.parse_args()
+
+    records = json.loads(Path(args.records).read_text())["records"]
+    labels = json.loads(Path(args.labels).read_text())["gaps"]
+    embed_fn = None
+    if args.semantic:
+        from services.embeddings import embed_texts
+
+        embed_fn = embed_texts
+
+    results = run(records, labels, args.k, embed_fn)
+    params = results.pop("_parameters")
+    print(f"Papers: {len(records)}   Reference gaps: {len(labels)}   "
+          f"alpha={params['alpha']} beta={params['beta']}   semantic={params['semantic_matching']}\n")
+    header = f"{'variant':<15}{'predicted':>10}{'correct':>9}{'precision':>11}{'recall':>8}{'F1':>7}{'P@' + str(args.k):>7}"
+    print(header)
+    print("-" * len(header))
+    for name, s in results.items():
+        print(f"{name:<15}{s['predicted']:>10}{s['correct']:>9}{s['precision']:>11}{s['recall']:>8}{s['f1']:>7}{s[f'precision@{args.k}']:>7}")
+
+
+if __name__ == "__main__":
+    main()

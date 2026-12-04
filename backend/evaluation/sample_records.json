@@ -1,0 +1,19 @@
+{
+  "_note": "SYNTHETIC records for development and testing only. They are not extracted from real papers and are not research findings. Replace with records from your real corpus for the final evaluation.",
+  "records": [
+    {"paper_id": "S01", "fields": {"title": "Synthetic 1", "year": 2018, "methods": ["CNN"], "datasets": ["CIFAR-10"], "tasks": ["Image classification"], "results": ["CNN reaches 91% accuracy on CIFAR-10."], "limitations": [], "future_work": []}},
+    {"paper_id": "S02", "fields": {"title": "Synthetic 2", "year": 2018, "methods": ["Convolutional Neural Network"], "datasets": ["CIFAR-10"], "tasks": ["Image classification"], "results": ["Accuracy of 93%."], "limitations": ["High computational cost on large inputs."], "future_work": []}},
+    {"paper_id": "S03", "fields": {"title": "Synthetic 3", "year": 2019, "methods": ["CNNs"], "datasets": ["ImageNet"], "tasks": ["Image classification"], "results": [], "limitations": [], "future_work": []}},
+    {"paper_id": "S04", "fields": {"title": "Synthetic 4", "year": 2019, "methods": ["CNN"], "datasets": ["CIFAR-10", "ImageNet"], "tasks": ["Image classification"], "results": [], "limitations": [], "future_work": []}},
+    {"paper_id": "S05", "fields": {"title": "Synthetic 5", "year": 2020, "methods": ["CNN"], "datasets": ["ChestX-ray14"], "tasks": ["Medical imaging"], "results": ["CNN gets 88% accuracy on chest X-rays."], "limitations": ["The CNN needs large labelled medical datasets."], "future_work": ["Extending the CNN to other medical imaging modalities."]}},
+    {"paper_id": "S06", "fields": {"title": "Synthetic 6", "year": 2020, "methods": ["LSTM"], "datasets": ["IMDB"], "tasks": ["Sentiment analysis"], "results": [], "limitations": [], "future_work": []}},
+    {"paper_id": "S07", "fields": {"title": "Synthetic 7", "year": 2021, "methods": ["long short-term memory"], "datasets": ["IMDB"], "tasks": ["Sentiment analysis"], "results": [], "limitations": [], "future_work": ["Replacing the LSTM with a Transformer."]}},
+    {"paper_id": "S08", "fields": {"title": "Synthetic 8", "year": 2021, "methods": ["Vision Transformer"], "datasets": ["ImageNet"], "tasks": ["Image classification"], "results": [], "limitations": ["Vision Transformer requires large training data."], "future_work": []}},
+    {"paper_id": "S09", "fields": {"title": "Synthetic 9", "year": 2022, "methods": ["ViT"], "datasets": ["CIFAR-10"], "tasks": ["Image classification"], "results": [], "limitations": ["ViT is too heavy for edge deployment."], "future_work": ["Lightweight ViT for edge deployment."]}},
+    {"paper_id": "S10", "fields": {"title": "Synthetic 10", "year": 2023, "methods": ["Vision Transformer"], "datasets": ["ChestX-ray14"], "tasks": ["Medical imaging"], "results": [], "limitations": ["Vision Transformer has a high memory cost on medical images."], "future_work": ["Efficient Vision Transformer training for medical imaging."]}},
+    {"paper_id": "S11", "fields": {"title": "Synthetic 11", "year": 2023, "methods": ["CNN"], "datasets": ["CIFAR-10"], "tasks": ["Edge deployment"], "results": [], "limitations": [], "future_work": []}},
+    {"paper_id": "S12", "fields": {"title": "Synthetic 12", "year": 2024, "methods": ["RAG"], "datasets": ["Natural Questions"], "tasks": ["Question answering"], "results": [], "limitations": ["RAG answers depend on retrieval quality."], "future_work": []}},
+    {"paper_id": "S13", "fields": {"title": "Synthetic 13", "year": 2024, "methods": ["retrieval-augmented generation"], "datasets": ["TriviaQA"], "tasks": ["Question answering"], "results": [], "limitations": [], "future_work": ["RAG for scientific literature analysis."]}},
+    {"paper_id": "S14", "fields": {"title": "Synthetic 14", "year": 2024, "methods": ["Vision Transformer"], "datasets": ["CIFAR-10"], "tasks": ["Image classification"], "results": [], "limitations": [], "future_work": []}}
+  ]
+}

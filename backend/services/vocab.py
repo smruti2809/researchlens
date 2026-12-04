@@ -1,0 +1,208 @@
+"""
+ResearchLens - shared research vocabulary.
+
+Known methods, datasets, tasks and metrics, each with the alias spellings
+that papers use for them. Used by:
+
+  * structured_extraction.py - to spot concepts in paper text
+  * gap_discovery.py         - as the alias dictionary (step 1 of
+                               semantic concept normalisation)
+  * comparison.py            - to match a method name to papers
+
+Add entries freely: the canonical name is the dict key, the list holds
+every spelling that should map to it (case is handled by the matcher).
+"""
+from __future__ import annotations
+
+import re
+from functools import lru_cache
+
+METHODS: dict[str, list[str]] = {
+    "CNN": ["CNN", "convolutional neural network", "convolutional network", "ConvNet"],
+    "RNN": ["RNN", "recurrent neural network"],
+    "LSTM": ["LSTM", "long short-term memory", "long short term memory"],
+    "GRU": ["GRU", "gated recurrent unit"],
+    "Transformer": ["Transformer", "transformer model", "transformer architecture"],
+    "Vision Transformer": ["Vision Transformer", "ViT"],
+    "BERT": ["BERT"],
+    "RoBERTa": ["RoBERTa"],
+    "GPT": ["GPT", "GPT-2", "GPT-3", "GPT-4"],
+    "T5": ["T5"],
+    "Sentence-BERT": ["Sentence-BERT", "SBERT", "Sentence BERT"],
+    "LLM": ["LLM", "large language model"],
+    "RAG": ["RAG", "retrieval-augmented generation", "retrieval augmented generation"],
+    "GAN": ["GAN", "generative adversarial network"],
+    "VAE": ["VAE", "variational autoencoder"],
+    "Autoencoder": ["autoencoder", "auto-encoder"],
+    "Diffusion model": ["diffusion model", "denoising diffusion"],
+    "GNN": ["GNN", "graph neural network"],
+    "GCN": ["GCN", "graph convolutional network"],
+    "ResNet": ["ResNet", "residual network"],
+    "U-Net": ["U-Net", "UNet"],
+    "YOLO": ["YOLO"],
+    "Faster R-CNN": ["Faster R-CNN", "Faster RCNN"],
+    "MLP": ["MLP", "multilayer perceptron", "multi-layer perceptron"],
+    "SVM": ["SVM", "support vector machine"],
+    "Random Forest": ["random forest"],
+    "Decision Tree": ["decision tree"],
+    "XGBoost": ["XGBoost"],
+    "Logistic Regression": ["logistic regression"],
+    "Naive Bayes": ["naive Bayes", "naïve Bayes"],
+    "k-NN": ["k-NN", "kNN", "k-nearest neighbor", "k-nearest neighbour", "k nearest neighbors"],
+    "Reinforcement Learning": ["reinforcement learning"],
+    "DQN": ["DQN", "deep Q-network", "deep Q network"],
+    "Transfer Learning": ["transfer learning"],
+    "Federated Learning": ["federated learning"],
+    "Knowledge Distillation": ["knowledge distillation"],
+    "Attention mechanism": ["attention mechanism", "self-attention"],
+    "Word2Vec": ["Word2Vec", "word2vec"],
+    "TF-IDF": ["TF-IDF", "TFIDF"],
+    "BM25": ["BM25"],
+    "LoRA": ["LoRA", "low-rank adaptation"],
+    "Quantum ML": ["quantum machine learning", "QML"],
+}
+
+DATASETS: dict[str, list[str]] = {
+    "CIFAR-10": ["CIFAR-10", "CIFAR10"],
+    "CIFAR-100": ["CIFAR-100", "CIFAR100"],
+    "ImageNet": ["ImageNet", "ILSVRC"],
+    "MNIST": ["MNIST"],
+    "Fashion-MNIST": ["Fashion-MNIST", "FashionMNIST"],
+    "MS COCO": ["MS COCO", "MSCOCO", "COCO"],
+    "Pascal VOC": ["Pascal VOC", "PASCAL VOC"],
+    "Cityscapes": ["Cityscapes"],
+    "KITTI": ["KITTI"],
+    "SQuAD": ["SQuAD"],
+    "GLUE": ["GLUE"],
+    "SuperGLUE": ["SuperGLUE"],
+    "Natural Questions": ["Natural Questions"],
+    "TriviaQA": ["TriviaQA"],
+    "HotpotQA": ["HotpotQA"],
+    "MS MARCO": ["MS MARCO", "MSMARCO"],
+    "WikiText-103": ["WikiText-103", "WikiText"],
+    "Penn Treebank": ["Penn Treebank"],
+    "IMDB": ["IMDB"],
+    "SST-2": ["SST-2", "Stanford Sentiment Treebank"],
+    "CoNLL-2003": ["CoNLL-2003", "CoNLL 2003"],
+    "WMT": ["WMT"],
+    "LibriSpeech": ["LibriSpeech"],
+    "ChestX-ray14": ["ChestX-ray14", "ChestX-ray8", "NIH chest X-ray"],
+    "MIMIC-III": ["MIMIC-III", "MIMIC III"],
+    "BraTS": ["BraTS"],
+    "ISIC": ["ISIC"],
+    "UCI": ["UCI repository", "UCI Machine Learning Repository"],
+}
+
+TASKS: dict[str, list[str]] = {
+    "Image classification": ["image classification"],
+    "Object detection": ["object detection"],
+    "Semantic segmentation": ["semantic segmentation", "image segmentation"],
+    "Medical imaging": ["medical imaging", "medical image analysis", "medical image"],
+    "Question answering": ["question answering"],
+    "Machine translation": ["machine translation"],
+    "Text summarization": ["text summarization", "summarisation", "summarization"],
+    "Sentiment analysis": ["sentiment analysis"],
+    "Named entity recognition": ["named entity recognition", "NER"],
+    "Text classification": ["text classification"],
+    "Information retrieval": ["information retrieval", "document retrieval", "passage retrieval"],
+    "Speech recognition": ["speech recognition"],
+    "Recommendation": ["recommender system", "recommendation system"],
+    "Anomaly detection": ["anomaly detection", "intrusion detection"],
+    "Time-series forecasting": ["time series forecasting", "time-series forecasting"],
+    "Edge deployment": ["edge device", "edge deployment", "mobile device", "lightweight hardware", "embedded device"],
+    "Autonomous driving": ["autonomous driving", "self-driving"],
+    "Language modelling": ["language modeling", "language modelling"],
+    "Literature analysis": ["literature review", "research paper analysis", "scientific literature"],
+}
+
+METRICS: dict[str, list[str]] = {
+    "Accuracy": ["accuracy"],
+    "Precision": ["precision"],
+    "Recall": ["recall"],
+    "F1": ["F1", "F1-score", "F-score", "F1 score"],
+    "AUC": ["AUC", "ROC-AUC", "AUROC"],
+    "mAP": ["mAP", "mean average precision"],
+    "IoU": ["IoU", "intersection over union"],
+    "Dice": ["Dice coefficient", "Dice score"],
+    "BLEU": ["BLEU"],
+    "ROUGE": ["ROUGE"],
+    "Exact Match": ["exact match"],
+    "Perplexity": ["perplexity"],
+    "RMSE": ["RMSE", "root mean squared error"],
+    "MAE": ["MAE", "mean absolute error"],
+    "Latency": ["latency", "inference time"],
+}
+
+VOCABULARIES = {
+    "methods": METHODS,
+    "datasets": DATASETS,
+    "tasks": TASKS,
+    "metrics": METRICS,
+}
+
+# Concept "type" used in the gap graph, per record field.
+FIELD_TYPES = {"methods": "method", "datasets": "dataset", "tasks": "task", "metrics": "metric"}
+
+
+def simple_key(term: str) -> str:
+    """Lower-case, strip punctuation at the ends, collapse whitespace,
+    drop a trailing plural 's' (CNNs -> cnn)."""
+    key = re.sub(r"\s+", " ", term.strip().lower())
+    key = key.strip(" .,;:()[]\"'")
+    if len(key) > 3 and key.endswith("s") and not key.endswith("ss"):
+        key = key[:-1]
+    return key
+
+
+@lru_cache(maxsize=None)
+def alias_index(field: str) -> dict[str, str]:
+    """simple_key(alias) -> canonical name, for one field."""
+    index: dict[str, str] = {}
+    for canonical, aliases in VOCABULARIES.get(field, {}).items():
+        index[simple_key(canonical)] = canonical
+        for alias in aliases:
+            index[simple_key(alias)] = canonical
+    return index
+
+
+def canonical(field: str, term: str) -> str | None:
+    """Canonical vocabulary name for a term, or None if it is not known."""
+    return alias_index(field).get(simple_key(term))
+
+
+def _pattern(alias: str) -> re.Pattern:
+    # Short acronyms (CNN, ViT, NER) must match case-sensitively, otherwise
+    # "ner" inside "inner" or "rag" inside "ragged" would match.
+    flags = 0 if len(alias) <= 5 else re.IGNORECASE
+    return re.compile(r"(?<![A-Za-z0-9])" + re.escape(alias) + r"s?(?![A-Za-z0-9])", flags)
+
+
+@lru_cache(maxsize=None)
+def _compiled(field: str) -> list[tuple[str, re.Pattern]]:
+    out = []
+    for canonical_name, aliases in VOCABULARIES.get(field, {}).items():
+        for alias in sorted(set(aliases + [canonical_name]), key=len, reverse=True):
+            out.append((canonical_name, _pattern(alias)))
+    return out
+
+
+def find_terms(field: str, text: str) -> list[tuple[str, int]]:
+    """Every known concept of `field` found in `text`, as
+    (canonical name, character offset of first match), in order of offset."""
+    found: dict[str, int] = {}
+    for canonical_name, pattern in _compiled(field):
+        match = pattern.search(text)
+        if match and (canonical_name not in found or match.start() < found[canonical_name]):
+            found[canonical_name] = match.start()
+    return sorted(found.items(), key=lambda item: item[1])
+
+
+def mentions(term: str, text: str, field: str | None = None) -> bool:
+    """True if `text` mentions `term` or any known alias of it."""
+    aliases = [term]
+    for fld in ([field] if field else VOCABULARIES):
+        canon = canonical(fld, term)
+        if canon:
+            aliases += VOCABULARIES[fld][canon] + [canon]
+            break
+    return any(_pattern(alias).search(text) for alias in set(aliases))
