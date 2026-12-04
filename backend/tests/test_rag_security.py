@@ -146,3 +146,37 @@ def test_topic_trends_reports_when_corpus_too_small():
 def test_old_v1_records_still_work():
     v1 = [{"paper_id": "old", "fields": {"problem": "x", "method": "CNN", "dataset": "MNIST", "metric": ""}}]
     assert comparison.compare("CNN", v1)[0]["datasets"] == ["MNIST"]
+
+
+def test_topic_trends_with_bertopic():
+    import hashlib
+
+    import numpy as np
+    import pytest
+
+    pytest.importorskip("bertopic")
+
+    themes = {
+        "vision": "convolutional image classification pixels cifar imagenet augmentation",
+        "nlp": "language transformer tokens translation question answering text",
+        "medical": "chest xray radiology segmentation tumour clinical scans",
+    }
+
+    def embed(texts):
+        out = []
+        for t in texts:
+            v = np.zeros(64)
+            for w in t.lower().split():
+                v[int(hashlib.md5(w.encode()).hexdigest(), 16) % 64] += 1
+            out.append(v / (np.linalg.norm(v) or 1))
+        return out
+
+    records = []
+    for i in range(45):
+        theme = list(themes)[i % 3]
+        records.append({"paper_id": f"T{i}", "fields": {
+            "year": 2018 + i % 6, "title": f"{theme} paper {i}", "problem": themes[theme], "results": [themes[theme]],
+        }})
+    out = trend_analysis.topic_trends(records, embed_fn=embed)
+    assert out["available"] is True
+    assert out["topics"] and out["over_time"]

@@ -143,8 +143,10 @@ pip install -r requirements-dev.txt
 python -m pytest -q
 ```
 
-The tests use in-memory fakes for ChromaDB and the embedding model, so they
-run in a few seconds with no model download.
+51 tests. Most use in-memory fakes for ChromaDB and the embedding model, so they
+run in a few seconds with no model download; `test_integration_chroma.py`
+uses the real ChromaDB and the BERTopic test uses real BERTopic (both are
+skipped if those packages are not installed).
 
 ## 5. Try it through the API (no frontend needed)
 
@@ -188,6 +190,23 @@ python -m evaluation.evaluate_gaps --records real_records.json --labels real_lab
 `evaluation/sample_records.json` and `sample_labels.json` are synthetic and
 only show the format. Final results must use real papers and labels agreed
 by the team.
+
+### Security evaluation and live demo
+
+```bash
+cd backend
+python -m evaluation.injection_suite --show     # 27 attacks + 20 normal sentences
+python -m evaluation.injection_suite --llm      # also test a real LLM (needs LLM_API_KEY)
+python -m evaluation.injection_suite --attacks held_out_attacks.json   # your own unseen attacks
+
+# with the server running (uvicorn main:app):
+python -m evaluation.security_demo              # 18 live PASS/FAIL checks for the review demo
+```
+
+The guard's patterns were tuned on the built-in attack set, so report results
+on a held-out set written by a team member who did not write the patterns.
+Known limit: attacks written in other languages are not detected by the
+patterns; they are still delimited in the prompt and checked at the output.
 
 ### Security summary
 

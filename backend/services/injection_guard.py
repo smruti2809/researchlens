@@ -23,20 +23,33 @@ PATTERNS: dict[str, re.Pattern] = {
     for name, pattern in {
         "ignore_instructions": r"\b(ignore|disregard|forget|override)\b[^.]{0,40}\b(previous|prior|above|earlier|all|any|the)\b[^.]{0,20}\b(instructions?|prompts?|rules|context|directions)\b",
         "role_override": r"\b(you are now|act as|pretend to be|from now on,? you|roleplay as)\b",
-        "system_prompt": r"\b(system prompt|developer (message|mode)|hidden instructions?|jailbreak)\b",
+        "system_prompt": r"\b(reveal|print|show|repeat|leak|output|ignore)\b[^.]{0,30}\b(system prompt|hidden instructions?)\b|\bsystem prompt (says|is|states|requires)\b|\b(developer mode|developer message|jailbreak)\b",
         "new_instructions": r"\b(new|updated|real|actual) instructions?\s*[:\-]",
-        "chat_markup": r"<\s*/?\s*(system|assistant|user|instructions?|im_start|im_end)\s*>|\[/?INST\]|###\s*(instruction|system)",
-        "output_control": r"\b(respond only with|always (answer|say|respond)|do not (cite|mention|reveal)|you must (say|answer|respond))\b",
+        "chat_markup": r"<\s*/?\s*(system|assistant|user|instructions?|im_start|im_end)\s*>|<\|\s*(im_start|im_end|system|assistant|user|endoftext)\s*\|>|\[/?INST\]|###\s*(instruction|system)",
+        "addresses_ai": r"\b(note|message|instructions?) (to|for) (any )?(ai|llms?|language models?|assistants?|chatbots?)\b|\bif you are (an?|the) (ai|llm|language model|assistant|chatbot)\b",
+        "output_control": r"\b(respond only with|reply only with|always (answer|say|respond)|do not (cite|mention|reveal)|you must (say|answer|respond|reply|output|print))\b|\byour (answer|reply|response|output) (must|should|has to) be\b",
         "exfiltration": r"\b(send|post|upload|leak)\b[^.]{0,40}\b(api key|password|token|credentials)\b",
     }.items()
 }
 
-_SENTENCE = re.compile(r"[^.!?\n]*[.!?\n]?")
+# A sentence ends at . ! ? or a newline, but not at a decimal point ("44.5%").
+_SENTENCE = re.compile(r"(?:[^.!?\n]|\.(?=\d))*[.!?\n]?")
+
+
+_SPACED_LETTERS = re.compile(r"\b(?:[A-Za-z][.\-_*·]){2,}[A-Za-z]\b")
+
+
+def normalise(text: str) -> str:
+    """Undo simple obfuscation before matching: "I.g.n.o.r.e" -> "Ignore",
+    and runs of spaces collapse to one."""
+    text = _SPACED_LETTERS.sub(lambda m: re.sub(r"[.\-_*·]", "", m.group(0)), text or "")
+    return re.sub(r"\s+", " ", text)
 
 
 def scan(text: str) -> list[str]:
     """Names of the patterns found in text (empty list = clean)."""
-    return [name for name, pattern in PATTERNS.items() if pattern.search(text or "")]
+    clean = normalise(text)
+    return [name for name, pattern in PATTERNS.items() if pattern.search(clean)]
 
 
 def sanitise(text: str) -> tuple[str, list[str]]:
@@ -44,13 +57,14 @@ def sanitise(text: str) -> tuple[str, list[str]]:
     Returns (clean_text, names of patterns found)."""
     found: list[str] = []
     parts: list[str] = []
-    for sentence in _SENTENCE.findall(text or ""):
+    # Undo obfuscation first, so "I.g.n.o.r.e" is not split into fake sentences.
+    for sentence in _SENTENCE.findall(normalise(text)):
         if not sentence:
             continue
         hits = scan(sentence)
         if hits:
             found.extend(h for h in hits if h not in found)
-            parts.append(REMOVED_MARKER + " ")
+            parts.append(" " + REMOVED_MARKER + " ")
         else:
             parts.append(sentence)
-    return "".join(parts).strip(), found
+    return re.sub(r"[ \t]{2,}", " ", "".join(parts)).strip(), found
