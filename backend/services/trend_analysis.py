@@ -84,8 +84,12 @@ def trend_signal(records: list[dict]) -> dict[str, float]:
     return {m: round(sum(p) / len(p), 3) for m, p in positions.items()}
 
 
-def topic_trends(records: list[dict], nr_bins: int = 5) -> dict:
-    """BERTopic topics and their frequency over publication years."""
+def topic_trends(records: list[dict], nr_bins: int = 5, embed_fn=None) -> dict:
+    """BERTopic topics and their frequency over publication years.
+
+    Embeddings come from the project's own Sentence Transformer
+    (services.embeddings), so BERTopic does not load a second model.
+    """
     docs, timestamps = [], []
     for rec in records:
         fields = as_record_fields(rec.get("fields"))
@@ -101,9 +105,15 @@ def topic_trends(records: list[dict], nr_bins: int = 5) -> dict:
     except ImportError:
         return {"available": False, "reason": "BERTopic is not installed (pip install bertopic)."}
 
-    model = BERTopic(embedding_model="all-MiniLM-L6-v2", min_topic_size=3, verbose=False)
-    topics, _ = model.fit_transform(docs)
-    over_time = model.topics_over_time(docs, timestamps, nr_bins=nr_bins)
+    import numpy as np
+
+    if embed_fn is None:
+        from services.embeddings import embed_texts as embed_fn
+
+    vectors = np.asarray(embed_fn(docs), dtype=float)
+    model = BERTopic(min_topic_size=3, verbose=False)
+    model.fit_transform(docs, embeddings=vectors)
+    over_time = model.topics_over_time(docs, timestamps, nr_bins=min(nr_bins, len(set(timestamps))))
     info = model.get_topic_info()
     return {
         "available": True,
