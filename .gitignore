@@ -15,6 +15,12 @@ frontend/dist/
 sample_papers/*.pdf
 backend/storage/chroma/
 backend/storage/*.db
+backend/chroma_data/
+
+# User data: paper records, accounts and audit log stay on each machine
+backend/storage/*.json
+backend/storage/*.log
+backend/storage/*.tmp
 
 # OS / editor
 .DS_Store

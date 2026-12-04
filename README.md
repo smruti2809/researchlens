@@ -135,26 +135,68 @@ npm run dev                     # runs at http://localhost:5173
 plug in — `npm create vite` will scaffold the rest of the boilerplate around
 them the first time this is run.)
 
-## 4. What's already implemented vs. stubbed
+## 4. Run the tests
 
-- **Implemented (Smruti's pipeline):** `extraction.py`, `chunking.py`,
-  `structured_extraction.py`, `api/upload.py` — you can upload a real PDF today
-  and get back chunks + structured fields (problem/method/dataset at minimum).
-- **Stubbed (everyone else):** files exist with the right function signatures
-  from the implementation plan and raise `NotImplementedError` or return
-  hardcoded placeholder data, so nobody is blocked wiring things together.
-  Replace the stub bodies as you build.
+```bash
+cd backend
+pip install -r requirements-dev.txt
+python -m pytest -q
+```
 
-## 5. Day-by-day (see the full 10-day plan for detail)
+The tests use in-memory fakes for ChromaDB and the embedding model, so they
+run in a few seconds with no model download.
 
-1. Repo/env/README done (this). Agree on the structured-field schema as a team.
-2. Smruti: real upload → extract → chunk working on one paper.
-3. Smruti: structured extraction on real papers. Diya: embeddings + indexing.
-4. Diya: multi-paper `search_multi`. Smruti's real `extract_fields()` swaps
-   in for the stub.
-5. Anushka: `find_gaps()` + grounded RAG. Adiya: comparison table UI.
-6. **First full demo**: upload → Q&A → comparison → gap statement → insights.
-7. Bug bash across all four modules.
-8. Tests + UI polish.
-9. Docs + viva prep.
-10. Final rehearsal, freeze scope.
+## 5. Try it through the API (no frontend needed)
+
+1. Set `JWT_SECRET` in `.env` (see `.env.example`), then run `uvicorn main:app --reload`.
+2. Open `http://localhost:8000/docs`.
+3. `POST /auth/register` with a username and password (8+ characters).
+4. Click **Authorize** and log in with the same details.
+5. `POST /upload` a PDF, then try `POST /query`, `GET /gaps`,
+   `GET /gaps/baseline`, `GET /compare?method=CNN`, `GET /trends`.
+
+Papers uploaded before v2 have no owner and are hidden: upload them again.
+
+## 6. What v2 adds (three-member split)
+
+| Member | Area | Main files |
+| --- | --- | --- |
+| 1 | Data & security: upload hardening, structured extraction v2 (lists, evidence, year), JWT login, per-user isolation, delete, audit log, rate limits | `api/auth.py`, `api/upload.py`, `services/auth.py`, `upload_guard.py`, `structured_extraction.py`, `paper_store.py`, `vector_store.py`, `audit.py`, `rate_limit.py` |
+| 2 | Gap discovery: semantic normalisation, concept graph, double thresholds, evidence ranking, frequency baseline, evaluation | `services/gap_discovery.py`, `services/vocab.py`, `evaluation/` |
+| 3 | RAG & trends: prompt-injection defence, citation validation, comparison, trends, contradictions | `services/generation.py`, `injection_guard.py`, `prompts.py`, `comparison.py`, `trend_analysis.py`, `api/query.py` |
+
+### Endpoints
+
+| Endpoint | What it does |
+| --- | --- |
+| `POST /auth/register`, `POST /auth/login`, `GET /auth/me`, `GET /auth/activity` | Accounts, tokens, your audit events |
+| `POST /upload`, `GET /papers`, `GET/DELETE /papers/{id}` | Your papers |
+| `POST /search` | Semantic search over your papers |
+| `POST /query` | Citation-grounded answer with `[S#]` sources and a security report |
+| `GET /gaps`, `GET /gaps/baseline` | Improved gap discovery and the Review-1 baseline |
+| `GET /compare`, `GET /compare/all` | Cross-paper comparison |
+| `GET /trends`, `GET /contradictions` | Methods over time, BERTopic topics (`?topics=true`), conflicting results |
+
+### Evaluate gap discovery
+
+```bash
+cd backend
+python -m evaluation.evaluate_gaps                 # synthetic sample data
+python -m evaluation.evaluate_gaps --records real_records.json --labels real_labels.json --semantic
+```
+
+`evaluation/sample_records.json` and `sample_labels.json` are synthetic and
+only show the format. Final results must use real papers and labels agreed
+by the team.
+
+### Security summary
+
+- Uploads: PDF signature check, size and page limits, extraction timeout,
+  encrypted PDFs refused, safe filenames, processed in memory.
+- Accounts: PBKDF2-hashed passwords, expiring JWTs, login rate limit,
+  identical errors for unknown user and wrong password.
+- Isolation: every paper record and vector carries `owner_id`; every read filters on it.
+- RAG: injected instructions removed from retrieved text, sources delimited
+  in the prompt, invented citations stripped, uncited answers flagged.
+- Audit log of uploads, queries, logins and deletes, with no paper text,
+  questions or passwords.
