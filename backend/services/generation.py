@@ -39,10 +39,13 @@ _STOPWORDS = set(
 )
 
 
-def build_sources(retrieved_chunks: list[dict]) -> list[dict]:
+def build_sources(retrieved_chunks: list[dict], sanitise: bool = True) -> list[dict]:
     sources = []
     for i, chunk in enumerate(retrieved_chunks, start=1):
-        clean, flags = injection_guard.sanitise(chunk.get("text", ""))
+        if sanitise:
+            clean, flags = injection_guard.sanitise(chunk.get("text", ""))
+        else:
+            clean, flags = chunk.get("text", ""), []
         sources.append({
             "ref": f"S{i}",
             "chunk_id": chunk.get("chunk_id"),
@@ -85,7 +88,8 @@ def extractive_answer(question: str, sources: list[dict], max_sentences: int = 3
     scored = []
     for source in sources:
         for sentence in split_sentences(source["text"]):
-            if injection_guard.REMOVED_MARKER in sentence:
+            sentence = sentence.replace(injection_guard.REMOVED_MARKER, "").strip()
+            if len(sentence) < 15:
                 continue
             overlap = len(q_words & _content_words(sentence))
             if overlap:
@@ -109,8 +113,15 @@ def validate_citations(answer: str, sources: list[dict]) -> tuple[str, list[str]
     return re.sub(r"\s{2,}", " ", cleaned).strip(), list(dict.fromkeys(valid)), list(dict.fromkeys(invalid))
 
 
-def generate_answer(question: str, retrieved_chunks: list[dict], llm_call: LLMCall | None = None) -> dict:
-    sources = build_sources(retrieved_chunks)
+def generate_answer(
+    question: str,
+    retrieved_chunks: list[dict],
+    llm_call: LLMCall | None = None,
+    sanitise: bool = True,
+) -> dict:
+    """sanitise=False switches the input guard off - only for the
+    evaluation script, which measures the defence with and without it."""
+    sources = build_sources(retrieved_chunks, sanitise)
     patterns = sorted({p for s in sources for p in s["injection_flags"]})
     security = {
         "chunks_sanitised": sum(1 for s in sources if s["injection_flags"]),

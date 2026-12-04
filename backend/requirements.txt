@@ -9,12 +9,13 @@ anthropic==0.34.2             # optional: LLM extraction / answers when LLM_API_
 sentence-transformers==3.0.1
 chromadb==0.5.4
 chroma-hnswlib==0.7.5
+posthog<6                     # chromadb 0.5 breaks with posthog 6+ (noisy telemetry errors)
 
 pydantic==2.9.2
 
 # Gap discovery (Member 2)
 networkx>=3.2
-numpy>=1.26
+numpy>=1.26,<2              # chromadb 0.5.x does not support NumPy 2
 
 # Authentication (Member 1)
 PyJWT>=2.8
