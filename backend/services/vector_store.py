@@ -1,240 +1,93 @@
 """
 ResearchLens - ChromaDB Vector Store
 
-Stores paper chunks and their embeddings.
+Stores paper chunks and their embeddings. Every chunk carries paper_id and
+owner_id metadata, and every search filters on owner_id, so a user's search
+can only ever return their own papers' chunks.
 
-Each chunk contains:
-
-    chunk_id
-    paper_id
-    text
-    metadata
-
-Supports:
-
-    index_chunks()
-    search()
-    search_multi()
+The Chroma client is created on first use (not at import time).
 """
 
 from __future__ import annotations
 
-import chromadb
-
+from services import settings
 from services.embeddings import embed_query
-
-
-# ---------------------------------------------------------
-# Chroma configuration
-# ---------------------------------------------------------
-
-CHROMA_PATH = "./chroma_data"
 
 COLLECTION_NAME = "research_papers"
 
-
-# ---------------------------------------------------------
-# Persistent Chroma client
-# ---------------------------------------------------------
-
-_client = chromadb.PersistentClient(
-    path=CHROMA_PATH
-)
+_collection = None
 
 
-# ---------------------------------------------------------
-# Collection
-# ---------------------------------------------------------
+def _get_collection():
+    global _collection
+    if _collection is None:
+        import chromadb
 
-_collection = _client.get_or_create_collection(
-    name=COLLECTION_NAME,
+        client = chromadb.PersistentClient(path=str(settings.chroma_dir()))
+        _collection = client.get_or_create_collection(
+            name=COLLECTION_NAME,
+            metadata={"hnsw:space": "cosine"},
+        )
+    return _collection
 
-    metadata={
-        "hnsw:space": "cosine"
-    },
-)
 
-
-# ---------------------------------------------------------
-# Index chunks
-# ---------------------------------------------------------
-
-def index_chunks(
-    chunks: list,
-    embeddings: list[list[float]],
-) -> None:
-
-    """
-    Add chunks and their embeddings to ChromaDB.
-    """
-
+def index_chunks(chunks: list, embeddings: list[list[float]], owner_id: str) -> None:
+    """Add chunks and their embeddings to ChromaDB, tagged with owner_id."""
     if not chunks:
         return
-
     if len(chunks) != len(embeddings):
-        raise ValueError(
-            "Number of chunks and embeddings must match."
-        )
-
-    ids = [
-        chunk.chunk_id
-        for chunk in chunks
-    ]
-
-    documents = [
-        chunk.text
-        for chunk in chunks
-    ]
+        raise ValueError("Number of chunks and embeddings must match.")
 
     metadatas = []
-
     for chunk in chunks:
-
-        metadata = {
-            "paper_id": chunk.paper_id,
-            "order": chunk.order,
-        }
-
-        # Include any additional metadata
-        # while keeping Chroma-compatible values.
+        metadata = {"paper_id": chunk.paper_id, "order": chunk.order, "owner_id": owner_id}
         for key, value in chunk.metadata.items():
-
-            if key not in metadata:
-
-                if isinstance(
-                    value,
-                    (str, int, float, bool)
-                ):
-                    metadata[key] = value
-
+            if key not in metadata and isinstance(value, (str, int, float, bool)):
+                metadata[key] = value
         metadatas.append(metadata)
 
-    _collection.upsert(
-        ids=ids,
+    _get_collection().upsert(
+        ids=[chunk.chunk_id for chunk in chunks],
         embeddings=embeddings,
-        documents=documents,
+        documents=[chunk.text for chunk in chunks],
         metadatas=metadatas,
     )
 
 
-# ---------------------------------------------------------
-# Single-paper search
-# ---------------------------------------------------------
-
-def search(
-    query: str,
-    paper_id: str,
-    top_k: int = 5,
-) -> list[dict]:
-
-    """
-    Search within one specific paper.
-    """
-
-    query_embedding = embed_query(query)
-
-    results = _collection.query(
-        query_embeddings=[
-            query_embedding
-        ],
-
-        n_results=top_k,
-
-        where={
-            "paper_id": paper_id
-        },
-
-        include=[
-            "documents",
-            "metadatas",
-            "distances",
-        ],
-    )
-
-    return _format_results(results)
+def search(query: str, paper_id: str, owner_id: str, top_k: int = 5) -> list[dict]:
+    """Search within one of the owner's papers."""
+    return search_multi(query, [paper_id], owner_id, top_k)
 
 
-# ---------------------------------------------------------
-# Multi-paper search
-# ---------------------------------------------------------
-
-def search_multi(
-    query: str,
-    paper_ids: list[str],
-    top_k: int = 5,
-) -> list[dict]:
-
-    """
-    Search across multiple papers.
-    """
-
+def search_multi(query: str, paper_ids: list[str], owner_id: str, top_k: int = 5) -> list[dict]:
+    """Search across several of the owner's papers."""
     if not paper_ids:
         return []
-
-    query_embedding = embed_query(query)
-
-    results = _collection.query(
-        query_embeddings=[
-            query_embedding
-        ],
-
+    results = _get_collection().query(
+        query_embeddings=[embed_query(query)],
         n_results=top_k,
-
-        where={
-            "paper_id": {
-                "$in": paper_ids
-            }
-        },
-
-        include=[
-            "documents",
-            "metadatas",
-            "distances",
-        ],
+        where={"$and": [{"owner_id": owner_id}, {"paper_id": {"$in": list(paper_ids)}}]},
+        include=["documents", "metadatas", "distances"],
     )
-
     return _format_results(results)
 
 
-# ---------------------------------------------------------
-# Format Chroma response
-# ---------------------------------------------------------
+def delete_paper(paper_id: str, owner_id: str) -> None:
+    """Remove all of a paper's chunks (only if they belong to owner_id)."""
+    _get_collection().delete(where={"$and": [{"owner_id": owner_id}, {"paper_id": paper_id}]})
 
-def _format_results(
-    results: dict,
-) -> list[dict]:
 
-    formatted = []
-
+def _format_results(results: dict) -> list[dict]:
     ids = results.get("ids", [[]])[0]
-
-    documents = results.get(
-        "documents",
-        [[]],
-    )[0]
-
-    metadatas = results.get(
-        "metadatas",
-        [[]],
-    )[0]
-
-    distances = results.get(
-        "distances",
-        [[]],
-    )[0]
-
-    for i in range(len(ids)):
-
-        formatted.append(
-            {
-                "chunk_id": ids[i],
-
-                "text": documents[i],
-
-                "metadata": metadatas[i],
-
-                "distance": distances[i],
-            }
-        )
-
-    return formatted
+    documents = results.get("documents", [[]])[0]
+    metadatas = results.get("metadatas", [[]])[0]
+    distances = results.get("distances", [[]])[0]
+    return [
+        {
+            "chunk_id": ids[i],
+            "text": documents[i],
+            "metadata": metadatas[i],
+            "distance": distances[i],
+        }
+        for i in range(len(ids))
+    ]

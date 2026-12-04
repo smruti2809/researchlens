@@ -1,0 +1,130 @@
+"""[Member 2] Gap-discovery algorithm."""
+from __future__ import annotations
+
+import json
+from pathlib import Path
+
+import numpy as np
+import pytest
+
+from services import gap_discovery as gd
+
+SAMPLE = json.loads((Path(__file__).resolve().parent.parent / "evaluation" / "sample_records.json").read_text())["records"]
+
+
+def rec(pid, methods=(), datasets=(), tasks=(), limitations=(), future=(), year=None):
+    return {"paper_id": pid, "fields": {
+        "methods": list(methods), "datasets": list(datasets), "tasks": list(tasks),
+        "limitations": list(limitations), "future_work": list(future), "year": year,
+    }}
+
+
+def toy_embedder(texts):
+    """Deterministic fake embeddings: strings sharing letters point the
+    same way. Good enough to test the merge rules."""
+    vecs = []
+    for t in texts:
+        v = np.zeros(64)
+        for ch in t.lower():
+            v[ord(ch) % 64] += 1
+        vecs.append((v / (np.linalg.norm(v) or 1)).tolist())
+    return vecs
+
+
+# --- B. Normalisation -------------------------------------------------------------
+
+def test_aliases_merge_cnn_variants_but_not_vit():
+    records = [rec("1", ["CNN"]), rec("2", ["Convolutional Neural Network"]), rec("3", ["convolutional network"]), rec("4", ["Vision Transformer"])]
+    mapping, merges = gd.normalise_concepts(records)
+    assert mapping[("methods", "Convolutional Neural Network")] == "CNN"
+    assert mapping[("methods", "convolutional network")] == "CNN"
+    assert mapping[("methods", "Vision Transformer")] == "Vision Transformer"
+    assert any(m["from"] == "Convolutional Neural Network" for m in merges)
+
+
+def test_version_numbers_never_merge_even_if_embeddings_agree():
+    records = [rec("1", datasets=["CIFAR-10"]), rec("2", datasets=["CIFAR-100"])]
+    mapping, _ = gd.normalise_concepts(records, embed_fn=toy_embedder, similarity_threshold=0.5)
+    assert mapping[("datasets", "CIFAR-10")] != mapping[("datasets", "CIFAR-100")]
+
+
+def test_known_different_concepts_never_merge():
+    assert gd.validate_merge("methods", "CNN", "ViT") is False
+    assert gd.validate_merge("methods", "ResNet-50", "ResNet-101") is False
+    assert gd.validate_merge("methods", "my lightweight cnn", "my light-weight cnn") is True
+
+
+def test_embedding_merges_unknown_spellings():
+    records = [rec("1", ["Graph Attention Net"]), rec("2", ["graph attention nets"]), rec("3", ["Graph attention network"])]
+    mapping, merges = gd.normalise_concepts(records, embed_fn=toy_embedder, similarity_threshold=0.9)
+    assert len({mapping[("methods", t)] for t in ["Graph Attention Net", "graph attention nets", "Graph attention network"]}) == 1
+
+
+# --- C. Graph -------------------------------------------------------------------
+
+def test_graph_weights_are_document_fractions():
+    records = [rec("1", ["CNN"], ["CIFAR-10"]), rec("2", ["CNN"], ["CIFAR-10"]), rec("3", ["CNN"], ["ImageNet"]), rec("4", ["SVM"], ["MNIST"])]
+    mapping, _ = gd.normalise_concepts(records)
+    graph = gd.build_concept_graph(records, mapping)
+    assert graph.edges["method:CNN", "dataset:CIFAR-10"]["weight"] == pytest.approx(0.5)
+    assert graph.edges["method:CNN", "dataset:ImageNet"]["weight"] == pytest.approx(0.25)
+    assert graph.nodes["method:CNN"]["papers"] == {"1", "2", "3"}
+
+
+# --- D. Thresholds -----------------------------------------------------------------
+
+def test_double_threshold_band():
+    records = [rec(str(i), ["CNN"], ["CIFAR-10"]) for i in range(8)] + [
+        rec("8", ["CNN", "LSTM"], ["ImageNet"]), rec("9", ["SVM"], ["MNIST"]),
+    ]
+    mapping, _ = gd.normalise_concepts(records)
+    graph = gd.build_concept_graph(records, mapping)
+    split = gd.apply_double_threshold(graph, alpha=0.1, beta=0.5)
+    pairs = {frozenset(p) for p in split["candidates"]}
+    assert frozenset({"method:CNN", "dataset:ImageNet"}) in pairs       # 0.1: inside
+    assert frozenset({"method:CNN", "dataset:CIFAR-10"}) not in pairs   # 0.9: too common
+    assert split["above_beta"] == 1
+
+
+def test_thresholds_from_corpus_percentiles():
+    result = gd.find_gaps(SAMPLE)
+    p = result["parameters"]
+    assert p["thresholds_from"] == "corpus percentiles"
+    assert 0 < p["alpha"] <= p["beta"] < 1
+
+
+# --- E. Ranking ----------------------------------------------------------------------
+
+def test_evidence_raises_rank():
+    base = [rec(str(i), ["CNN"], ["CIFAR-10"]) for i in range(6)]
+    records = base + [
+        rec("a", ["Vision Transformer"], ["ChestX-ray14"], limitations=["Vision Transformer training is costly."], year=2024),
+        rec("b", ["LSTM"], ["IMDB"], year=2018),
+    ]
+    result = gd.find_gaps(records, gd.GapConfig(alpha=0.05, beta=0.5))
+    top = result["candidates"][0]
+    assert {top["concept_a"]["name"], top["concept_b"]["name"]} == {"Vision Transformer", "ChestX-ray14"}
+    assert top["scores"]["limitations_L"] > 0
+    assert top["evidence"][0]["paper_id"] == "a"
+
+
+def test_scores_are_bounded_and_statement_is_template():
+    result = gd.find_gaps(SAMPLE)
+    assert result["candidates"]
+    for gap in result["candidates"]:
+        for value in gap["scores"].values():
+            assert 0.0 <= value <= 1.0
+        assert gap["statement"].startswith("Potential research gap:")
+
+
+def test_empty_corpus():
+    assert gd.find_gaps([])["candidates"] == []
+
+
+# --- Baseline -----------------------------------------------------------------------
+
+def test_frequency_baseline_counts_exact_strings():
+    records = [rec("1", ["CNN"], ["CIFAR-10"]), rec("2", ["convolutional neural network"], ["CIFAR-10"])]
+    flagged = gd.frequency_baseline(records, threshold=1)
+    # The baseline cannot tell these are the same method - the weakness we fix.
+    assert {g["method"] for g in flagged} == {"cnn", "convolutional neural network"}
