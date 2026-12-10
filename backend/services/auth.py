@@ -7,8 +7,9 @@
 * get_current_user() is a FastAPI dependency: add it to any endpoint to
   require a valid token and get the caller's user_id.
 
-Set JWT_SECRET in .env. Without it, a random secret is generated at start-up,
-which works for local demos but logs everyone out when the server restarts.
+Set JWT_SECRET in .env for deployment. Without it, a random secret is
+generated once and saved to storage/.jwt_secret (gitignored), so logins
+keep working across restarts on the same machine.
 """
 from __future__ import annotations
 
@@ -16,6 +17,7 @@ import hashlib
 import hmac
 import json
 import logging
+import os
 import re
 import secrets
 import threading
@@ -147,11 +149,18 @@ def _secret() -> str:
     if configured:
         return configured
     if _fallback_secret is None:
-        _fallback_secret = secrets.token_urlsafe(48)
-        logger.warning(
-            "JWT_SECRET is not set: using a random secret. "
-            "Tokens will stop working when the server restarts."
-        )
+        path = settings.jwt_secret_file()
+        with _lock:
+            if path.is_file() and path.read_text(encoding="utf-8").strip():
+                _fallback_secret = path.read_text(encoding="utf-8").strip()
+            else:
+                _fallback_secret = secrets.token_urlsafe(48)
+                path.write_text(_fallback_secret, encoding="utf-8")
+                try:
+                    os.chmod(path, 0o600)
+                except OSError:
+                    pass
+                logger.warning("JWT_SECRET is not set: generated one and saved it to %s", path)
     return _fallback_secret
 
 

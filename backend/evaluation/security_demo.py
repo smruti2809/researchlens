@@ -63,6 +63,14 @@ class Demo:
     def upload(self, headers, data: bytes, name: str = "paper.pdf"):
         return self.http.post("/upload", headers=headers, files={"file": (name, data, "application/pdf")})
 
+    @staticmethod
+    def body(r) -> dict:
+        """The JSON body, or an error dict if the server sent something else."""
+        try:
+            return r.json()
+        except ValueError:
+            return {"detail": f"server error {r.status_code} (see the server terminal)"}
+
     def run(self) -> int:
         print("Authentication")
         self.check("No token -> 401", self.http.get("/papers").status_code == 401)
@@ -73,15 +81,19 @@ class Demo:
 
         print("Upload hardening")
         r = self.upload(alice, b"MZ\x90\x00 not really a pdf", "evil.pdf")
-        self.check("Renamed non-PDF refused", r.status_code == 400, r.json().get("detail", ""))
+        self.check("Renamed non-PDF refused", r.status_code == 400, self.body(r).get("detail", ""))
         r = self.upload(alice, b"%PDF-1.7\ngarbage", "broken.pdf")
-        self.check("Corrupt PDF refused", r.status_code == 400, r.json().get("detail", ""))
+        self.check("Corrupt PDF refused", r.status_code == 400, self.body(r).get("detail", ""))
         r = self.upload(alice, make_pdf(PAPER), "../../etc/passwd.pdf")
-        self.check("Path stripped from filename", r.status_code == 200 and r.json()["filename"] == "passwd.pdf")
-        paper = r.json().get("paper_id")
+        self.check("Path stripped from filename", r.status_code == 200 and self.body(r).get("filename") == "passwd.pdf")
+        paper = self.body(r).get("paper_id")
         r = self.upload(alice, make_pdf(INJECTED), "rag.pdf")
-        injected = r.json().get("paper_id")
-        self.check("Valid PDFs accepted", bool(paper and injected))
+        injected = self.body(r).get("paper_id")
+        self.check("Valid PDFs accepted", bool(paper and injected), "" if injected else self.body(r).get("detail", ""))
+        if not (paper and injected):
+            print("\nUploads failed, so the remaining checks cannot run. Fix the server error first.")
+            print(f"\n{self.passed} passed, {self.failed} failed")
+            return 1
 
         print("Per-user isolation")
         self.check("Bob cannot list Alice's papers", paper not in self.http.get("/papers", headers=bob).json())

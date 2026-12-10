@@ -98,7 +98,16 @@ async def upload_paper(file: UploadFile, user: dict = Depends(get_current_user))
     fields = await asyncio.to_thread(structured_extraction.extract_fields, context, clean_text)
 
     # 5. Embed and index, tagged with the owner.
-    chunk_embeddings = await asyncio.to_thread(embeddings.embed_chunks, chunks)
+    try:
+        chunk_embeddings = await asyncio.to_thread(embeddings.embed_chunks, chunks)
+    except Exception as exc:
+        audit.log_event("upload", user_id=user_id, status="error_embedding_model")
+        print(f"Embedding model error: {exc!r}")
+        raise HTTPException(
+            status_code=503,
+            detail="The embedding model could not be loaded. Check the server terminal; "
+                   "the model downloads on first use and needs internet and a writable cache folder.",
+        )
     vector_store.index_chunks(chunks, chunk_embeddings, owner_id=user_id)
 
     # 6. Store the record, tagged with the owner.

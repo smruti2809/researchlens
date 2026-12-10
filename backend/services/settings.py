@@ -12,9 +12,19 @@ from pathlib import Path
 
 from dotenv import load_dotenv
 
-load_dotenv()
-
 BACKEND_DIR = Path(__file__).resolve().parent.parent
+PROJECT_DIR = BACKEND_DIR.parent
+
+# Load .env from fixed places, whatever folder the server is started from:
+# the project root first, then backend/. Real environment variables win.
+for _env_file in (PROJECT_DIR / ".env", BACKEND_DIR / ".env"):
+    if _env_file.is_file():
+        load_dotenv(_env_file, override=False)
+
+# Keep the downloaded embedding model inside the project folder, not the
+# user's home cache (which can be locked by antivirus/OneDrive on Windows).
+# Set before sentence-transformers / huggingface_hub are imported anywhere.
+os.environ.setdefault("HF_HOME", str(PROJECT_DIR / ".hf_cache"))
 
 
 def _int(name: str, default: int) -> int:
@@ -60,7 +70,13 @@ def extraction_timeout_seconds() -> float:
 # --- Authentication --------------------------------------------------------
 
 def jwt_secret() -> str | None:
-    return os.getenv("JWT_SECRET") or None
+    """JWT_SECRET from the environment / .env, if set."""
+    return (os.getenv("JWT_SECRET") or "").strip() or None
+
+
+def jwt_secret_file() -> Path:
+    """Where an auto-generated secret is kept when JWT_SECRET is not set."""
+    return storage_dir() / ".jwt_secret"
 
 
 def jwt_expire_minutes() -> int:

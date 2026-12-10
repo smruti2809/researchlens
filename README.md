@@ -135,7 +135,20 @@ npm run dev                     # runs at http://localhost:5173
 plug in — `npm create vite` will scaffold the rest of the boilerplate around
 them the first time this is run.)
 
-## 4. Run the tests
+## 4. Check your setup
+
+```bash
+cd backend
+python check_setup.py
+```
+
+Checks the Python version (3.10-3.12), packages, `.env`, login secret,
+storage folder, embedding model (downloads it on first run into
+`.hf_cache/` in the project folder) and ChromaDB, and says what to fix.
+`JWT_SECRET` is optional for local use: if it is not set, one is generated
+and saved in `backend/storage/.jwt_secret`.
+
+## 4b. Run the tests
 
 ```bash
 cd backend

@@ -26,3 +26,7 @@ backend/storage/*.tmp
 .DS_Store
 .vscode/
 .idea/
+
+# Downloaded embedding model and auto-generated login secret
+.hf_cache/
+backend/storage/.jwt_secret
