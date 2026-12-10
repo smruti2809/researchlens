@@ -72,9 +72,18 @@ _NAMED_DATASET = re.compile(r"\b([A-Z][A-Za-z0-9\-]{2,30}) (?:dataset|benchmark|
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\[])")
 
 
+# Footnote markers glued to the next sentence by PDF extraction: "7For example", "6 5The".
+_FOOTNOTE_PREFIX = re.compile(r"^(?:\d{1,2}\s+)*\d{1,2}(?=[A-Z][a-z])")
+
+
 def split_sentences(text: str) -> list[str]:
     flat = re.sub(r"\s+", " ", text or "").strip()
-    return [s.strip() for s in _SENTENCE_SPLIT.split(flat) if len(s.strip()) > 15]
+    out = []
+    for sentence in _SENTENCE_SPLIT.split(flat):
+        sentence = _FOOTNOTE_PREFIX.sub("", sentence.strip())
+        if len(sentence) > 15:
+            out.append(sentence)
+    return out
 
 
 def _clip(sentence: str, limit: int = 400) -> str:

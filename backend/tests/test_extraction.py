@@ -99,3 +99,10 @@ def test_citation_detector():
     assert se.has_citation("following Peters et al. (2018a), we")
     assert se.has_citation("as in prior work [3, 7].")
     assert not se.has_citation("BERT achieves 93.2 F1 in 2018 experiments.")
+
+
+def test_footnote_numbers_are_stripped():
+    out = se.split_sentences("Intro text here today. 6 5The final model achieves 97% accuracy. 7For example, it trains fast on TPUs. Results in 2018 were good.")
+    assert "The final model achieves 97% accuracy." in out
+    assert "For example, it trains fast on TPUs." in out
+    assert "Results in 2018 were good." in out
