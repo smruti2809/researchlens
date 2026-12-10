@@ -101,7 +101,7 @@ def test_evidence_raises_rank():
         rec("a", ["Vision Transformer"], ["ChestX-ray14"], limitations=["Vision Transformer training is costly."], year=2024),
         rec("b", ["LSTM"], ["IMDB"], year=2018),
     ]
-    result = gd.find_gaps(records, gd.GapConfig(alpha=0.05, beta=0.5))
+    result = gd.find_gaps(records, gd.GapConfig(alpha=0.05, beta=0.5, min_concept_papers=1))
     top = result["candidates"][0]
     assert {top["concept_a"]["name"], top["concept_b"]["name"]} == {"Vision Transformer", "ChestX-ray14"}
     assert top["scores"]["limitations_L"] > 0
@@ -143,3 +143,14 @@ def test_concept_and_its_family_is_not_a_gap():
     assert not graph.has_edge("method:BERT", "method:Transformer")
     assert not graph.has_edge("method:CNN", "method:ResNet")
     assert graph.has_edge("method:ResNet", "method:Vision Transformer")   # different families: kept
+
+
+def test_single_paper_pairs_are_not_gaps_and_small_corpus_warns():
+    # Each concept only exists in one paper: those pairs describe the paper, not a gap.
+    records = [rec("1", ["RAG", "BM25"], ["MS MARCO"]), rec("2", ["BERT"], ["GLUE"]),
+               rec("3", ["ResNet"], ["ImageNet"]), rec("4", ["LSTM"], ["IMDB"])]
+    result = gd.find_gaps(records)
+    assert result["candidates"] == []
+    assert result["graph"]["excluded_low_support"] > 0
+    assert any("Only 4 papers" in w for w in result["warnings"])
+    assert any("alpha equals beta" in w for w in result["warnings"])
