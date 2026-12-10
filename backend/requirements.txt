@@ -3,12 +3,22 @@ uvicorn[standard]==0.30.6
 python-multipart==0.0.9      # required for file upload endpoints
 pymupdf==1.24.10              # PDF text extraction (import name: fitz)
 python-dotenv==1.0.1
-anthropic==0.34.2             # LLM calls for structured extraction / generation
+anthropic==0.34.2             # optional: LLM extraction / answers when LLM_API_KEY is set
 
 # Diya's layer (installed when she starts, not required for Smruti's part alone)
 sentence-transformers==3.0.1
 chromadb==0.5.4
 chroma-hnswlib==0.7.5
+posthog<6                     # chromadb 0.5 breaks with posthog 6+ (noisy telemetry errors)
 
-# Anushka's / shared
 pydantic==2.9.2
+
+# Gap discovery (Member 2)
+networkx>=3.2
+numpy>=1.26,<2              # chromadb 0.5.x does not support NumPy 2
+
+# Authentication (Member 1)
+PyJWT>=2.8
+
+# Optional: BERTopic topic trends (Member 3) - large install, add when needed
+# bertopic>=0.16
