@@ -42,12 +42,13 @@ def _write_all(data: dict) -> None:
     os.replace(tmp, path)
 
 
-def save_paper(paper_id: str, filename: str, fields: dict, owner_id: str) -> dict:
+def save_paper(paper_id: str, filename: str, fields: dict, owner_id: str, content_hash: str | None = None) -> dict:
     """Save or overwrite one paper's structured fields."""
     record = {
         "paper_id": paper_id,
         "filename": filename,
         "owner_id": owner_id,
+        "content_hash": content_hash,
         "uploaded_at": datetime.now(timezone.utc).isoformat(timespec="seconds"),
         "fields": fields,
     }
@@ -98,3 +99,33 @@ def delete_paper(paper_id: str, owner_id: str) -> bool:
         del data[paper_id]
         _write_all(data)
     return True
+
+
+def find_by_hash(content_hash: str, owner_id: str) -> dict | None:
+    """The owner's paper with this exact PDF content, if any."""
+    for paper in list_papers(owner_id).values():
+        if paper.get("content_hash") == content_hash:
+            return paper
+    return None
+
+
+def duplicate_groups(owner_id: str) -> list[list[dict]]:
+    """Groups of the owner's papers that are the same paper, newest first.
+    Same PDF bytes, or (for papers uploaded before hashing) same filename
+    and same extracted title."""
+    groups: dict[str, list[dict]] = {}
+    for paper in list_papers(owner_id).values():
+        title = str((paper.get("fields") or {}).get("title") or "").strip().lower()
+        key = paper.get("content_hash") or f"{paper.get('filename', '').lower()}|{title}"
+        groups.setdefault(key, []).append(paper)
+    # Papers with a hash and older copies without one can still match by name+title.
+    by_name: dict[str, list[dict]] = {}
+    for members in groups.values():
+        p0 = members[0]
+        title = str((p0.get("fields") or {}).get("title") or "").strip().lower()
+        by_name.setdefault(f"{p0.get('filename', '').lower()}|{title}", []).extend(members)
+    out = []
+    for members in by_name.values():
+        if len(members) > 1:
+            out.append(sorted(members, key=lambda p: p.get("uploaded_at", ""), reverse=True))
+    return out

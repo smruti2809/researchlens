@@ -183,3 +183,35 @@ def test_secret_is_generated_once_and_kept(monkeypatch):
     assert settings.jwt_secret_file().read_text().strip() == first
     monkeypatch.setattr(auth, "_fallback_secret", None)  # simulate a server restart
     assert auth._secret() == first
+
+
+def test_same_pdf_twice_is_refused(client, paper_pdf):
+    headers = register_and_login(client)
+    first = upload(client, headers, paper_pdf).json()["paper_id"]
+    r = upload(client, headers, paper_pdf, "renamed-copy.pdf")
+    assert r.status_code == 409
+    assert first in r.json()["detail"]
+    # Another user may upload the same PDF: papers are per user.
+    other = register_and_login(client, "zoe")
+    assert upload(client, other, paper_pdf).status_code == 200
+
+
+def test_delete_duplicates_keeps_newest(client, fake_store, paper_pdf):
+    from services import paper_store
+
+    headers = register_and_login(client)
+    keep = upload(client, headers, paper_pdf).json()["paper_id"]
+    user_id = client.get("/auth/me", headers=headers).json()["user_id"]
+    # Simulate copies uploaded before duplicate checking existed (no hash).
+    original = paper_store.get_paper(keep, user_id)
+    for i in range(2):
+        paper_store.save_paper(f"old-{i}", original["filename"], original["fields"], user_id)
+    data = paper_store._read_all()
+    for i in range(2):
+        data[f"old-{i}"]["uploaded_at"] = f"2020-01-0{i + 1}T00:00:00+00:00"
+    paper_store._write_all(data)
+
+    r = client.delete("/papers/duplicates", headers=headers)
+    assert r.status_code == 200
+    assert r.json()["removed"] == 2 and r.json()["papers_left"] == 1
+    assert keep in client.get("/papers", headers=headers).json()
