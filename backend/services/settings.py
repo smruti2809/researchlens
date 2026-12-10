@@ -27,6 +27,11 @@ for _env_file in (PROJECT_DIR / ".env", BACKEND_DIR / ".env"):
 os.environ.setdefault("HF_HOME", str(PROJECT_DIR / ".hf_cache"))
 
 
+def model_cache_dir() -> Path:
+    """Folder the embedding model is downloaded into."""
+    return Path(os.environ["HF_HOME"]) / "sentence-transformers"
+
+
 def _int(name: str, default: int) -> int:
     try:
         return int(os.getenv(name, default))
