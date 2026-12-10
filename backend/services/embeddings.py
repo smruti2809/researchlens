@@ -10,7 +10,7 @@ The model is loaded lazily on first use, so modules that import this file
 
 from __future__ import annotations
 
-from services import settings  # noqa: F401  (sets HF_HOME before the model loads)
+from services import settings
 
 MODEL_NAME = "all-MiniLM-L6-v2"
 
@@ -23,8 +23,12 @@ def get_model():
     if _model is None:
         from sentence_transformers import SentenceTransformer
 
-        print(f"Loading embedding model: {MODEL_NAME}")
-        _model = SentenceTransformer(MODEL_NAME)
+        cache = settings.model_cache_dir()
+        cache.mkdir(parents=True, exist_ok=True)
+        print(f"Loading embedding model: {MODEL_NAME} (folder: {cache})")
+        # cache_folder is passed explicitly, so the download location does not
+        # depend on when other libraries were imported.
+        _model = SentenceTransformer(MODEL_NAME, cache_folder=str(cache))
         print("Embedding model loaded.")
     return _model
 
