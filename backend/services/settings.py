@@ -92,7 +92,7 @@ def jwt_expire_minutes() -> int:
 
 DEFAULT_RATE_LIMITS = {
     "login": "10/300",
-    "upload": "10/60",
+    "upload": "60/60",
     "query": "20/60",
     "search": "30/60",
     "analysis": "30/60",

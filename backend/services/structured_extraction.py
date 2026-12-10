@@ -357,6 +357,10 @@ def _method_name(phrase: str, sentence: str) -> str:
     called = re.search(r"\b(?:called|named|dubbed|termed)\s+([A-Z][A-Za-z0-9\-]{1,30})", sentence)
     if called:
         return called.group(1)
+    # "a new simple network architecture, the Transformer, based on..."
+    appositive = re.search(re.escape(phrase.strip()) + r"\s*,\s*(?:the\s+)?([A-Z][A-Za-z0-9\-]{1,30})\b", sentence)
+    if appositive:
+        return appositive.group(1)
     acronym = re.findall(r"\b([A-Z][A-Z0-9\-]{1,14})\b", phrase)
     if acronym:
         return acronym[-1]

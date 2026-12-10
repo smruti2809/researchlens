@@ -192,6 +192,17 @@ Papers uploaded before v2 have no owner and are hidden: upload them again.
 | `GET /compare`, `GET /compare/all` | Cross-paper comparison |
 | `GET /trends`, `GET /contradictions` | Methods over time, BERTopic topics (`?topics=true`), conflicting results |
 
+### Upload a whole folder of papers
+
+```bash
+cd backend
+python -m evaluation.bulk_upload C:\path\to\papers --user yourname
+```
+
+Uploads every PDF once (duplicates are refused), waits out rate limits and
+prints what was extracted from each paper. Gap discovery needs a corpus of
+related papers (about 20-30+ on one topic); below that the API adds warnings.
+
 ### Evaluate gap discovery
 
 ```bash
