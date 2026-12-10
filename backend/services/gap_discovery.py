@@ -60,6 +60,11 @@ class GapConfig:
         )
     )
     top_k: int = 20
+    # Feasibility: each concept must appear in at least this many papers.
+    # A pair whose concepts only exist in one paper just describes that paper.
+    min_concept_papers: int = 2
+    # Below this many papers the thresholds are not meaningful (a warning is added).
+    min_papers_for_results: int = 20
 
 
 # ---------------------------------------------------------------------------
@@ -393,7 +398,27 @@ def find_gaps(
     graph = build_concept_graph(records, mapping, config)
     alpha, beta = compute_thresholds(graph, config)
     split = apply_double_threshold(graph, alpha, beta)
+    supported = [
+        (u, v) for u, v in split["candidates"]
+        if len(graph.nodes[u]["papers"]) >= config.min_concept_papers
+        and len(graph.nodes[v]["papers"]) >= config.min_concept_papers
+    ]
+    split["excluded_low_support"] = len(split["candidates"]) - len(supported)
+    split["candidates"] = supported
     ranked = rank_candidates(graph, split["candidates"], records, alpha, beta, config, embed_fn)
+
+    warnings = []
+    if len(records) < config.min_papers_for_results:
+        warnings.append(
+            f"Only {len(records)} papers. Gap discovery needs a corpus of related papers "
+            f"(about {config.min_papers_for_results}+) before co-occurrence means anything; "
+            "treat these candidates as a demonstration, not findings."
+        )
+    if abs(beta - alpha) < 1e-9:
+        warnings.append(
+            "alpha equals beta: almost every pair occurs in the same number of papers, so the "
+            "thresholds cannot separate rare from common pairs. Add more papers."
+        )
 
     return {
         "papers": len(records),
@@ -412,7 +437,10 @@ def find_gaps(
             "candidates": len(split["candidates"]),
             "excluded_below_alpha": split["below_alpha"],
             "excluded_above_beta": split["above_beta"],
+            "excluded_low_support": split["excluded_low_support"],
+            "min_concept_papers": config.min_concept_papers,
         },
+        "warnings": warnings,
         "normalisation_merges": merges,
         "candidates": ranked[: config.top_k],
     }
