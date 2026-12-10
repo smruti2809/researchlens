@@ -17,6 +17,10 @@ import sys
 import time
 import traceback
 
+# Must come before any AI library is imported: it loads .env and points the
+# model download folder (HF_HOME) at <project>/.hf_cache.
+from services import settings  # noqa: E402
+
 OK, FIX = "  [ OK ]", "  [FIX ]"
 problems = 0
 
@@ -66,8 +70,6 @@ def main() -> int:
            'ChromaDB 0.5 needs NumPy 1.x:  pip install "numpy<2"')
 
     # 3. Settings and secrets ------------------------------------------------------
-    from services import settings
-
     env_file = next((p for p in (settings.PROJECT_DIR / ".env", settings.BACKEND_DIR / ".env") if p.is_file()), None)
     stray = [p for p in (settings.PROJECT_DIR / ".env.txt", settings.BACKEND_DIR / ".env.txt") if p.is_file()]
     if stray:
