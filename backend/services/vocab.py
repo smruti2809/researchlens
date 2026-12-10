@@ -65,7 +65,9 @@ METHODS: dict[str, list[str]] = {
 DATASETS: dict[str, list[str]] = {
     "CIFAR-10": ["CIFAR-10", "CIFAR10"],
     "CIFAR-100": ["CIFAR-100", "CIFAR100"],
-    "ImageNet": ["ImageNet", "ILSVRC"],
+    "ImageNet-21k": ["ImageNet-21k", "ImageNet-22k", "ImageNet21k"],
+    "ImageNet": ["ImageNet", "ILSVRC", "ImageNet-1k"],
+    "JFT-300M": ["JFT-300M", "JFT"],
     "MNIST": ["MNIST"],
     "Fashion-MNIST": ["Fashion-MNIST", "FashionMNIST"],
     "MS COCO": ["MS COCO", "MSCOCO", "COCO"],
@@ -133,6 +135,58 @@ METRICS: dict[str, list[str]] = {
     "Latency": ["latency", "inference time"],
 }
 
+# "is a kind of" links. A pair like (Vision Transformer, Transformer) is one
+# concept and its family, not two separate ideas, so it is never a gap.
+PARENTS: dict[str, str] = {
+    "Vision Transformer": "Transformer",
+    "BERT": "Transformer",
+    "RoBERTa": "BERT",
+    "GPT": "Transformer",
+    "T5": "Transformer",
+    "Sentence-BERT": "BERT",
+    "LLM": "Transformer",
+    "ResNet": "CNN",
+    "U-Net": "CNN",
+    "YOLO": "CNN",
+    "Faster R-CNN": "CNN",
+    "LSTM": "RNN",
+    "GRU": "RNN",
+    "GCN": "GNN",
+    "VAE": "Autoencoder",
+    "DQN": "Reinforcement Learning",
+    "Random Forest": "Decision Tree",
+    "XGBoost": "Decision Tree",
+    "CIFAR-100": "CIFAR-10",
+    "ImageNet-21k": "ImageNet",
+    "SST-2": "GLUE",
+}
+
+
+# "is a part of" links: attention is a component of every Transformer.
+PARTS: dict[str, str] = {
+    "Attention mechanism": "Transformer",
+}
+
+
+def ancestors(name: str) -> set[str]:
+    out, seen = set(), name
+    while seen in PARENTS and PARENTS[seen] not in out:
+        seen = PARENTS[seen]
+        out.add(seen)
+    return out
+
+
+def same_family(a: str, b: str) -> bool:
+    """True if one concept is a kind of, or a part of, the other
+    (ViT / Transformer, attention / BERT)."""
+    if a in ancestors(b) or b in ancestors(a):
+        return True
+    for part, whole in ((a, b), (b, a)):
+        if part in PARTS and (PARTS[part] == whole or PARTS[part] in ancestors(whole)):
+            return True
+    return False
+
+
 VOCABULARIES = {
     "methods": METHODS,
     "datasets": DATASETS,
@@ -170,11 +224,14 @@ def canonical(field: str, term: str) -> str | None:
     return alias_index(field).get(simple_key(term))
 
 
-def _pattern(alias: str) -> re.Pattern:
+def _pattern(alias: str, field: str | None = None) -> re.Pattern:
     # Short acronyms (CNN, ViT, NER) must match case-sensitively, otherwise
     # "ner" inside "inner" or "rag" inside "ragged" would match.
     flags = 0 if len(alias) <= 5 else re.IGNORECASE
-    return re.compile(r"(?<![A-Za-z0-9])" + re.escape(alias) + r"s?(?![A-Za-z0-9])", flags)
+    # For datasets a version suffix is a different dataset (ImageNet-21k is not
+    # ImageNet); for methods it is not (ResNet-50 is ResNet).
+    tail = r"(?![A-Za-z0-9])(?!-\d)" if field == "datasets" else r"(?![A-Za-z0-9])"
+    return re.compile(r"(?<![A-Za-z0-9])" + re.escape(alias) + r"s?" + tail, flags)
 
 
 @lru_cache(maxsize=None)
@@ -182,7 +239,7 @@ def _compiled(field: str) -> list[tuple[str, re.Pattern]]:
     out = []
     for canonical_name, aliases in VOCABULARIES.get(field, {}).items():
         for alias in sorted(set(aliases + [canonical_name]), key=len, reverse=True):
-            out.append((canonical_name, _pattern(alias)))
+            out.append((canonical_name, _pattern(alias, field)))
     return out
 
 
