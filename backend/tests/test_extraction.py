@@ -106,3 +106,15 @@ def test_footnote_numbers_are_stripped():
     assert "The final model achieves 97% accuracy." in out
     assert "For example, it trains fast on TPUs." in out
     assert "Results in 2018 were good." in out
+
+
+def test_dataset_names_captions_and_versions():
+    text = ("Abstract\nWe propose ViT. We pre-train on the JFT-300M dataset and the ImageNet-21k dataset. "
+            "The pre-training dataset is large. We evaluate on ImageNet.\n"
+            "1 Introduction\nOur model ViT does well on ImageNet-21k and JFT-300M again.\n"
+            "Right: a bottleneck building block for ResNet-50 fails to train.\n"
+            "In this setting data size does not bottleneck the models.\n")
+    f = se.extract_fields(text, text)
+    assert "Pre-training" not in f["datasets"] and "pre-training" not in [d.lower() for d in f["datasets"]]
+    assert {"JFT-300M", "ImageNet-21k"} <= set(f["datasets"])
+    assert not any("bottleneck" in l for l in f["limitations"])   # caption + non-limitation

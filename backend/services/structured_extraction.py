@@ -43,7 +43,7 @@ _LIMITATION_CUES = re.compile(
     r"\b(limitation|limited by|drawback|shortcoming|weakness|fails? to|cannot|can not|"
     r"does not (?:generalize|generalise|scale)|struggles?|computationally (?:expensive|costly)|"
     r"high (?:computational|memory) (?:cost|usage|requirements?)|requires? (?:a )?large|"
-    r"is restricted to|only (?:works|applies)|suffers? from|bottleneck)\b",
+    r"is restricted to|only (?:works|applies)|suffers? from)\b",
     re.IGNORECASE,
 )
 _FUTURE_CUES = re.compile(
@@ -193,6 +193,22 @@ _RESULT_VERBS = re.compile(
 )
 
 
+_CAPTION = re.compile(r"^(?:fig(?:ure)?\.?|table|left|right|top|bottom|algorithm)\s*[\d:.(]", re.IGNORECASE)
+
+
+def is_caption(sentence: str) -> bool:
+    """Figure/table captions describe a picture, not a finding."""
+    return bool(_CAPTION.match(sentence.strip()))
+
+
+def looks_like_dataset_name(name: str) -> bool:
+    """Real dataset names look like JFT-300M, ImageNet-21k, SQuAD, MNIST:
+    a digit, a capital inside the word, or all capitals. Plain words such
+    as "Pre-training" or "Training" (from "pre-training dataset") are not."""
+    core = name.replace("-", "")
+    return bool(re.search(r"\d", name) or re.search(r"[a-z][A-Z]", name) or (core.isupper() and len(core) >= 2))
+
+
 def has_citation(sentence: str) -> bool:
     return bool(_CITATION.search(sentence))
 
@@ -309,12 +325,14 @@ def _extract_heuristic(text: str) -> dict:
             continue
         for match in _NAMED_DATASET.finditer(sentence):
             name = match.group(1)
-            if name.lower() not in {"the", "this", "our", "a", "new", "large", "public", "each", "every"}:
-                add("datasets", vocab.canonical("datasets", name) or name, sentence)
+            canon = vocab.canonical("datasets", name)
+            if canon or looks_like_dataset_name(name):
+                add("datasets", canon or name, sentence)
 
     # Sentence fields: the paper's own, uncited sentences. Preferred sections first.
     def ranked(preferred: tuple[str, ...]) -> list[tuple[str, str]]:
-        own = [(k, s) for k, s, cited in sentences if not cited and SECTION_WEIGHTS.get(k, 1) > 0 and k != "title"]
+        own = [(k, s) for k, s, cited in sentences
+               if not cited and SECTION_WEIGHTS.get(k, 1) > 0 and k != "title" and not is_caption(s)]
         return [x for x in own if x[0] in preferred] + [x for x in own if x[0] not in preferred]
 
     for kind, sentence in ranked(("limitations", "conclusion")):

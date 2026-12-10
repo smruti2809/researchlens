@@ -128,3 +128,18 @@ def test_frequency_baseline_counts_exact_strings():
     flagged = gd.frequency_baseline(records, threshold=1)
     # The baseline cannot tell these are the same method - the weakness we fix.
     assert {g["method"] for g in flagged} == {"cnn", "convolutional neural network"}
+
+
+def test_concept_and_its_family_is_not_a_gap():
+    records = [
+        rec("1", ["Vision Transformer", "Transformer", "Attention mechanism", "ResNet"], ["CIFAR-10"]),
+        rec("2", ["BERT", "Transformer"], ["GLUE"]),
+        rec("3", ["ResNet", "CNN"], ["ImageNet"]),
+    ]
+    mapping, _ = gd.normalise_concepts(records)
+    graph = gd.build_concept_graph(records, mapping)
+    assert not graph.has_edge("method:Transformer", "method:Vision Transformer")
+    assert not graph.has_edge("method:Attention mechanism", "method:Vision Transformer")
+    assert not graph.has_edge("method:BERT", "method:Transformer")
+    assert not graph.has_edge("method:CNN", "method:ResNet")
+    assert graph.has_edge("method:ResNet", "method:Vision Transformer")   # different families: kept

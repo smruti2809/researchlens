@@ -192,6 +192,8 @@ def build_concept_graph(records: list[dict], mapping: dict, config: GapConfig | 
         for a, b in itertools.combinations(concepts, 2):
             if tuple(sorted((a[0], b[0]))) not in config.pair_types:
                 continue
+            if vocab.same_family(a[1], b[1]):
+                continue  # ViT + Transformer is one idea and its family, not a gap
             u, v = node_id(a), node_id(b)
             if not graph.has_edge(u, v):
                 graph.add_edge(u, v, papers=set())
