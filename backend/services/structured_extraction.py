@@ -138,16 +138,124 @@ def as_record_fields(fields: dict | None) -> dict:
 # ---------------------------------------------------------------------------
 # Heuristic extractor (no API key needed)
 # ---------------------------------------------------------------------------
+#
+# Reads the paper by section, so it reports what the paper itself DOES, not
+# everything it MENTIONS:
+#   * Related Work / Background, References and Acknowledgements are ignored.
+#   * Sentences that cite another paper ("(Hill et al., 2016)", "[12]") are
+#     about that other work, so they do not count as evidence.
+#   * A concept is kept if it is in the title or abstract, or the paper
+#     mentions it itself at least MIN_CONCEPT_SCORE times.
+
+# How much one uncited mention counts, per section kind.
+SECTION_WEIGHTS = {
+    "title": 3, "abstract": 3, "front": 0, "intro": 1, "body": 1,
+    "limitations": 1, "conclusion": 2, "appendix": 0.5, "related": 0, "references": 0,
+}
+MIN_CONCEPT_SCORE = 2
+
+_HEADING = re.compile(
+    r"^\s*(?:(?:\d+|[IVX]+|[A-H])(?:\.\d+)*\.?\s+)?"
+    r"(abstract|introduction|related work|related works|background|prior work|literature review|"
+    r"preliminaries|method|methods|methodology|approach|proposed method|model|architecture|"
+    r"experiments?|experimental setup|experimental results|evaluation|results|results and discussion|"
+    r"discussion|analysis|ablation stud(?:y|ies)|limitations?|limitations and future work|"
+    r"conclusions?|conclusion and future work|future work|references|bibliography|"
+    r"acknowledge?ments?|appendix|appendices|supplementary material)\b[\s:.]*(.*)$",
+    re.IGNORECASE,
+)
+_SECTION_KIND = [
+    ("abstract", "abstract"), ("introduction", "intro"),
+    ("related", "related"), ("background", "related"), ("prior work", "related"), ("literature", "related"),
+    ("limitation", "limitations"), ("conclusion", "conclusion"), ("future work", "conclusion"),
+    ("reference", "references"), ("bibliography", "references"), ("acknowledg", "references"),
+    ("appendix", "appendix"), ("appendices", "appendix"), ("supplementary", "appendix"),
+]
+_CITATION = re.compile(
+    r"\(\s*[A-Z][A-Za-z\-' ]+(?:et al\.?|and [A-Z][A-Za-z\-]+)?,?\s*(?:19|20)\d{2}[a-z]?"
+    r"|\b[A-Z][A-Za-z\-]+ et al\.?\s*\(?(?:19|20)\d{2}"
+    r"|\[\d+(?:\s*[,\u2013\-]\s*\d+)*\]"
+)
+_CONNECTOR_END = re.compile(r"\b(for|of|and|in|on|with|to|the|a|an|via|using|from|by|towards?)$|[:\-]$", re.IGNORECASE)
+_RESULT_VERBS = re.compile(
+    r"\b(achiev\w*|obtain\w*|outperform\w*|improv\w*|surpass\w*|state[- ]of[- ]the[- ]art|"
+    r"reach\w*|attain\w*|yield\w*|score[sd]? of|accuracy of|f1 of|beats?)\b",
+    re.IGNORECASE,
+)
+
+
+def has_citation(sentence: str) -> bool:
+    return bool(_CITATION.search(sentence))
+
+
+def _kind(heading: str) -> str:
+    h = heading.lower()
+    for key, kind in _SECTION_KIND:
+        if key in h:
+            return kind
+    return "body"
+
+
+_NUMBERED_HEADING = re.compile(r"^\s*(\d{1,2})((?:\.\d{1,2})*)\.?\s+([A-Z][^.!?]{1,60})$")
+
+
+def split_sections(text: str) -> list[tuple[str, str]]:
+    """[(kind, text)] in reading order. Text before the first heading is
+    'front' (title, authors, sometimes the abstract)."""
+    sections: list[tuple[str, list[str]]] = [("front", [])]
+    seen_abstract = False
+    for line in (text or "").splitlines():
+        stripped = line.strip()
+        match = _HEADING.match(stripped) if len(stripped) <= 80 else None
+        # A heading line is short; a sentence that merely starts with
+        # "Results show..." is not a heading.
+        numbered = _NUMBERED_HEADING.match(stripped) if not match else None
+        if match and (len(stripped) <= 45 or match.group(1).lower() == "abstract"):
+            kind = _kind(match.group(1))
+            if kind == "abstract":
+                seen_abstract = True
+            sections.append((kind, [match.group(2)] if match.group(2) else []))
+        elif numbered and len(numbered.group(3).split()) <= 8:
+            # "3 BERT", "4.2 Fine-tuning": a section with its own name.
+            # Subsections (with a dot) stay in their parent's kind, so
+            # "2.1 Feature-based approaches" inside Related Work stays related.
+            parent = sections[-1][0]
+            is_sub = bool(numbered.group(2))
+            kind = parent if is_sub and parent in ("related", "references", "appendix") else "body"
+            sections.append((kind, []))
+        else:
+            sections[-1][1].append(line)
+    out = [(kind, "\n".join(lines).strip()) for kind, lines in sections if "\n".join(lines).strip()]
+    if not seen_abstract:
+        # No "Abstract" heading: treat the first paragraph after the front
+        # matter as the abstract, if the text says so inline.
+        for i, (kind, body) in enumerate(out):
+            inline = re.search(r"\babstract\b[\s:.\-—]*", body, re.IGNORECASE)
+            if kind == "front" and inline:
+                out[i] = ("front", body[: inline.start()])
+                out.insert(i + 1, ("abstract", body[inline.end():]))
+                break
+    return out
+
+
+def _front_lines_as_sentences(front: str) -> list[str]:
+    return [l.strip() for l in front.splitlines() if len(l.strip()) > 15]
+
 
 def _extract_heuristic(text: str) -> dict:
-    sentences = split_sentences(text)
-    record = {
-        "title": _guess_title(text),
-        "year": _guess_year(text),
-        "problem": "",
-        "extractor": "heuristic",
-        "evidence": {},
-    }
+    sections = split_sections(text)
+    title = _guess_title(text)
+
+    # (kind, sentence, cited?) for every sentence, in reading order.
+    sentences: list[tuple[str, str, bool]] = []
+    if title:
+        sentences.append(("title", title, False))
+    for kind, body in sections:
+        parts = _front_lines_as_sentences(body) if kind == "front" else split_sentences(body)
+        for sentence in parts:
+            sentences.append((kind, sentence, has_citation(sentence)))
+
+    record = {"title": title, "year": _guess_year(text), "problem": "", "extractor": "heuristic", "evidence": {}}
     for name in LIST_FIELDS:
         record[name] = []
 
@@ -156,46 +264,86 @@ def _extract_heuristic(text: str) -> dict:
             record[field].append(value)
             record["evidence"].setdefault(field, []).append({"value": value, "text": _clip(sentence)})
 
-    # Concepts from the vocabulary: record the first sentence mentioning each.
+    # Concepts: score uncited mentions by section, keep the strong ones.
     for field in ("methods", "datasets", "tasks", "metrics"):
-        for sentence in sentences:
+        scores: dict[str, float] = {}
+        best: dict[str, tuple[float, int, str]] = {}
+        for order, (kind, sentence, cited) in enumerate(sentences):
+            weight = 0 if cited else SECTION_WEIGHTS.get(kind, 1)
+            if weight <= 0:
+                continue
             for name, _ in vocab.find_terms(field, sentence):
-                add(field, name, sentence)
+                scores[name] = scores.get(name, 0) + weight
+                if name not in best or weight > best[name][0]:
+                    best[name] = (weight, -order, sentence)
+        kept = sorted((n for n, sc in scores.items() if sc >= MIN_CONCEPT_SCORE), key=lambda n: (-scores[n], n))
+        for name in kept:
+            add(field, name, best[name][2])
 
-    # Methods introduced by "we propose X (ACRONYM)".
-    for sentence in sentences:
+    # The paper's own proposed method: "we propose X (ACRONYM)" in title/abstract/intro.
+    for kind, sentence, cited in sentences:
+        if kind not in ("title", "abstract", "intro") or cited:
+            continue
         match = _PROPOSE_METHOD.search(sentence)
         if match:
-            name = (match.group(2) or match.group(1)).strip()
+            name = _method_name(match.group(2) or match.group(1), sentence)
             if 2 <= len(name) <= 60 and not vocab.canonical("tasks", name):
-                add("methods", vocab.canonical("methods", name) or name, sentence)
+                canon = vocab.canonical("methods", name) or name
+                if canon not in record["methods"]:
+                    record["methods"].insert(0, canon)
+                    record["methods"] = record["methods"][:MAX_ITEMS]
+                    record["evidence"].setdefault("methods", []).insert(0, {"value": canon, "text": _clip(sentence)})
 
-    # Datasets named "<Name> dataset/benchmark/corpus".
-    for sentence in sentences:
+    # Datasets named "<Name> dataset/benchmark/corpus" in the paper's own sentences.
+    for kind, sentence, cited in sentences:
+        if cited or SECTION_WEIGHTS.get(kind, 1) <= 0:
+            continue
         for match in _NAMED_DATASET.finditer(sentence):
             name = match.group(1)
-            if name.lower() not in {"the", "this", "our", "a", "new", "large", "public"}:
+            if name.lower() not in {"the", "this", "our", "a", "new", "large", "public", "each", "every"}:
                 add("datasets", vocab.canonical("datasets", name) or name, sentence)
 
-    # Sentence-level fields.
-    for sentence in sentences:
+    # Sentence fields: the paper's own, uncited sentences. Preferred sections first.
+    def ranked(preferred: tuple[str, ...]) -> list[tuple[str, str]]:
+        own = [(k, s) for k, s, cited in sentences if not cited and SECTION_WEIGHTS.get(k, 1) > 0 and k != "title"]
+        return [x for x in own if x[0] in preferred] + [x for x in own if x[0] not in preferred]
+
+    for kind, sentence in ranked(("limitations", "conclusion")):
         if _FUTURE_CUES.search(sentence):
             add("future_work", _clip(sentence, 300), sentence)
         elif _LIMITATION_CUES.search(sentence):
             add("limitations", _clip(sentence, 300), sentence)
-        if _RESULT_CUES.search(sentence) and re.search(r"\d", sentence):
+    for kind, sentence in ranked(("abstract", "conclusion")):
+        if _RESULT_VERBS.search(sentence) and re.search(r"\d", sentence):
             add("results", _clip(sentence, 300), sentence)
 
-    record["problem"] = _guess_problem(text, sentences)
+    abstract = next((body for kind, body in sections if kind == "abstract"), "")
+    record["problem"] = _guess_problem(abstract, split_sentences(abstract) or [s for _, s, _ in sentences])
     if record["problem"]:
         record["evidence"]["problem"] = [{"value": "problem", "text": _clip(record["problem"])}]
     return record
 
 
+def _method_name(phrase: str, sentence: str) -> str:
+    """Short name from "a new model called BERT" / "a method named X" /
+    "... (ACRONYM)"; otherwise the phrase itself."""
+    called = re.search(r"\b(?:called|named|dubbed|termed)\s+([A-Z][A-Za-z0-9\-]{1,30})", sentence)
+    if called:
+        return called.group(1)
+    acronym = re.findall(r"\b([A-Z][A-Z0-9\-]{1,14})\b", phrase)
+    if acronym:
+        return acronym[-1]
+    return phrase.strip()
+
+
 def _guess_title(text: str) -> str:
-    for line in (text or "").splitlines()[:15]:
-        line = line.strip()
-        if 15 <= len(line) <= 200 and not re.search(r"@|university|institute|department|arxiv", line, re.I):
+    lines = [l.strip() for l in (text or "").splitlines()[:20]]
+    for i, line in enumerate(lines):
+        if 15 <= len(line) <= 200 and not re.search(r"@|university|institute|department|arxiv|^abstract\b", line, re.I):
+            # Titles often wrap: "BERT: ... Transformers for" / "Language Understanding".
+            nxt = lines[i + 1] if i + 1 < len(lines) else ""
+            if _CONNECTOR_END.search(line) and nxt and len(nxt) <= 120 and "@" not in nxt:
+                return f"{line} {nxt}".strip()
             return line
     return ""
 
@@ -217,18 +365,13 @@ def _guess_year(text: str) -> int | None:
 
 
 def _guess_problem(text: str, sentences: list[str]) -> str:
-    abstract = re.search(r"\babstract\b[\s:.\-—]*(.{40,1500})", text or "", re.IGNORECASE | re.DOTALL)
-    if abstract:
-        first = split_sentences(abstract.group(1))
-        for sentence in first[:3]:
-            if _PROBLEM_CUES.search(sentence):
-                return _clip(sentence, 300)
-        if first:
-            return _clip(first[0], 300)
-    for sentence in sentences[:40]:
-        if _PROBLEM_CUES.search(sentence):
+    for sentence in sentences[:5]:
+        if _PROBLEM_CUES.search(sentence) and not has_citation(sentence):
             return _clip(sentence, 300)
-    return ""
+    for sentence in sentences[:40]:
+        if _PROBLEM_CUES.search(sentence) and not has_citation(sentence):
+            return _clip(sentence, 300)
+    return _clip(sentences[0], 300) if sentences else ""
 
 
 # ---------------------------------------------------------------------------
