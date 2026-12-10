@@ -10,6 +10,8 @@ The model is loaded lazily on first use, so modules that import this file
 
 from __future__ import annotations
 
+from services import settings  # noqa: F401  (sets HF_HOME before the model loads)
+
 MODEL_NAME = "all-MiniLM-L6-v2"
 
 _model = None

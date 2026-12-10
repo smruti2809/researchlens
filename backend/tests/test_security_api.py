@@ -172,3 +172,14 @@ def test_security_headers(client):
     r = client.get("/health")
     assert r.headers["X-Content-Type-Options"] == "nosniff"
     assert r.headers["X-Frame-Options"] == "DENY"
+
+
+def test_secret_is_generated_once_and_kept(monkeypatch):
+    from services import auth, settings
+
+    monkeypatch.delenv("JWT_SECRET", raising=False)
+    monkeypatch.setattr(auth, "_fallback_secret", None)
+    first = auth._secret()
+    assert settings.jwt_secret_file().read_text().strip() == first
+    monkeypatch.setattr(auth, "_fallback_secret", None)  # simulate a server restart
+    assert auth._secret() == first
