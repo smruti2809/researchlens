@@ -1,0 +1,11 @@
+{
+  "_note": "ILLUSTRATIVE labels for the synthetic records, only to show the file format and make the script runnable. For the real evaluation, team members label gaps for the real corpus, record who labelled them, and resolve disagreements.",
+  "gaps": [
+    ["Vision Transformer", "ChestX-ray14"],
+    ["Vision Transformer", "Medical imaging"],
+    ["CNN", "Medical imaging"],
+    ["CNN", "ChestX-ray14"],
+    ["Vision Transformer", "Edge deployment"],
+    ["RAG", "Literature analysis"]
+  ]
+}
