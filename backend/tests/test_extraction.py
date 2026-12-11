@@ -118,3 +118,27 @@ def test_dataset_names_captions_and_versions():
     assert "Pre-training" not in f["datasets"] and "pre-training" not in [d.lower() for d in f["datasets"]]
     assert {"JFT-300M", "ImageNet-21k"} <= set(f["datasets"])
     assert not any("bottleneck" in l for l in f["limitations"])   # caption + non-limitation
+
+
+# Patterns seen in real arXiv PDFs (BERT, ResNet, ViT, RAG), reproduced in our own words.
+def test_real_pdf_layout_quirks():
+    from services import extraction
+
+    raw = ("Published as a conference paper at ICLR 2021\n"
+           "AN IMAGE IS WORTH MANY WORDS:\nTRANSFORMERS FOR IMAGES\n"
+           "ABSTRACT\nWe show a pure transformer works well on image classiﬁcation tasks.\n"
+           "1\nINTRODUCTION\nVision models are often convolutional.\n"
+           "4.2\nCOMPARISON TO STATE OF THE ART\n"
+           "We evaluate on Natural Questions [29] and TriviaQA [24] as datasets.\n"
+           "Our models reach Natural Questions [29] accuracy of 44.5% and outperform baselines.\n"
+           "Table 2 lists results on TriviaQA [24].\n"
+           "Natural Questions and TriviaQA are both open-domain datasets used throughout.\n"
+           "99.50 ± 0.06 99.42 ± 0.03 99.15 ± 0.03 99.37 ± 0.06 93.2 94.1\n")
+    text = extraction.clean_text(raw)
+    assert "classification" in text                       # ligature normalised
+    f = se.extract_fields(text, text)
+    assert f["title"] == "AN IMAGE IS WORTH MANY WORDS: TRANSFORMERS FOR IMAGES"
+    assert "Image classification" in f["tasks"]
+    assert {"Natural Questions", "TriviaQA"} <= set(f["datasets"])   # numbered citations count half
+    assert not any(r.startswith("4.2") or "COMPARISON" in r for r in f["results"])
+    assert not any("±" in r for r in f["results"])               # table row is not a result
