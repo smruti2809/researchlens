@@ -1,0 +1,53 @@
+# ResearchLens demo corpus: Transformers vs CNNs in computer vision (32 papers)
+#
+# Four sub-areas that share methods and datasets, so gap discovery has real
+# overlaps and real holes to find:
+#   classification backbones | detection & segmentation | medical imaging |
+#   lightweight / mobile models | self-supervised pre-training
+#
+# Format: arXiv id, then a short label (used only for printing).
+# Download with:  python -m evaluation.download_arxiv evaluation/corpus_vision.txt <folder>
+
+# --- Classification backbones: CNNs -------------------------------------------
+1512.03385  ResNet (Deep Residual Learning)
+1608.06993  DenseNet
+1905.11946  EfficientNet
+1912.11370  BiT (Big Transfer)
+2201.03545  ConvNeXt
+
+# --- Classification backbones: Transformers and hybrids -----------------------
+2010.11929  ViT (An Image is Worth 16x16 Words)
+2012.12877  DeiT (data-efficient image transformers)
+2101.11986  T2T-ViT
+2103.14030  Swin Transformer
+2103.15808  CvT (convolutions in ViT)
+2103.17239  CaiT (going deeper with image transformers)
+2106.04803  CoAtNet
+2105.01601  MLP-Mixer
+
+# --- Detection and segmentation -----------------------------------------------
+1506.01497  Faster R-CNN
+1703.06870  Mask R-CNN
+1804.02767  YOLOv3
+2005.12872  DETR
+2010.04159  Deformable DETR
+2102.12122  PVT (Pyramid Vision Transformer)
+2105.15203  SegFormer
+
+# --- Medical imaging ------------------------------------------------------------
+1505.04597  U-Net
+2102.04306  TransUNet
+2105.05537  Swin-Unet
+2103.10504  UNETR
+
+# --- Lightweight / mobile -------------------------------------------------------
+1801.04381  MobileNetV2
+2110.02178  MobileViT
+2104.01136  LeViT
+
+# --- Self-supervised and multimodal pre-training ----------------------------------
+1911.05722  MoCo
+2002.05709  SimCLR
+2104.14294  DINO
+2106.08254  BEiT
+2111.06377  MAE (masked autoencoders)
