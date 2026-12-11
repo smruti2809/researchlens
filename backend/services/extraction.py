@@ -8,6 +8,7 @@ PyMuPDF gives for free. Good enough for typical text-based research PDFs.
 from __future__ import annotations
 
 import re
+import unicodedata
 
 import fitz  # PyMuPDF
 
@@ -36,7 +37,10 @@ def clean_text(raw_text: str) -> str:
 
     This is intentionally simple for the 30% milestone — no ML-based cleaning.
     """
-    text = raw_text
+    # Unicode normalisation (NFKC) turns PDF ligatures into plain letters:
+    # "classiﬁcation" (with the single character U+FB01) -> "classification".
+    # Without this, words containing fi/fl/ff never match any search term.
+    text = unicodedata.normalize("NFKC", raw_text)
 
     # Rejoin words split across a line break by a hyphen, e.g. "gener-\nate" -> "generate"
     text = re.sub(r"-\n(?=[a-z])", "", text)

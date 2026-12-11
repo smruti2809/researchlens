@@ -187,13 +187,25 @@ _CITATION = re.compile(
 )
 _CONNECTOR_END = re.compile(r"\b(for|of|and|in|on|with|to|the|a|an|via|using|from|by|towards?)$|[:\-]$", re.IGNORECASE)
 _RESULT_VERBS = re.compile(
-    r"\b(achiev\w*|obtain\w*|outperform\w*|improv\w*|surpass\w*|state[- ]of[- ]the[- ]art|"
-    r"reach\w*|attain\w*|yield\w*|score[sd]? of|accuracy of|f1 of|beats?)\b",
+    r"\b(achiev\w*|outperform\w*|improv\w*|surpass\w*|state[- ]of[- ]the[- ]art|"
+    r"score[sd]? of|accuracy of|f1 of|beats?|reduc\w* (?:the )?error)\b",
     re.IGNORECASE,
 )
+# A reported number: 94.1%, 93.2, +1.5, "2.6 points", "3.57% error"
+_RESULT_NUMBER = re.compile(r"\d+(?:\.\d+)?\s?%|\b\d+\.\d+\b|\+\d|\b\d+(?:\.\d+)?\s?(?:points?|pp)\b")
 
 
 _CAPTION = re.compile(r"^(?:fig(?:ure)?\.?|table|left|right|top|bottom|algorithm)\s*[\d:.(]", re.IGNORECASE)
+
+
+def is_table_text(sentence: str) -> bool:
+    """Rows of a table flattened into text ("99.50 ± 0.06 99.42 ± 0.03 ...")
+    are mostly numbers; they are not sentences."""
+    tokens = sentence.split()
+    if len(tokens) < 6:
+        return False
+    numeric = sum(1 for t in tokens if re.fullmatch(r"[\d.,±%()\-−/x×+]+", t))
+    return numeric / len(tokens) > 0.3
 
 
 def is_caption(sentence: str) -> bool:
@@ -224,12 +236,32 @@ def _kind(heading: str) -> str:
 _NUMBERED_HEADING = re.compile(r"^\s*(\d{1,2})((?:\.\d{1,2})*)\.?\s+([A-Z][^.!?]{1,60})$")
 
 
+_NUMBER_ONLY = re.compile(r"^\s*(?:\d{1,2}(?:\.\d{1,2})*|[A-H](?:\.\d{1,2})*)\.?\s*$")
+
+
+def _join_split_headings(lines: list[str]) -> list[str]:
+    """PDF extraction often puts a section number on its own line:
+    "4.2" / "COMPARISON TO STATE OF THE ART". Join them back into one line."""
+    out, i = [], 0
+    while i < len(lines):
+        line = lines[i]
+        nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+        if _NUMBER_ONLY.match(line) and nxt and len(nxt) <= 60 and nxt[0].isupper() and not nxt.endswith("."):
+            out.append(f"{line.strip()} {nxt}")
+            i += 2
+            continue
+        out.append(line)
+        i += 1
+    return out
+
+
 def split_sections(text: str) -> list[tuple[str, str]]:
     """[(kind, text)] in reading order. Text before the first heading is
     'front' (title, authors, sometimes the abstract)."""
     sections: list[tuple[str, list[str]]] = [("front", [])]
     seen_abstract = False
-    for line in (text or "").splitlines():
+    after_references = False
+    for line in _join_split_headings((text or "").splitlines()):
         stripped = line.strip()
         match = _HEADING.match(stripped) if len(stripped) <= 80 else None
         # A heading line is short; a sentence that merely starts with
@@ -239,6 +271,10 @@ def split_sections(text: str) -> list[tuple[str, str]]:
             kind = _kind(match.group(1))
             if kind == "abstract":
                 seen_abstract = True
+            if kind == "references":
+                after_references = True
+            elif after_references and kind != "appendix":
+                kind = "appendix"  # everything after the references is appendix material
             sections.append((kind, [match.group(2)] if match.group(2) else []))
         elif numbered and len(numbered.group(3).split()) <= 8:
             # "3 BERT", "4.2 Fine-tuning": a section with its own name.
@@ -246,7 +282,10 @@ def split_sections(text: str) -> list[tuple[str, str]]:
             # "2.1 Feature-based approaches" inside Related Work stays related.
             parent = sections[-1][0]
             is_sub = bool(numbered.group(2))
-            kind = parent if is_sub and parent in ("related", "references", "appendix") else "body"
+            if after_references:
+                kind = "appendix"
+            else:
+                kind = parent if is_sub and parent in ("related", "references", "appendix") else "body"
             sections.append((kind, []))
         else:
             sections[-1][1].append(line)
@@ -294,7 +333,10 @@ def _extract_heuristic(text: str) -> dict:
         scores: dict[str, float] = {}
         best: dict[str, tuple[float, int, str]] = {}
         for order, (kind, sentence, cited) in enumerate(sentences):
-            weight = 0 if cited else SECTION_WEIGHTS.get(kind, 1)
+            # A citation next to a dataset/method name is often just its source
+            # ("Natural Questions [29]"), so cited sentences count half - but
+            # Related Work and References still count zero.
+            weight = SECTION_WEIGHTS.get(kind, 1) * (0.5 if cited else 1)
             if weight <= 0:
                 continue
             for name, _ in vocab.find_terms(field, sentence):
@@ -332,7 +374,8 @@ def _extract_heuristic(text: str) -> dict:
     # Sentence fields: the paper's own, uncited sentences. Preferred sections first.
     def ranked(preferred: tuple[str, ...]) -> list[tuple[str, str]]:
         own = [(k, s) for k, s, cited in sentences
-               if not cited and SECTION_WEIGHTS.get(k, 1) > 0 and k != "title" and not is_caption(s)]
+               if not cited and SECTION_WEIGHTS.get(k, 1) > 0 and k != "title"
+               and not is_caption(s) and not is_table_text(s)]
         return [x for x in own if x[0] in preferred] + [x for x in own if x[0] not in preferred]
 
     for kind, sentence in ranked(("limitations", "conclusion")):
@@ -341,7 +384,7 @@ def _extract_heuristic(text: str) -> dict:
         elif _LIMITATION_CUES.search(sentence):
             add("limitations", _clip(sentence, 300), sentence)
     for kind, sentence in ranked(("abstract", "conclusion")):
-        if _RESULT_VERBS.search(sentence) and re.search(r"\d", sentence):
+        if _RESULT_VERBS.search(sentence) and _RESULT_NUMBER.search(sentence):
             add("results", _clip(sentence, 300), sentence)
 
     abstract = next((body for kind, body in sections if kind == "abstract"), "")
@@ -370,7 +413,10 @@ def _method_name(phrase: str, sentence: str) -> str:
 def _guess_title(text: str) -> str:
     lines = [l.strip() for l in (text or "").splitlines()[:20]]
     for i, line in enumerate(lines):
-        if 15 <= len(line) <= 200 and not re.search(r"@|university|institute|department|arxiv|^abstract\b", line, re.I):
+        if 15 <= len(line) <= 200 and not re.search(
+            r"@|university|institute|department|arxiv|^abstract\b|published as|conference paper|"
+            r"proceedings of|preprint|under review|workshop on|accepted (?:at|to)|^\d", line, re.I
+        ):
             # Titles often wrap: "BERT: ... Transformers for" / "Language Understanding".
             nxt = lines[i + 1] if i + 1 < len(lines) else ""
             if _CONNECTOR_END.search(line) and nxt and len(nxt) <= 120 and "@" not in nxt:
