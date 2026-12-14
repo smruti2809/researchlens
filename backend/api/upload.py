@@ -108,7 +108,7 @@ async def upload_paper(file: UploadFile, user: dict = Depends(get_current_user))
 
     # 4. Structured extraction v2 (lists + evidence + year).
     context = chunking.get_boundary_chunks_text(chunks, n_start=4, n_end=3)
-    fields = await asyncio.to_thread(structured_extraction.extract_fields, context, clean_text)
+    fields = await asyncio.to_thread(structured_extraction.extract_fields, context, clean_text, filename)
 
     # 5. Embed and index, tagged with the owner.
     try:
