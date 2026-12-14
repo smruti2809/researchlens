@@ -284,3 +284,14 @@ def test_common_concept_counts_when_sentence_names_the_others_setting():
     gap = gd.rank_candidates(graph, [("method:Vision Transformer", "dataset:ChestX-ray14")], records, 0, 1,
                              gd.GapConfig(min_concept_papers=1))[0]
     assert [e["paper_id"] for e in gap["evidence"]] == ["6"]
+
+
+def test_labels_csv_uses_agreed_rows_and_skips_example(tmp_path):
+    from evaluation.evaluate_gaps import load_labels
+
+    p = tmp_path / "labels_final.csv"
+    p.write_text("concept_a,concept_b,labeller,source_paper,reason,agreed\n"
+                 "ViT,Edge deployment,a,,EXAMPLE ROW - delete me,yes\n"
+                 "DeiT,Object detection,a,,x,yes\n"
+                 "ResNet,JFT-300M,a,,x,no\n", encoding="utf-8")
+    assert load_labels(p) == [["DeiT", "Object detection"]]
