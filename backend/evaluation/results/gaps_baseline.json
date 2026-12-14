@@ -1,0 +1,5339 @@
+{
+  "run": {
+    "commit": "2723ad0",
+    "created": "2026-12-14T17:09:38+00:00",
+    "papers": 32
+  },
+  "method": "frequency baseline (Review-1)",
+  "threshold": 1,
+  "flagged": [
+    {
+      "method": "attention mechanism",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "imagenet",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "imagenet",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "detr",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "imagenet",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "imagenet",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "imagenet",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "imagenet",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "imagenet",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "ms coco",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "acdc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "ade20k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "btcv",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "cifar-10",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "cifar-100",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "cityscapes",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "imagenet",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "imagenet-2012",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "imagenet-21k",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "isbi",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "jft-300m",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "jft-3b",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "msd",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "pascal voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "synapse",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "voc",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "voc12",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "vtab",
+      "paper_count": 0,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "acdc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "btcv",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "msd",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "synapse",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "voc12",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "attention mechanism",
+      "dataset": "vtab",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "autoencoder",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "beit",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "bert",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cait",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cnn",
+      "dataset": "btcv",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cnn",
+      "dataset": "imagenet-2012",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cnn",
+      "dataset": "isbi",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cnn",
+      "dataset": "jft-3b",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cnn",
+      "dataset": "msd",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cnn",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cnn",
+      "dataset": "voc12",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cnn",
+      "dataset": "vtab",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "coatnet",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "cityscapes",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "contrastive learning",
+      "dataset": "pascal voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convnext",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "convolutional",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "cvt",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deformable detr",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "imagenet-2012",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "deit",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "densenet",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "dino",
+      "dataset": "voc12",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "efficientnet",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "faster r-cnn",
+      "dataset": "voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "in figure 2",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "k-nn",
+      "dataset": "voc12",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "levit",
+      "dataset": "imagenet-2012",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mask r-cnn",
+      "dataset": "pascal voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "masked autoencoder",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "imagenet-2012",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "jft-3b",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp",
+      "dataset": "vtab",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-",
+      "dataset": "jft-3b",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mlp-mixer",
+      "dataset": "jft-3b",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "pascal voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilenet",
+      "dataset": "voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "mobilevit",
+      "dataset": "voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "cityscapes",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "moco",
+      "dataset": "pascal voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "pvt",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "pascal voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "resnet",
+      "dataset": "voc12",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "cityscapes",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "roialign",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "pascal voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "rpn",
+      "dataset": "voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "cityscapes",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "segformer",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "ade20k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "self-supervised learning",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "simclr",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "acdc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin transformer",
+      "dataset": "synapse",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "acdc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "swin-unet",
+      "dataset": "synapse",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "cifar-100",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "imagenet",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "t2t-vit",
+      "dataset": "jft-300m",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "imagenet-21k",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "oxford-iiit pets",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transfer learning",
+      "dataset": "vtab",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "btcv",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "cityscapes",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "imagenet-2012",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "jft-3b",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "msd",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transformer",
+      "dataset": "vtab",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "acdc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "btcv",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "msd",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "transunet",
+      "dataset": "synapse",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "u-net",
+      "dataset": "isbi",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "btcv",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "unetr",
+      "dataset": "msd",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "cifar-10",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "pascal voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vgg",
+      "dataset": "voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "btcv",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "cityscapes",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "imagenet-2012",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "jft-3b",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "msd",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "voc",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "voc12",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "vision transformer",
+      "dataset": "vtab",
+      "paper_count": 1,
+      "flag": "underexplored"
+    },
+    {
+      "method": "yolo",
+      "dataset": "ms coco",
+      "paper_count": 1,
+      "flag": "underexplored"
+    }
+  ]
+}
