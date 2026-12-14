@@ -321,6 +321,12 @@ def method_fits_dataset(method: str, dataset: str) -> bool:
     return any(dataset_supports(dataset, t) for t in method_tasks)
 
 
+def context_terms(name: str) -> set[str]:
+    """Words that place a sentence in a concept's setting: its own name, its
+    family, and the tasks it is for (ChestX-ray14 -> Medical imaging)."""
+    return {name} | ancestors(name) | DATASET_TASKS.get(name, set()) | METHOD_TASKS.get(name, set())
+
+
 def substitutes(a: str, b: str) -> bool:
     return a in BACKBONES and b in BACKBONES
 

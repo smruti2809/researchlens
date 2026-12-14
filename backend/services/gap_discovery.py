@@ -263,11 +263,16 @@ def _evidence_hits(
 
     weight 1.0: the sentence mentions both concepts (or is semantically close
                 to the pair when an embedding model is available);
-    weight 0.5: the sentence mentions the rarer concept and its paper uses the other.
+    weight 0.5: the sentence mentions one concept (the rarer one, or the common one
+                together with the other's setting) and its paper uses the other.
     A sentence that only mentions one concept, in a paper without the other,
     says nothing about the combination and is not counted."""
     a_name, b_name = names
     hits = []
+
+    def in_context(name: str, sentence: str) -> bool:
+        return any(vocab.mentions(t, sentence) for t in vocab.context_terms(name) - {name})
+
     for pid in sorted(paper_ids):
         fields = as_record_fields(records_by_id[pid].get("fields"))
         best = None
@@ -275,13 +280,14 @@ def _evidence_hits(
             has_a, has_b = vocab.mentions(a_name, sentence), vocab.mentions(b_name, sentence)
             if has_a and has_b:
                 weight, match = 1.0, "mentions both"
-            elif (has_a and pid in papers_b and len(papers_a) <= len(papers_b)) or (
-                has_b and pid in papers_a and len(papers_b) <= len(papers_a)
+            elif (has_a and pid in papers_b and (len(papers_a) <= len(papers_b) or in_context(b_name, sentence))) or (
+                has_b and pid in papers_a and (len(papers_b) <= len(papers_a) or in_context(a_name, sentence))
             ):
-                # Only when the named concept is the rarer, more specific one.
-                # A limitation about a widely used concept (a ResNet batch-norm
-                # note) in a paper that also touches the rare one is about the
-                # common concept, not the pair.
+                # The named concept must be the rarer, more specific one, or the
+                # sentence must also name the other's setting ("ViT ... on medical
+                # images" for ChestX-ray14). A limitation about a widely used
+                # concept alone (a ResNet batch-norm note) in a paper that also
+                # touches the rare one is about the common concept, not the pair.
                 weight, match = 0.5, "mentions one; paper uses the other"
             elif semantic is not None and (has_a or has_b) and (score := semantic(sentence)) >= semantic_threshold:
                 # Names one concept and is close in meaning to the pair: a
@@ -418,7 +424,7 @@ def group_shared_evidence(ranked: list[dict]) -> list[dict]:
             if leader:
                 other = names[1] if name == names[0] else names[0]
                 other_type = gap["concept_b"]["type"] if other == names[1] else gap["concept_a"]["type"]
-                leader.setdefault("also_with", []).append({"name": other, "type": other_type,
+                leader.setdefault("also_with", []).append({"name": other, "type": other_type, "paired_with": name,
                                                           "total_S": gap["scores"]["total_S"]})
                 break
         if leader:

@@ -47,6 +47,19 @@ def raw_pair(a: str, b: str) -> frozenset:
     return frozenset({a.strip().lower(), b.strip().lower()})
 
 
+def listed_pairs(candidates: list[dict]) -> list[frozenset]:
+    """Every pair the output claims, in rank order. A grouped gap lists its
+    merged partners under also_with; those are claims too, so they are scored
+    (right after their group's leader) exactly as before grouping."""
+    out = []
+    for g in candidates:
+        a, b = g["concept_a"]["name"], g["concept_b"]["name"]
+        out.append(pair(a, b))
+        for other in g.get("also_with", []):
+            out.append(pair(other["paired_with"], other["name"]))
+    return out
+
+
 def scores(predicted: list[frozenset], gold: set[frozenset], k: int) -> dict:
     unique = list(dict.fromkeys(predicted))
     hits = [p for p in unique if p in gold]
@@ -93,15 +106,11 @@ def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None,
     # 3. + normalisation (novelty-only ranking).
     no_evidence = gd.GapConfig(top_k=1000, weights=(1.0, 0.0, 0.0, 0.0), min_novelty=min_novelty)
     out = gd.find_gaps(records, no_evidence, embed_fn)
-    results["3_graph+norm"] = scores(
-        [pair(g["concept_a"]["name"], g["concept_b"]["name"]) for g in out["candidates"]], gold, k
-    )
+    results["3_graph+norm"] = scores(listed_pairs(out["candidates"]), gold, k)
 
     # 4. Full method.
     out = gd.find_gaps(records, config, embed_fn)
-    results["4_full"] = scores(
-        [pair(g["concept_a"]["name"], g["concept_b"]["name"]) for g in out["candidates"]], gold, k
-    )
+    results["4_full"] = scores(listed_pairs(out["candidates"]), gold, k)
     results["_parameters"] = out["parameters"]
     return results
 
