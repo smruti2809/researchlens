@@ -271,3 +271,16 @@ def test_one_finding_is_listed_once():
     out = gd.group_shared_evidence(ranked)
     assert [x["concept_b"]["name"] for x in out] == ["Semantic segmentation", "CIFAR-10"]
     assert [o["name"] for o in out[0]["also_with"]] == ["MS COCO", "Object detection"]
+
+
+def test_common_concept_counts_when_sentence_names_the_others_setting():
+    records = [rec(str(i), ["Vision Transformer"]) for i in range(1, 6)] + [
+        rec("6", ["Vision Transformer"], ["ChestX-ray14"],
+            limitations=["Vision Transformer has a high memory cost on medical images."]),
+        rec("7", ["CNN"], ["ChestX-ray14"]),
+    ]
+    mapping, _ = gd.normalise_concepts(records)
+    graph = gd.build_concept_graph(records, mapping)
+    gap = gd.rank_candidates(graph, [("method:Vision Transformer", "dataset:ChestX-ray14")], records, 0, 1,
+                             gd.GapConfig(min_concept_papers=1))[0]
+    assert [e["paper_id"] for e in gap["evidence"]] == ["6"]
