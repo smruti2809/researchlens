@@ -21,10 +21,12 @@ Labels file:  {"gaps": [["concept A", "concept B"], ...]}       (manually labell
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
 from services import gap_discovery as gd
+from evaluation.export_labelling_sheet import load_records
 from services import vocab
 
 HERE = Path(__file__).resolve().parent
@@ -115,18 +117,51 @@ def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None,
     return results
 
 
+def load_labels(path: Path) -> list[list[str]]:
+    """JSON {"gaps": [[a, b], ...]} or a labelling CSV. In a CSV only rows
+    marked agreed = yes count when that column is filled in anywhere."""
+    if path.suffix.lower() != ".csv":
+        return json.loads(path.read_text(encoding="utf-8"))["gaps"]
+    with path.open(newline="", encoding="utf-8-sig") as fh:
+        rows = [r for r in csv.DictReader(fh) if (r.get("concept_a") or "").strip() and (r.get("concept_b") or "").strip()]
+    rows = [r for r in rows if not (r.get("reason") or "").startswith("EXAMPLE ROW")]
+    if any((r.get("agreed") or "").strip() for r in rows):
+        rows = [r for r in rows if (r.get("agreed") or "").strip().lower() in {"yes", "y", "true", "1"}]
+    return [[r["concept_a"].strip(), r["concept_b"].strip()] for r in rows]
+
+
+def print_agreement(paths: list[str]) -> None:
+    """Pairwise overlap between labellers (Jaccard). Low agreement means the
+    gap definition needs discussing before the labels are merged."""
+    sets = {Path(p).stem: {pair(a, b) for a, b in load_labels(Path(p))} for p in paths}
+    names = list(sets)
+    for name in names:
+        print(f"{name}: {len(sets[name])} gaps")
+    for i, x in enumerate(names):
+        for y in names[i + 1:]:
+            both, either = sets[x] & sets[y], sets[x] | sets[y]
+            j = len(both) / len(either) if either else 0.0
+            print(f"{x} vs {y}: {len(both)} in common, Jaccard = {j:.2f}")
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--records", default=HERE / "sample_records.json")
     parser.add_argument("--labels", default=HERE / "sample_labels.json")
+    parser.add_argument("--owner", help="owner_id, when several accounts uploaded papers")
+    parser.add_argument("--agreement", nargs="+", metavar="LABELS_CSV",
+                        help="Only report how far labellers agree (two or more labels_<name>.csv).")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--semantic", action="store_true", help="Use Sentence Transformers embeddings.")
     parser.add_argument("--min-novelty", type=float, default=0.2,
                         help="Novelty filter (default 0.2). Tiny or synthetic corpora may need 0.")
     args = parser.parse_args()
 
-    records = json.loads(Path(args.records).read_text())["records"]
-    labels = json.loads(Path(args.labels).read_text())["gaps"]
+    if args.agreement:
+        print_agreement(args.agreement)
+        return
+    records = load_records(Path(args.records), args.owner)
+    labels = load_labels(Path(args.labels))
     embed_fn = None
     if args.semantic:
         from services.embeddings import embed_texts
