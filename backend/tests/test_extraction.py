@@ -142,3 +142,16 @@ def test_real_pdf_layout_quirks():
     assert {"Natural Questions", "TriviaQA"} <= set(f["datasets"])   # numbered citations count half
     assert not any(r.startswith("4.2") or "COMPARISON" in r for r in f["results"])
     assert not any("±" in r for r in f["results"])               # table row is not a result
+
+
+def test_year_sources_in_order():
+    cites = "We build on (Krizhevsky et al., 2012) and (Simonyan and Zisserman, 2014) and (He et al., 2016). " * 3
+    # 1. arXiv id in the file name wins.
+    assert se.extract_fields(cites, cites, filename="2201.03545.pdf")["year"] == 2022
+    # 2. arXiv stamp in the text.
+    assert se._guess_year("A ConvNet for the 2020s\\n" + cites + "\\narXiv:2201.03545v2 [cs.CV] 2 Mar 2022") == 2022
+    # 3. venue line.
+    assert se._guess_year("Published as a conference paper at ICLR 2021\\n" + cites) == 2021
+    # 4. citation years are ignored: no other year left -> None, not 2012.
+    assert se._guess_year(cites) is None
+    assert se.year_from_arxiv_id("my notes 2024.pdf") is None

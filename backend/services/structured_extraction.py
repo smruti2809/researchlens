@@ -94,7 +94,7 @@ def _clip(sentence: str, limit: int = 400) -> str:
 # Public API
 # ---------------------------------------------------------------------------
 
-def extract_fields(context_text: str, full_text: str | None = None) -> dict:
+def extract_fields(context_text: str, full_text: str | None = None, filename: str | None = None) -> dict:
     """Extract a structured record.
 
     Args:
@@ -103,14 +103,22 @@ def extract_fields(context_text: str, full_text: str | None = None) -> dict:
         full_text: the whole cleaned paper, used by the heuristic extractor
             (free to process, and limitations/future work are often deep
             in the paper). Falls back to context_text.
+        filename: the uploaded file name; an arXiv id in it ("2201.03545.pdf")
+            gives the most reliable publication year.
     """
     heuristic = _extract_heuristic(full_text or context_text)
+    year = year_from_arxiv_id(filename or "")
+    if year:
+        heuristic["year"] = year
 
     api_key = settings.llm_api_key()
     if api_key:
         try:
             llm = _extract_llm(context_text, api_key, full_text or context_text)
-            return _merge(llm, heuristic)
+            merged = _merge(llm, heuristic)
+            if year:
+                merged["year"] = year
+            return merged
         except Exception:
             # Never let an LLM/network problem block an upload.
             pass
@@ -425,14 +433,36 @@ def _guess_title(text: str) -> str:
     return ""
 
 
+def year_from_arxiv_id(text: str) -> int | None:
+    """2201.03545 -> 2022 (new-style arXiv ids are YYMM.NNNNN)."""
+    match = re.search(r"(?<!\d)(\d{2})(0[1-9]|1[0-2])\.\d{4,5}(?:v\d+)?(?!\d)", text or "")
+    if not match:
+        return None
+    year = 2000 + int(match.group(1))
+    return year if 2007 <= year <= date.today().year else None
+
+
 def _guess_year(text: str) -> int | None:
-    head = (text or "")[:4000]
+    """Publication year, most reliable source first:
+    1. the arXiv stamp on page 1 ("arXiv:2201.03545v2 [cs.CV] 2 Mar 2022");
+    2. a venue line ("Published as a conference paper at ICLR 2021", "CVPR 2021");
+    3. the most common year in the first page, ignoring years inside citations
+       ("(Krizhevsky et al., 2012)", "[12]"), which are other papers' years."""
+    text = text or ""
     current = date.today().year
-    arxiv = re.search(r"arXiv:(\d{2})(\d{2})\.\d{4,5}", head)
-    if arxiv:
-        year = 2000 + int(arxiv.group(1))
+    stamp = re.search(r"arXiv:\s*(\d{2})(0[1-9]|1[0-2])\.\d{4,5}", text[:20000])
+    if stamp:
+        year = 2000 + int(stamp.group(1))
         if 2007 <= year <= current:
             return year
+    venue = re.search(
+        r"(?:published (?:as|in)[^\n]{0,60}?|proceedings of[^\n]{0,60}?|\b(?:ICLR|NeurIPS|NIPS|ICML|CVPR|ICCV|ECCV|"
+        r"ACL|EMNLP|NAACL|AAAI|IJCAI|MICCAI|KDD|WACV|BMVC)\s*['’]?)((?:19|20)\d{2})\b",
+        text[:4000], re.IGNORECASE,
+    )
+    if venue and int(venue.group(1)) <= current:
+        return int(venue.group(1))
+    head = _CITATION.sub(" ", text[:4000])
     years = [int(y) for y in re.findall(r"\b(19[89]\d|20[0-4]\d)\b", head) if int(y) <= current]
     if not years:
         return None
