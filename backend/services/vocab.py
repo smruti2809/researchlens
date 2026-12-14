@@ -106,7 +106,7 @@ DATASETS: dict[str, list[str]] = {
     "MNIST": ["MNIST"],
     "Fashion-MNIST": ["Fashion-MNIST", "FashionMNIST"],
     "MS COCO": ["MS COCO", "MSCOCO", "COCO"],
-    "Pascal VOC": ["Pascal VOC", "PASCAL VOC"],
+    "Pascal VOC": ["Pascal VOC", "PASCAL VOC", "VOC"],
     "Cityscapes": ["Cityscapes"],
     "ADE20K": ["ADE20K", "ADE20k"],
     "Synapse": ["Synapse multi-organ", "Synapse"],

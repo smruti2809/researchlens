@@ -415,7 +415,7 @@ def clean_method_name(name: str) -> str:
     capital letter ("MobileViT", "TransUNet", "BERT"), and trailing generic
     words are dropped ("MobileViT block" -> "MobileViT"). Plain phrases such as
     "simple", "pre-training task" or "masked image modeling task" give ""."""
-    name = name.strip(" .,;:")
+    name = name.strip(" .,;:-")
     while _GENERIC_TAIL.search(name):
         name = _GENERIC_TAIL.sub("", name).strip()
     if not re.search(r"[A-Z]", name):
@@ -433,7 +433,8 @@ def _method_name(phrase: str, sentence: str) -> str:
     appositive = re.search(re.escape(phrase.strip()) + r"\s*,\s*(?:the\s+)?([A-Z][A-Za-z0-9\-]{1,30})\b", sentence)
     if appositive:
         return appositive.group(1)
-    acronym = re.findall(r"\b([A-Z][A-Z0-9\-]{1,14})\b", phrase)
+    # Mixed-case, hyphenated names: "MLP-Mixer", "T2T-ViT", "MobileViT", "BERT".
+    acronym = re.findall(r"\b([A-Z][A-Za-z0-9]*[A-Z0-9][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*)", phrase)
     if acronym:
         return acronym[-1]
     return phrase.strip()
