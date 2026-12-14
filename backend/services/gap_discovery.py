@@ -65,6 +65,10 @@ class GapConfig:
     min_concept_papers: int = 2
     # Below this many papers the thresholds are not meaningful (a warning is added).
     min_papers_for_results: int = 20
+    # Umbrella concepts: a concept in more than this fraction of papers (e.g.
+    # "Transformer" in 20 of 32) pairs with everything by chance, so it is
+    # not used in gap candidates. Reported in the response.
+    max_concept_fraction: float = 0.5
 
 
 # ---------------------------------------------------------------------------
@@ -248,19 +252,39 @@ def _evidence_hits(
     paper_ids: set[str],
     field_name: str,
     names: tuple[str, str],
+    papers_a: set[str],
+    papers_b: set[str],
     semantic: Callable[[str], float] | None,
     semantic_threshold: float,
 ) -> list[dict]:
+    """Evidence about THIS pair, not about either concept on its own.
+
+    weight 1.0: the sentence mentions both concepts (or is semantically close
+                to the pair when an embedding model is available);
+    weight 0.5: the sentence mentions one concept and its paper uses the other.
+    A sentence that only mentions one concept, in a paper without the other,
+    says nothing about the combination and is not counted."""
+    a_name, b_name = names
     hits = []
     for pid in sorted(paper_ids):
         fields = as_record_fields(records_by_id[pid].get("fields"))
+        best = None
         for sentence in fields[field_name]:
-            lexical = any(vocab.mentions(n, sentence) for n in names)
-            score = semantic(sentence) if (semantic and not lexical) else 0.0
-            if lexical or score >= semantic_threshold:
-                hits.append({"paper_id": pid, "field": field_name, "text": sentence,
-                             "match": "lexical" if lexical else f"semantic {score:.2f}"})
-                break  # one piece of evidence per paper per field
+            has_a, has_b = vocab.mentions(a_name, sentence), vocab.mentions(b_name, sentence)
+            if has_a and has_b:
+                weight, match = 1.0, "mentions both"
+            elif (has_a and pid in papers_b) or (has_b and pid in papers_a):
+                weight, match = 0.5, "mentions one; paper uses the other"
+            elif semantic is not None and (score := semantic(sentence)) >= semantic_threshold:
+                weight, match = 1.0, f"semantic {score:.2f}"
+            else:
+                continue
+            if best is None or weight > best["weight"]:
+                best = {"paper_id": pid, "field": field_name, "text": sentence, "match": match, "weight": weight}
+            if weight == 1.0:
+                break
+        if best:
+            hits.append(best)
     return hits
 
 
@@ -308,21 +332,32 @@ def rank_candidates(
                 denom = (np.linalg.norm(vec) * np.linalg.norm(target)) or 1.0
                 return float(vec @ target / denom)
 
-        lim = _evidence_hits(records_by_id, support, "limitations", names, semantic, config.semantic_evidence_threshold)
-        fut = _evidence_hits(records_by_id, support, "future_work", names, semantic, config.semantic_evidence_threshold)
+        lim = _evidence_hits(records_by_id, support, "limitations", names, a["papers"], b["papers"],
+                             semantic, config.semantic_evidence_threshold)
+        fut = _evidence_hits(records_by_id, support, "future_work", names, a["papers"], b["papers"],
+                             semantic, config.semantic_evidence_threshold)
 
-        n_score = 1.0 if beta <= alpha else (beta - weight) / (beta - alpha)
-        l_score = min(1.0, len({h["paper_id"] for h in lim}) / config.evidence_saturation)
-        f_score = min(1.0, len({h["paper_id"] for h in fut}) / config.evidence_saturation)
+        # Novelty against chance: if A is in n_a papers and B in n_b of N, they
+        # would appear together in about n_a*n_b/N papers by chance alone. A gap
+        # is a pair seen together much LESS often than that.
+        total_papers = graph.graph["total_papers"]
+        observed = len(edge["papers"])
+        expected = len(a["papers"]) * len(b["papers"]) / max(total_papers, 1)
+        n_score = max(0.0, 1.0 - observed / expected) if expected > 0 else 0.0
+        l_score = min(1.0, sum(h["weight"] for h in lim) / config.evidence_saturation)
+        f_score = min(1.0, sum(h["weight"] for h in fut) / config.evidence_saturation)
         t_score = _trend_signal(support, years)
         total = w1 * n_score + w2 * l_score + w3 * f_score + w4 * t_score
 
-        reasons = [f"Studied together in {len(edge['papers'])} of {graph.graph['total_papers']} papers "
-                   f"(M = {weight:.2f}, inside the band {alpha:.2f}-{beta:.2f})."]
+        reasons = [
+            f"Studied together in {observed} of {total_papers} papers (M = {weight:.2f}, inside the band "
+            f"{alpha:.2f}-{beta:.2f}); {a['name']} appears in {len(a['papers'])} papers and {b['name']} in "
+            f"{len(b['papers'])}, so about {expected:.1f} joint papers would be expected by chance."
+        ]
         if lim:
-            reasons.append(f"{len(lim)} paper(s) report related limitations.")
+            reasons.append(f"{len(lim)} paper(s) report limitations involving this combination.")
         if fut:
-            reasons.append(f"{len(fut)} paper(s) suggest related future work.")
+            reasons.append(f"{len(fut)} paper(s) suggest future work involving this combination.")
         if t_score >= 0.6:
             reasons.append("Papers on these concepts are concentrated in recent years.")
 
@@ -330,6 +365,8 @@ def rank_candidates(
             "concept_a": {"name": a["name"], "type": a["type"], "papers": len(a["papers"])},
             "concept_b": {"name": b["name"], "type": b["type"], "papers": len(b["papers"])},
             "co_occurrence": round(weight, 4),
+            "observed_papers": observed,
+            "expected_papers": round(expected, 2),
             "papers_with_both": sorted(edge["papers"]),
             "scores": {
                 "novelty_N": round(n_score, 3),
@@ -344,7 +381,7 @@ def rank_candidates(
         gap["statement"] = phrase_gap_statement(gap)
         ranked.append(gap)
 
-    ranked.sort(key=lambda g: (-g["scores"]["total_S"], g["co_occurrence"], g["concept_a"]["name"]))
+    ranked.sort(key=lambda g: (-g["scores"]["total_S"], -g["expected_papers"], g["concept_a"]["name"]))
     return ranked
 
 
@@ -404,7 +441,16 @@ def find_gaps(
         and len(graph.nodes[v]["papers"]) >= config.min_concept_papers
     ]
     split["excluded_low_support"] = len(split["candidates"]) - len(supported)
-    split["candidates"] = supported
+    max_papers = config.max_concept_fraction * len(records)
+    umbrella = sorted(
+        {graph.nodes[n]["name"] for n in graph.nodes if len(graph.nodes[n]["papers"]) > max_papers}
+    ) if len(records) >= config.min_papers_for_results else []
+    specific = [
+        (u, v) for u, v in supported
+        if graph.nodes[u]["name"] not in umbrella and graph.nodes[v]["name"] not in umbrella
+    ]
+    split["excluded_umbrella"] = len(supported) - len(specific)
+    split["candidates"] = specific
     ranked = rank_candidates(graph, split["candidates"], records, alpha, beta, config, embed_fn)
 
     warnings = []
@@ -439,6 +485,8 @@ def find_gaps(
             "excluded_above_beta": split["above_beta"],
             "excluded_low_support": split["excluded_low_support"],
             "min_concept_papers": config.min_concept_papers,
+            "excluded_umbrella": split["excluded_umbrella"],
+            "umbrella_concepts": umbrella,
         },
         "warnings": warnings,
         "normalisation_merges": merges,
