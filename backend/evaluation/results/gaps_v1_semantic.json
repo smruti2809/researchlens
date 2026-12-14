@@ -1,0 +1,298 @@
+{
+  "run": {
+    "commit": "d53dc95",
+    "created": "2026-12-14T17:09:38+00:00",
+    "papers": 32
+  },
+  "papers": 32,
+  "parameters": {
+    "alpha": 0.0312,
+    "beta": 0.0625,
+    "thresholds_from": "corpus percentiles",
+    "low_percentile": 25,
+    "high_percentile": 75,
+    "weights": {
+      "N": 0.4,
+      "L": 0.2,
+      "F": 0.2,
+      "T": 0.2
+    },
+    "semantic_matching": true
+  },
+  "graph": {
+    "concepts": 74,
+    "edges": 609,
+    "candidates": 113,
+    "excluded_below_alpha": 0,
+    "excluded_above_beta": 118,
+    "excluded_low_support": 249,
+    "min_concept_papers": 2,
+    "excluded_umbrella": 53,
+    "umbrella_concepts": [
+      "CNN",
+      "ImageNet",
+      "Transformer",
+      "Vision Transformer"
+    ],
+    "excluded_not_meaningful": 76,
+    "excluded_not_novel": 106,
+    "merged_shared_evidence": 1,
+    "ranked_candidates": 6
+  },
+  "warnings": [],
+  "normalisation_merges": [
+    {
+      "field": "methods",
+      "from": "MLP-",
+      "to": "MLP",
+      "rule": "embedding",
+      "similarity": 0.95
+    },
+    {
+      "field": "methods",
+      "from": "T2T-",
+      "to": "T2T",
+      "rule": "embedding",
+      "similarity": 0.937
+    },
+    {
+      "field": "datasets",
+      "from": "VOC",
+      "to": "Pascal VOC",
+      "rule": "alias"
+    }
+  ],
+  "candidates": [
+    {
+      "concept_a": {
+        "name": "Semantic segmentation",
+        "type": "task",
+        "papers": 15
+      },
+      "concept_b": {
+        "name": "DeiT",
+        "type": "method",
+        "papers": 4
+      },
+      "co_occurrence": 0.0312,
+      "observed_papers": 1,
+      "expected_papers": 1.88,
+      "papers_with_both": [
+        "32fb6dc2-f959-43c3-bd02-7a545b715591"
+      ],
+      "scores": {
+        "novelty_N": 0.467,
+        "limitations_L": 0.25,
+        "future_work_F": 0.25,
+        "trend_T": 0.786,
+        "total_S": 0.444
+      },
+      "reasons": [
+        "Studied together in 1 of 32 papers (M = 0.03, inside the band 0.03-0.06); Semantic segmentation appears in 15 papers and DeiT in 4, so about 1.9 joint papers would be expected by chance.",
+        "1 paper(s) report limitations involving this combination.",
+        "1 paper(s) suggest future work involving this combination.",
+        "Papers on these concepts are concentrated in recent years."
+      ],
+      "evidence": [
+        {
+          "paper_id": "32fb6dc2-f959-43c3-bd02-7a545b715591",
+          "field": "limitations",
+          "text": "Note that while Swin Transformer and ResNe(X)t are directly applicable to all the above frameworks because of their hierarchical feature maps, DeiT only produces a single resolution of feature maps and cannot be directly applied.",
+          "match": "mentions one; paper uses the other",
+          "weight": 0.5
+        },
+        {
+          "paper_id": "77858d47-8d4f-4833-9696-b9818d3d91c7",
+          "field": "future_work",
+          "text": "We hope our method can serve as a solid baseline for semantic segmentation and motivate further research.",
+          "match": "mentions one; semantic 0.56",
+          "weight": 0.5
+        }
+      ],
+      "statement": "Potential research gap: Semantic segmentation (task) with DeiT (method) is studied together in only 1 paper(s), supported by reported limitations and future-work suggestions."
+    },
+    {
+      "concept_a": {
+        "name": "MS COCO",
+        "type": "dataset",
+        "papers": 14
+      },
+      "concept_b": {
+        "name": "DeiT",
+        "type": "method",
+        "papers": 4
+      },
+      "co_occurrence": 0.0312,
+      "observed_papers": 1,
+      "expected_papers": 1.75,
+      "papers_with_both": [
+        "32fb6dc2-f959-43c3-bd02-7a545b715591"
+      ],
+      "scores": {
+        "novelty_N": 0.429,
+        "limitations_L": 0.25,
+        "future_work_F": 0.0,
+        "trend_T": 0.639,
+        "total_S": 0.349
+      },
+      "reasons": [
+        "Studied together in 1 of 32 papers (M = 0.03, inside the band 0.03-0.06); MS COCO appears in 14 papers and DeiT in 4, so about 1.8 joint papers would be expected by chance.",
+        "1 paper(s) report limitations involving this combination.",
+        "Papers on these concepts are concentrated in recent years.",
+        "The same evidence also supports pairing with: Object detection (merged into this gap)."
+      ],
+      "evidence": [
+        {
+          "paper_id": "32fb6dc2-f959-43c3-bd02-7a545b715591",
+          "field": "limitations",
+          "text": "Note that while Swin Transformer and ResNe(X)t are directly applicable to all the above frameworks because of their hierarchical feature maps, DeiT only produces a single resolution of feature maps and cannot be directly applied.",
+          "match": "mentions one; paper uses the other",
+          "weight": 0.5
+        }
+      ],
+      "statement": "Potential research gap: MS COCO (dataset) with DeiT (method) is studied together in only 1 paper(s), supported by reported limitations; the same evidence also covers Object detection.",
+      "also_with": [
+        {
+          "name": "Object detection",
+          "type": "task",
+          "paired_with": "DeiT",
+          "total_S": 0.334
+        }
+      ]
+    },
+    {
+      "concept_a": {
+        "name": "Pascal VOC",
+        "type": "dataset",
+        "papers": 4
+      },
+      "concept_b": {
+        "name": "ResNet",
+        "type": "method",
+        "papers": 14
+      },
+      "co_occurrence": 0.0312,
+      "observed_papers": 1,
+      "expected_papers": 1.75,
+      "papers_with_both": [
+        "d9a51a17-b915-4758-ae58-92b1f1321fb3"
+      ],
+      "scores": {
+        "novelty_N": 0.429,
+        "limitations_L": 0.0,
+        "future_work_F": 0.0,
+        "trend_T": 0.563,
+        "total_S": 0.284
+      },
+      "reasons": [
+        "Studied together in 1 of 32 papers (M = 0.03, inside the band 0.03-0.06); Pascal VOC appears in 4 papers and ResNet in 14, so about 1.8 joint papers would be expected by chance."
+      ],
+      "evidence": [],
+      "statement": "Potential research gap: Pascal VOC (dataset) with ResNet (method) is studied together in only 1 paper(s)."
+    },
+    {
+      "concept_a": {
+        "name": "ResNet",
+        "type": "method",
+        "papers": 14
+      },
+      "concept_b": {
+        "name": "Edge deployment",
+        "type": "task",
+        "papers": 3
+      },
+      "co_occurrence": 0.0312,
+      "observed_papers": 1,
+      "expected_papers": 1.31,
+      "papers_with_both": [
+        "77858d47-8d4f-4833-9696-b9818d3d91c7"
+      ],
+      "scores": {
+        "novelty_N": 0.238,
+        "limitations_L": 0.25,
+        "future_work_F": 0.0,
+        "trend_T": 0.625,
+        "total_S": 0.27
+      },
+      "reasons": [
+        "Studied together in 1 of 32 papers (M = 0.03, inside the band 0.03-0.06); ResNet appears in 14 papers and Edge deployment in 3, so about 1.3 joint papers would be expected by chance.",
+        "1 paper(s) report limitations involving this combination.",
+        "Papers on these concepts are concentrated in recent years."
+      ],
+      "evidence": [
+        {
+          "paper_id": "77858d47-8d4f-4833-9696-b9818d3d91c7",
+          "field": "limitations",
+          "text": "One limitation is that although our smallest 3.7M parameters model is smaller than the known CNN’s model, it is unclear whether it can work well in a chip of edge device with only 100k memory.",
+          "match": "mentions one; paper uses the other",
+          "weight": 0.5
+        }
+      ],
+      "statement": "Potential research gap: ResNet (method) with Edge deployment (task) is studied together in only 1 paper(s), supported by reported limitations."
+    },
+    {
+      "concept_a": {
+        "name": "Faster R-CNN",
+        "type": "method",
+        "papers": 6
+      },
+      "concept_b": {
+        "name": "Semantic segmentation",
+        "type": "task",
+        "papers": 15
+      },
+      "co_occurrence": 0.0625,
+      "observed_papers": 2,
+      "expected_papers": 2.81,
+      "papers_with_both": [
+        "ccf53622-5ae2-4eff-a2c2-869ce5f6b83c",
+        "d9a51a17-b915-4758-ae58-92b1f1321fb3"
+      ],
+      "scores": {
+        "novelty_N": 0.289,
+        "limitations_L": 0.0,
+        "future_work_F": 0.0,
+        "trend_T": 0.692,
+        "total_S": 0.254
+      },
+      "reasons": [
+        "Studied together in 2 of 32 papers (M = 0.06, inside the band 0.03-0.06); Faster R-CNN appears in 6 papers and Semantic segmentation in 15, so about 2.8 joint papers would be expected by chance.",
+        "Papers on these concepts are concentrated in recent years."
+      ],
+      "evidence": [],
+      "statement": "Potential research gap: Faster R-CNN (method) with Semantic segmentation (task) is studied together in only 2 paper(s)."
+    },
+    {
+      "concept_a": {
+        "name": "ResNet",
+        "type": "method",
+        "papers": 14
+      },
+      "concept_b": {
+        "name": "JFT-300M",
+        "type": "dataset",
+        "papers": 6
+      },
+      "co_occurrence": 0.0625,
+      "observed_papers": 2,
+      "expected_papers": 2.62,
+      "papers_with_both": [
+        "95d23408-bd6f-409b-b30e-fb315003d27e",
+        "c1f07a6c-da27-4a43-b0a6-bba013c3bd4b"
+      ],
+      "scores": {
+        "novelty_N": 0.238,
+        "limitations_L": 0.0,
+        "future_work_F": 0.0,
+        "trend_T": 0.643,
+        "total_S": 0.224
+      },
+      "reasons": [
+        "Studied together in 2 of 32 papers (M = 0.06, inside the band 0.03-0.06); ResNet appears in 14 papers and JFT-300M in 6, so about 2.6 joint papers would be expected by chance.",
+        "Papers on these concepts are concentrated in recent years."
+      ],
+      "evidence": [],
+      "statement": "Potential research gap: ResNet (method) with JFT-300M (dataset) is studied together in only 2 paper(s)."
+    }
+  ]
+}
