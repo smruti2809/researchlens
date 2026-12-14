@@ -155,3 +155,15 @@ def test_year_sources_in_order():
     # 4. citation years are ignored: no other year left -> None, not 2012.
     assert se._guess_year(cites) is None
     assert se.year_from_arxiv_id("my notes 2024.pdf") is None
+
+
+def test_proposed_method_names_must_be_real_names():
+    assert se.clean_method_name("MobileViT block") == "MobileViT"
+    assert se.clean_method_name("simple") == ""
+    assert se.clean_method_name("pre-training task") == ""
+    assert se.clean_method_name("masked image modeling task") == ""
+    assert se.clean_method_name("TransUNet") == "TransUNet"
+    t = ("Abstract\\nWe propose a simple, effective, and scalable form of a masked autoencoder for visual representation learning. "
+         "We introduce a masked image modeling task to pretrain vision Transformers.\\n")
+    methods = se.extract_fields(t, t)["methods"]
+    assert "simple" not in methods and not any("task" in m for m in methods)
