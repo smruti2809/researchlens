@@ -69,7 +69,7 @@ def _no_alias_mapping(records):
     return mapping
 
 
-def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None) -> dict:
+def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None, min_novelty: float = 0.2) -> dict:
     gold = {pair(a, b) for a, b in gold_pairs}
     gold_raw = {raw_pair(a, b) for a, b in gold_pairs}
     results = {}
@@ -78,7 +78,7 @@ def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None)
     flagged = gd.frequency_baseline(records, threshold=1)
     results["1_baseline"] = scores([raw_pair(g["method"], g["dataset"]) for g in flagged], gold_raw, k)
 
-    config = gd.GapConfig(top_k=1000)
+    config = gd.GapConfig(top_k=1000, min_novelty=min_novelty)
 
     # 2. Graph + thresholds without normalisation or evidence (rank by novelty only).
     mapping = _no_alias_mapping(records)
@@ -91,7 +91,7 @@ def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None)
     )
 
     # 3. + normalisation (novelty-only ranking).
-    no_evidence = gd.GapConfig(top_k=1000, weights=(1.0, 0.0, 0.0, 0.0))
+    no_evidence = gd.GapConfig(top_k=1000, weights=(1.0, 0.0, 0.0, 0.0), min_novelty=min_novelty)
     out = gd.find_gaps(records, no_evidence, embed_fn)
     results["3_graph+norm"] = scores(
         [pair(g["concept_a"]["name"], g["concept_b"]["name"]) for g in out["candidates"]], gold, k
@@ -112,6 +112,8 @@ def main() -> None:
     parser.add_argument("--labels", default=HERE / "sample_labels.json")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--semantic", action="store_true", help="Use Sentence Transformers embeddings.")
+    parser.add_argument("--min-novelty", type=float, default=0.2,
+                        help="Novelty filter (default 0.2). Tiny or synthetic corpora may need 0.")
     args = parser.parse_args()
 
     records = json.loads(Path(args.records).read_text())["records"]
@@ -122,7 +124,7 @@ def main() -> None:
 
         embed_fn = embed_texts
 
-    results = run(records, labels, args.k, embed_fn)
+    results = run(records, labels, args.k, embed_fn, args.min_novelty)
     params = results.pop("_parameters")
     print(f"Papers: {len(records)}   Reference gaps: {len(labels)}   "
           f"alpha={params['alpha']} beta={params['beta']}   semantic={params['semantic_matching']}\n")
@@ -131,6 +133,10 @@ def main() -> None:
     print("-" * len(header))
     for name, s in results.items():
         print(f"{name:<15}{s['predicted']:>10}{s['correct']:>9}{s['precision']:>11}{s['recall']:>8}{s['f1']:>7}{s[f'precision@{args.k}']:>7}")
+    if any(s["predicted"] == 0 for s in results.values()):
+        print("\nNote: a variant predicted no gaps. On a small corpus no pair is rarer than chance, so the "
+              "novelty filter removes everything. Use a real corpus (20+ papers), or --min-novelty 0 to "
+              "see the ranking without the filter.")
 
 
 if __name__ == "__main__":
