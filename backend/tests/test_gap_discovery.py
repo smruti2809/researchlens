@@ -233,3 +233,41 @@ def test_impossible_pairs_and_building_blocks_are_not_gaps():
     assert not any("Attention mechanism" in n for n in names)
     assert all(g["scores"]["novelty_N"] >= 0.2 for g in result["candidates"])
     assert result["graph"]["excluded_not_meaningful"] > 0
+
+
+def test_detectors_need_detection_datasets_and_backbones_are_alternatives():
+    from services import vocab
+
+    assert not vocab.method_fits_dataset("Faster R-CNN", "CIFAR-10")
+    assert vocab.method_fits_dataset("Faster R-CNN", "MS COCO")
+    assert vocab.method_fits_dataset("U-Net", "ACDC")
+    assert vocab.method_fits_dataset("ResNet", "CIFAR-10")          # general-purpose: not restricted
+    assert vocab.method_fits_dataset("Faster R-CNN", "NewDataset")  # unknown dataset: not restricted
+    assert vocab.substitutes("ResNet", "MobileNet")
+    assert not vocab.substitutes("ResNet", "Faster R-CNN")
+
+
+def test_one_sided_evidence_must_name_the_rarer_concept():
+    records = [rec(str(i), ["ResNet"]) for i in range(1, 6)] + [
+        rec("6", ["ResNet"], ["JFT-300M"], limitations=["BN in a ResNet-50 does not scale."]),
+        rec("7", ["DeiT"], ["JFT-300M"]),
+    ]
+    mapping, _ = gd.normalise_concepts(records)
+    graph = gd.build_concept_graph(records, mapping)
+    gap = gd.rank_candidates(graph, [("method:ResNet", "dataset:JFT-300M")], records, 0, 1,
+                             gd.GapConfig(min_concept_papers=1))[0]
+    assert gap["evidence"] == []   # the sentence is about ResNet (common), not the pair
+
+
+def test_one_finding_is_listed_once():
+    shared = [{"paper_id": "p", "field": "limitations", "text": "DeiT cannot be applied directly.", "weight": 0.5, "match": "x"}]
+
+    def g(a, b, s, ev):
+        return {"concept_a": {"name": a, "type": "method"}, "concept_b": {"name": b, "type": "task"},
+                "scores": {"total_S": s}, "evidence": list(ev), "reasons": [], "statement": "gap."}
+
+    ranked = [g("DeiT", "Semantic segmentation", 0.4, shared), g("DeiT", "MS COCO", 0.35, shared),
+              g("ResNet", "CIFAR-10", 0.3, []), g("DeiT", "Object detection", 0.33, shared)]
+    out = gd.group_shared_evidence(ranked)
+    assert [x["concept_b"]["name"] for x in out] == ["Semantic segmentation", "CIFAR-10"]
+    assert [o["name"] for o in out[0]["also_with"]] == ["MS COCO", "Object detection"]
