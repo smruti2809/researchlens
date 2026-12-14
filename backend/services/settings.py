@@ -61,11 +61,11 @@ def chroma_dir() -> Path:
 # --- Upload limits -------------------------------------------------------
 
 def max_upload_bytes() -> int:
-    return _int("MAX_UPLOAD_MB", 20) * 1024 * 1024
+    return _int("MAX_UPLOAD_MB", 50) * 1024 * 1024
 
 
 def max_pdf_pages() -> int:
-    return _int("MAX_PDF_PAGES", 100)
+    return _int("MAX_PDF_PAGES", 200)
 
 
 def extraction_timeout_seconds() -> float:

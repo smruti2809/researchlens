@@ -361,7 +361,8 @@ def _extract_heuristic(text: str) -> dict:
             continue
         match = _PROPOSE_METHOD.search(sentence)
         if match:
-            name = _method_name(match.group(2) or match.group(1), sentence)
+            raw = _method_name(match.group(2) or match.group(1), sentence)
+            name = vocab.canonical("methods", raw) or clean_method_name(raw)
             if 2 <= len(name) <= 60 and not vocab.canonical("tasks", name):
                 canon = vocab.canonical("methods", name) or name
                 if canon not in record["methods"]:
@@ -400,6 +401,26 @@ def _extract_heuristic(text: str) -> dict:
     if record["problem"]:
         record["evidence"]["problem"] = [{"value": "problem", "text": _clip(record["problem"])}]
     return record
+
+
+_GENERIC_TAIL = re.compile(
+    r"\s+(?:block|blocks|module|modules|layer|layers|network|networks|model|models|architecture|"
+    r"framework|approach|method|strategy|scheme|task|tasks|pipeline|design|family)$",
+    re.IGNORECASE,
+)
+
+
+def clean_method_name(name: str) -> str:
+    """A proposed method only counts if it is a real name: it must contain a
+    capital letter ("MobileViT", "TransUNet", "BERT"), and trailing generic
+    words are dropped ("MobileViT block" -> "MobileViT"). Plain phrases such as
+    "simple", "pre-training task" or "masked image modeling task" give ""."""
+    name = name.strip(" .,;:")
+    while _GENERIC_TAIL.search(name):
+        name = _GENERIC_TAIL.sub("", name).strip()
+    if not re.search(r"[A-Z]", name):
+        return ""
+    return name
 
 
 def _method_name(phrase: str, sentence: str) -> str:

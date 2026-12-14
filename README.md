@@ -234,7 +234,7 @@ patterns; they are still delimited in the prompt and checked at the output.
 
 ### Security summary
 
-- Uploads: PDF signature check, size and page limits, extraction timeout,
+- Uploads: PDF signature check, size (50 MB) and page (200) limits, extraction timeout,
   encrypted PDFs refused, safe filenames, processed in memory.
 - Accounts: PBKDF2-hashed passwords, expiring JWTs, login rate limit,
   identical errors for unknown user and wrong password.
