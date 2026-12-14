@@ -135,6 +135,11 @@ def print_agreement(paths: list[str]) -> None:
     gap definition needs discussing before the labels are merged."""
     sets = {Path(p).stem: {pair(a, b) for a, b in load_labels(Path(p))} for p in paths}
     names = list(sets)
+    empty = [n for n in names if not sets[n]]
+    if empty:
+        print(f"Not labelled yet: {', '.join(empty)}. Open each labels_<name>.csv in Excel, delete the "
+              "example row, add one row per gap, save as CSV, then run this again.")
+        return
     for name in names:
         print(f"{name}: {len(sets[name])} gaps")
     for i, x in enumerate(names):
@@ -160,8 +165,14 @@ def main() -> None:
     if args.agreement:
         print_agreement(args.agreement)
         return
+    if not Path(args.labels).exists():
+        raise SystemExit(f"{args.labels} does not exist yet. Make it after the labelling meeting: copy the "
+                         "rows from every labels_<name>.csv into it and write yes in 'agreed' for the gaps "
+                         "the team accepts.")
     records = load_records(Path(args.records), args.owner)
     labels = load_labels(Path(args.labels))
+    if not labels:
+        raise SystemExit(f"{args.labels} has no agreed gaps yet (write yes in the 'agreed' column).")
     embed_fn = None
     if args.semantic:
         from services.embeddings import embed_texts
