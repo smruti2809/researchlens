@@ -249,6 +249,55 @@ PARTS: dict[str, str] = {
 }
 
 
+# Building blocks used inside most architectures. They are real concepts, but
+# "X + attention" is not a research direction, so they never form gap pairs.
+COMPONENTS: set[str] = {"Attention mechanism", "MLP", "Transfer Learning", "Autoencoder"}
+
+# Which tasks a dataset has labels for. A dataset-task pair outside this list
+# (CIFAR-100 + semantic segmentation) cannot be studied, so it is not a gap.
+# Datasets not listed here are not restricted.
+DATASET_TASKS: dict[str, set[str]] = {
+    "CIFAR-10": {"Image classification"},
+    "CIFAR-100": {"Image classification"},
+    "ImageNet": {"Image classification", "Object detection"},  # ILSVRC also has a detection track
+    "ImageNet-21k": {"Image classification"},
+    "JFT-300M": {"Image classification"},
+    "VTAB": {"Image classification"},
+    "MNIST": {"Image classification"},
+    "Fashion-MNIST": {"Image classification"},
+    "Oxford-IIIT Pets": {"Image classification"},
+    "Oxford Flowers-102": {"Image classification"},
+    "MS COCO": {"Object detection", "Instance segmentation", "Semantic segmentation"},
+    "Pascal VOC": {"Object detection", "Semantic segmentation", "Image classification"},
+    "ADE20K": {"Semantic segmentation"},
+    "Cityscapes": {"Semantic segmentation", "Instance segmentation", "Autonomous driving"},
+    "KITTI": {"Object detection", "Autonomous driving"},
+    "Synapse": {"Medical image segmentation"},
+    "ACDC": {"Medical image segmentation"},
+    "BTCV": {"Medical image segmentation"},
+    "MSD": {"Medical image segmentation"},
+    "BraTS": {"Medical image segmentation"},
+    "ISBI": {"Medical image segmentation"},
+    "ChestX-ray14": {"Image classification", "Medical imaging"},
+    "SQuAD": {"Question answering"},
+    "Natural Questions": {"Question answering"},
+    "TriviaQA": {"Question answering"},
+    "IMDB": {"Sentiment analysis", "Text classification"},
+    "SST-2": {"Sentiment analysis", "Text classification"},
+    "CoNLL-2003": {"Named entity recognition"},
+}
+
+
+def dataset_supports(dataset: str, task: str) -> bool:
+    """False only when the dataset is known NOT to have labels for the task.
+    A task counts as supported if it, or a more specific kind of it, is listed
+    (ACDC supports Medical image segmentation, a kind of Semantic segmentation)."""
+    supported = DATASET_TASKS.get(dataset)
+    if supported is None:
+        return True
+    return any(task == t or task in ancestors(t) for t in supported)
+
+
 def ancestors(name: str) -> set[str]:
     out, seen = set(), name
     while seen in PARENTS and PARENTS[seen] not in out:
