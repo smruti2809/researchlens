@@ -154,3 +154,62 @@ def test_single_paper_pairs_are_not_gaps_and_small_corpus_warns():
     assert result["graph"]["excluded_low_support"] > 0
     assert any("Only 4 papers" in w for w in result["warnings"])
     assert any("alpha equals beta" in w for w in result["warnings"])
+
+
+def _shaped_corpus():
+    """24 papers. "Transformer" is in 16 (umbrella). "Swin Transformer" (8 papers)
+    and "U-Net" (8 papers) meet once: by chance ~2.7 joint papers were expected.
+    "LSTM" and "IMDB" are rare (2 papers) and meet once: ~0.17 expected."""
+    recs = []
+    for i in range(24):
+        methods, datasets = [], []
+        if i < 16:
+            methods.append("Transformer")
+        if 0 <= i < 8:
+            methods.append("Swin Transformer")
+        if 7 <= i < 15:
+            methods.append("U-Net")
+        if i in (20, 21):
+            methods.append("LSTM")
+        if i in (21, 22):
+            datasets.append("IMDB")
+        datasets.append("ImageNet" if i % 2 else "CIFAR-10")
+        lim = ["Swin Transformer is rarely combined with U-Net for medical data."] if i == 3 else []
+        recs.append(rec(str(i), methods, datasets, limitations=lim, year=2018 + i % 5))
+    return recs
+
+
+def test_novelty_is_measured_against_chance():
+    result = gd.find_gaps(_shaped_corpus(), gd.GapConfig(alpha=0.0, beta=0.1))
+    by_pair = {frozenset((g["concept_a"]["name"], g["concept_b"]["name"])): g for g in result["candidates"]}
+    swin_unet = by_pair[frozenset(("Swin Transformer", "U-Net"))]
+    assert swin_unet["observed_papers"] == 1 and swin_unet["expected_papers"] > 2
+    assert swin_unet["scores"]["novelty_N"] > 0.6
+    # Two rare concepts meeting once is MORE than chance: not novel.
+    rare = by_pair.get(frozenset(("LSTM", "IMDB")))
+    assert rare is None or rare["scores"]["novelty_N"] == 0
+    assert result["candidates"][0] is swin_unet
+
+
+def test_umbrella_concepts_are_not_gap_candidates():
+    result = gd.find_gaps(_shaped_corpus(), gd.GapConfig(alpha=0.0, beta=1.0))
+    assert "Transformer" in result["graph"]["umbrella_concepts"]
+    assert all("Transformer" not in (g["concept_a"]["name"], g["concept_b"]["name"]) for g in result["candidates"])
+
+
+def test_evidence_must_be_about_the_pair():
+    records = [
+        rec("1", ["Swin Transformer", "U-Net"], ["CIFAR-10"],
+            limitations=["Swin Transformer with U-Net needs large data."]),          # both -> 1.0
+        rec("2", ["Swin Transformer", "U-Net"], ["ImageNet"],
+            limitations=["Swin Transformer is slow."]),                              # one, paper has other -> 0.5
+        rec("3", ["Swin Transformer"], ["ImageNet"], limitations=["Swin Transformer is costly."]),  # unrelated -> 0
+        rec("4", ["U-Net"], ["CIFAR-10"]),
+    ]
+    mapping, _ = gd.normalise_concepts(records)
+    graph = gd.build_concept_graph(records, mapping)
+    gap = gd.rank_candidates(graph, [("method:Swin Transformer", "method:U-Net")], records, 0, 1,
+                             gd.GapConfig(min_concept_papers=1))[0]
+    weights = {e["paper_id"]: e["weight"] for e in gap["evidence"]}
+    assert weights == {"1": 1.0, "2": 0.5}
+    assert gap["scores"]["limitations_L"] == 0.75
