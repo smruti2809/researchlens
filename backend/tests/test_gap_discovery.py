@@ -101,7 +101,7 @@ def test_evidence_raises_rank():
         rec("a", ["Vision Transformer"], ["ChestX-ray14"], limitations=["Vision Transformer training is costly."], year=2024),
         rec("b", ["LSTM"], ["IMDB"], year=2018),
     ]
-    result = gd.find_gaps(records, gd.GapConfig(alpha=0.05, beta=0.5, min_concept_papers=1))
+    result = gd.find_gaps(records, gd.GapConfig(alpha=0.05, beta=0.5, min_concept_papers=1, min_novelty=0))
     top = result["candidates"][0]
     assert {top["concept_a"]["name"], top["concept_b"]["name"]} == {"Vision Transformer", "ChestX-ray14"}
     assert top["scores"]["limitations_L"] > 0
@@ -109,7 +109,7 @@ def test_evidence_raises_rank():
 
 
 def test_scores_are_bounded_and_statement_is_template():
-    result = gd.find_gaps(SAMPLE)
+    result = gd.find_gaps(SAMPLE, gd.GapConfig(min_novelty=0))
     assert result["candidates"]
     for gap in result["candidates"]:
         for value in gap["scores"].values():
@@ -213,3 +213,23 @@ def test_evidence_must_be_about_the_pair():
     weights = {e["paper_id"]: e["weight"] for e in gap["evidence"]}
     assert weights == {"1": 1.0, "2": 0.5}
     assert gap["scores"]["limitations_L"] == 0.75
+
+
+def test_impossible_pairs_and_building_blocks_are_not_gaps():
+    from services import vocab
+
+    assert not vocab.dataset_supports("CIFAR-100", "Semantic segmentation")
+    assert not vocab.dataset_supports("JFT-300M", "Object detection")
+    assert vocab.dataset_supports("ACDC", "Semantic segmentation")      # via medical image segmentation
+    assert vocab.dataset_supports("MS COCO", "Object detection")
+    assert vocab.dataset_supports("SomeNewDataset", "Object detection")  # unknown: not restricted
+    corpus = _shaped_corpus()
+    for r in corpus[:12]:
+        r["fields"]["tasks"] = ["Semantic segmentation"]
+        r["fields"]["methods"].append("Attention mechanism")
+    result = gd.find_gaps(corpus, gd.GapConfig(alpha=0.0, beta=1.0))
+    names = [{g["concept_a"]["name"], g["concept_b"]["name"]} for g in result["candidates"]]
+    assert not any({"CIFAR-10", "Semantic segmentation"} == n for n in names)
+    assert not any("Attention mechanism" in n for n in names)
+    assert all(g["scores"]["novelty_N"] >= 0.2 for g in result["candidates"])
+    assert result["graph"]["excluded_not_meaningful"] > 0

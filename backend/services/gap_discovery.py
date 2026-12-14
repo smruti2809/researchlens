@@ -69,6 +69,8 @@ class GapConfig:
     # "Transformer" in 20 of 32) pairs with everything by chance, so it is
     # not used in gap candidates. Reported in the response.
     max_concept_fraction: float = 0.5
+    # A gap must be rarer than chance: candidates need novelty N >= this.
+    min_novelty: float = 0.2
 
 
 # ---------------------------------------------------------------------------
@@ -275,8 +277,11 @@ def _evidence_hits(
                 weight, match = 1.0, "mentions both"
             elif (has_a and pid in papers_b) or (has_b and pid in papers_a):
                 weight, match = 0.5, "mentions one; paper uses the other"
-            elif semantic is not None and (score := semantic(sentence)) >= semantic_threshold:
-                weight, match = 1.0, f"semantic {score:.2f}"
+            elif semantic is not None and (has_a or has_b) and (score := semantic(sentence)) >= semantic_threshold:
+                # Names one concept and is close in meaning to the pair: a
+                # paraphrase of the other. A sentence naming neither concept
+                # ("a solid baseline for segmentation") is too generic to count.
+                weight, match = 0.5, f"mentions one; semantic {score:.2f}"
             else:
                 continue
             if best is None or weight > best["weight"]:
@@ -450,8 +455,22 @@ def find_gaps(
         if graph.nodes[u]["name"] not in umbrella and graph.nodes[v]["name"] not in umbrella
     ]
     split["excluded_umbrella"] = len(supported) - len(specific)
-    split["candidates"] = specific
+
+    def meaningful(u: str, v: str) -> bool:
+        a, b = graph.nodes[u], graph.nodes[v]
+        if a["name"] in vocab.COMPONENTS or b["name"] in vocab.COMPONENTS:
+            return False
+        kinds = {a["type"]: a["name"], b["type"]: b["name"]}
+        if "dataset" in kinds and "task" in kinds and not vocab.dataset_supports(kinds["dataset"], kinds["task"]):
+            return False  # e.g. CIFAR-100 has no segmentation labels: impossible, not a gap
+        return True
+
+    meaningful_pairs = [(u, v) for u, v in specific if meaningful(u, v)]
+    split["excluded_not_meaningful"] = len(specific) - len(meaningful_pairs)
+    split["candidates"] = meaningful_pairs
     ranked = rank_candidates(graph, split["candidates"], records, alpha, beta, config, embed_fn)
+    not_novel = [g for g in ranked if g["scores"]["novelty_N"] < config.min_novelty]
+    ranked = [g for g in ranked if g["scores"]["novelty_N"] >= config.min_novelty]
 
     warnings = []
     if len(records) < config.min_papers_for_results:
@@ -487,6 +506,9 @@ def find_gaps(
             "min_concept_papers": config.min_concept_papers,
             "excluded_umbrella": split["excluded_umbrella"],
             "umbrella_concepts": umbrella,
+            "excluded_not_meaningful": split["excluded_not_meaningful"],
+            "excluded_not_novel": len(not_novel),
+            "ranked_candidates": len(ranked),
         },
         "warnings": warnings,
         "normalisation_merges": merges,
