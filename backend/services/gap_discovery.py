@@ -263,7 +263,7 @@ def _evidence_hits(
 
     weight 1.0: the sentence mentions both concepts (or is semantically close
                 to the pair when an embedding model is available);
-    weight 0.5: the sentence mentions one concept and its paper uses the other.
+    weight 0.5: the sentence mentions the rarer concept and its paper uses the other.
     A sentence that only mentions one concept, in a paper without the other,
     says nothing about the combination and is not counted."""
     a_name, b_name = names
@@ -275,7 +275,13 @@ def _evidence_hits(
             has_a, has_b = vocab.mentions(a_name, sentence), vocab.mentions(b_name, sentence)
             if has_a and has_b:
                 weight, match = 1.0, "mentions both"
-            elif (has_a and pid in papers_b) or (has_b and pid in papers_a):
+            elif (has_a and pid in papers_b and len(papers_a) <= len(papers_b)) or (
+                has_b and pid in papers_a and len(papers_b) <= len(papers_a)
+            ):
+                # Only when the named concept is the rarer, more specific one.
+                # A limitation about a widely used concept (a ResNet batch-norm
+                # note) in a paper that also touches the rare one is about the
+                # common concept, not the pair.
                 weight, match = 0.5, "mentions one; paper uses the other"
             elif semantic is not None and (has_a or has_b) and (score := semantic(sentence)) >= semantic_threshold:
                 # Names one concept and is close in meaning to the pair: a
@@ -390,6 +396,44 @@ def rank_candidates(
     return ranked
 
 
+def group_shared_evidence(ranked: list[dict]) -> list[dict]:
+    """Collapse candidates that are one finding seen several ways.
+
+    "DeiT cannot be applied directly to dense prediction" supports DeiT +
+    object detection, DeiT + MS COCO and DeiT + semantic segmentation. Listing
+    it three times fills the top-k with one idea. Candidates that share a
+    concept and have exactly the same evidence sentences are merged into the
+    best-ranked one, with the others listed under "also_with"."""
+    kept: list[dict] = []
+    index: dict[tuple, dict] = {}
+    for gap in ranked:
+        texts = frozenset(e["text"] for e in gap["evidence"])
+        if not texts:
+            kept.append(gap)
+            continue
+        names = (gap["concept_a"]["name"], gap["concept_b"]["name"])
+        leader = None
+        for name in names:
+            leader = index.get((name, texts))
+            if leader:
+                other = names[1] if name == names[0] else names[0]
+                other_type = gap["concept_b"]["type"] if other == names[1] else gap["concept_a"]["type"]
+                leader.setdefault("also_with", []).append({"name": other, "type": other_type,
+                                                          "total_S": gap["scores"]["total_S"]})
+                break
+        if leader:
+            continue
+        kept.append(gap)
+        for name in names:
+            index.setdefault((name, texts), gap)
+    for gap in kept:
+        if gap.get("also_with"):
+            others = ", ".join(o["name"] for o in gap["also_with"])
+            gap["reasons"].append(f"The same evidence also supports pairing with: {others} (merged into this gap).")
+            gap["statement"] = gap["statement"].rstrip(".") + f"; the same evidence also covers {others}."
+    return kept
+
+
 def phrase_gap_statement(gap: dict) -> str:
     """A one-sentence, template-based description. No LLM is used, so the
     statement can never claim more than the computed evidence."""
@@ -463,6 +507,10 @@ def find_gaps(
         kinds = {a["type"]: a["name"], b["type"]: b["name"]}
         if "dataset" in kinds and "task" in kinds and not vocab.dataset_supports(kinds["dataset"], kinds["task"]):
             return False  # e.g. CIFAR-100 has no segmentation labels: impossible, not a gap
+        if "dataset" in kinds and "method" in kinds and not vocab.method_fits_dataset(kinds["method"], kinds["dataset"]):
+            return False  # e.g. Faster R-CNN on CIFAR-10: a detector on a classification-only set
+        if a["type"] == b["type"] == "method" and vocab.substitutes(a["name"], b["name"]):
+            return False  # ResNet vs MobileNet: alternatives, not a combination
         return True
 
     meaningful_pairs = [(u, v) for u, v in specific if meaningful(u, v)]
@@ -471,6 +519,8 @@ def find_gaps(
     ranked = rank_candidates(graph, split["candidates"], records, alpha, beta, config, embed_fn)
     not_novel = [g for g in ranked if g["scores"]["novelty_N"] < config.min_novelty]
     ranked = [g for g in ranked if g["scores"]["novelty_N"] >= config.min_novelty]
+    before_grouping = len(ranked)
+    ranked = group_shared_evidence(ranked)
 
     warnings = []
     if len(records) < config.min_papers_for_results:
@@ -508,6 +558,7 @@ def find_gaps(
             "umbrella_concepts": umbrella,
             "excluded_not_meaningful": split["excluded_not_meaningful"],
             "excluded_not_novel": len(not_novel),
+            "merged_shared_evidence": before_grouping - len(ranked),
             "ranked_candidates": len(ranked),
         },
         "warnings": warnings,

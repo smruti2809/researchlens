@@ -288,6 +288,43 @@ DATASET_TASKS: dict[str, set[str]] = {
 }
 
 
+# Methods built for particular tasks. A detector cannot be evaluated on a
+# classification-only dataset (Faster R-CNN + CIFAR-10), so such a
+# method-dataset pair is impossible, not a gap. Methods not listed are
+# general-purpose and not restricted.
+METHOD_TASKS: dict[str, set[str]] = {
+    "Faster R-CNN": {"Object detection", "Instance segmentation"},
+    "Mask R-CNN": {"Object detection", "Instance segmentation"},
+    "YOLO": {"Object detection"},
+    "DETR": {"Object detection"},
+    "Deformable DETR": {"Object detection"},
+    "U-Net": {"Semantic segmentation", "Medical image segmentation"},
+    "Swin-Unet": {"Semantic segmentation", "Medical image segmentation"},
+    "SegFormer": {"Semantic segmentation"},
+}
+
+# General-purpose backbones. Two of them are alternatives you choose between
+# (ResNet OR MobileNet), not two ideas to combine, so a backbone-backbone pair
+# is not a gap.
+BACKBONES: set[str] = {
+    "CNN", "ResNet", "VGG", "DenseNet", "MobileNet", "ConvNeXt", "EfficientNet",
+    "Vision Transformer", "Swin Transformer", "DeiT", "PVT", "MobileViT", "LeViT",
+    "CvT", "T2T-ViT", "CaiT",
+}
+
+
+def method_fits_dataset(method: str, dataset: str) -> bool:
+    """False only when both sides are restricted and share no task."""
+    method_tasks = METHOD_TASKS.get(method)
+    if method_tasks is None or dataset not in DATASET_TASKS:
+        return True
+    return any(dataset_supports(dataset, t) for t in method_tasks)
+
+
+def substitutes(a: str, b: str) -> bool:
+    return a in BACKBONES and b in BACKBONES
+
+
 def dataset_supports(dataset: str, task: str) -> bool:
     """False only when the dataset is known NOT to have labels for the task.
     A task counts as supported if it, or a more specific kind of it, is listed
