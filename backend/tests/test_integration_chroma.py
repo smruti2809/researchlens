@@ -34,6 +34,9 @@ def real_client(tmp_path, monkeypatch):
     from services import embeddings, vector_store
 
     monkeypatch.setenv("CHROMA_PERSIST_DIR", str(tmp_path / "chroma"))
+    # The 0.54 relevance cut-off is calibrated for the real MiniLM model;
+    # distances from this hashing embedder are on another scale.
+    monkeypatch.setenv("RELEVANCE_MAX_DISTANCE", "off")
     monkeypatch.setattr(vector_store, "_collection", None)
     monkeypatch.setattr(embeddings, "embed_texts", hashing_embedder)
     monkeypatch.setattr(embeddings, "embed_chunks", lambda chunks: hashing_embedder([c.text for c in chunks]))
