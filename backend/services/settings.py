@@ -118,12 +118,20 @@ def llm_model() -> str:
     return os.getenv("LLM_MODEL", "claude-sonnet-4-6")
 
 
+# Chosen on the practice question set (evaluation/qa_dev.json, --sweep):
+# at 0.54 all 12 out-of-corpus questions were refused and 15% of answerable
+# ones, with answer accuracy 42% vs 46% without a cut-off.
+DEFAULT_MAX_ANSWER_DISTANCE = 0.54
+
+
 def max_answer_distance() -> float | None:
     """RELEVANCE_MAX_DISTANCE: if even the best retrieved passage is further
     than this (cosine distance), /query answers that the papers do not cover
-    the question. Unset = never refuse on distance."""
-    raw = (os.getenv("RELEVANCE_MAX_DISTANCE") or "").strip()
-    try:
-        return float(raw) if raw else None
-    except ValueError:
+    the question. Default 0.54; set it to "off" to never refuse on distance."""
+    raw = (os.getenv("RELEVANCE_MAX_DISTANCE") or "").strip().lower()
+    if raw in {"off", "none", "0"}:
         return None
+    try:
+        return float(raw) if raw else DEFAULT_MAX_ANSWER_DISTANCE
+    except ValueError:
+        return DEFAULT_MAX_ANSWER_DISTANCE
