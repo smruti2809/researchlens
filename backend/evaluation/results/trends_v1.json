@@ -1,0 +1,377 @@
+{
+  "commit": "62a738a",
+  "methods": {
+    "years": {
+      "2015": {
+        "CNN": 3,
+        "VGG": 2,
+        "Faster R-CNN": 2,
+        "U-Net": 1,
+        "RPN": 1,
+        "ResNet": 1
+      },
+      "2016": {
+        "DenseNet": 1,
+        "ResNet": 1,
+        "CNN": 1
+      },
+      "2017": {
+        "RoIAlign": 1,
+        "CNN": 1,
+        "Mask R-CNN": 1,
+        "ResNet": 1,
+        "Faster R-CNN": 1,
+        "MLP": 1
+      },
+      "2018": {
+        "MobileNet": 1,
+        "ResNet": 1,
+        "YOLO": 1
+      },
+      "2019": {
+        "ResNet": 3,
+        "CNN": 2,
+        "Transfer Learning": 2,
+        "EfficientNet": 1,
+        "MobileNet": 1,
+        "DenseNet": 1,
+        "MoCo": 1,
+        "Contrastive learning": 1,
+        "Mask R-CNN": 1,
+        "Faster R-CNN": 1
+      },
+      "2020": {
+        "Transformer": 4,
+        "CNN": 4,
+        "ResNet": 3,
+        "Attention mechanism": 3,
+        "Transfer Learning": 2,
+        "MLP": 2,
+        "DETR": 2,
+        "Faster R-CNN": 2,
+        "Vision Transformer": 2,
+        "Contrastive learning": 1,
+        "SimCLR": 1,
+        "Self-supervised learning": 1,
+        "Deformable DETR": 1,
+        "DeiT": 1,
+        "EfficientNet": 1
+      },
+      "2021": {
+        "Vision Transformer": 16,
+        "Transformer": 15,
+        "CNN": 13,
+        "Attention mechanism": 7,
+        "MLP": 4,
+        "ResNet": 3,
+        "DeiT": 3,
+        "TransUNet": 2,
+        "U-Net": 2,
+        "Swin Transformer": 2,
+        "CvT": 2,
+        "DINO": 2,
+        "BEiT": 2,
+        "T2T": 1,
+        "T2T-": 1,
+        "T2T-ViT": 1,
+        "PVT": 1,
+        "Mask R-CNN": 1,
+        "UNETR": 1,
+        "Convolutional": 1,
+        "in Figure 2": 1,
+        "CaiT": 1,
+        "LeViT": 1,
+        "k-NN": 1,
+        "MLP-": 1,
+        "MLP-Mixer": 1,
+        "Swin-Unet": 1,
+        "SegFormer": 1,
+        "CoAtNet": 1,
+        "BERT": 1,
+        "Self-supervised learning": 1,
+        "MobileViT": 1,
+        "MobileNet": 1,
+        "Autoencoder": 1,
+        "Contrastive learning": 1,
+        "Masked Autoencoder": 1
+      },
+      "2022": {
+        "Transformer": 1,
+        "ConvNeXt": 1,
+        "Swin Transformer": 1,
+        "CNN": 1,
+        "Vision Transformer": 1,
+        "ResNet": 1
+      }
+    },
+    "papers_without_year": 0,
+    "emerging": [
+      {
+        "method": "Transformer",
+        "share_change": 0.137,
+        "early_papers": 0,
+        "late_papers": 20
+      },
+      {
+        "method": "Vision Transformer",
+        "share_change": 0.13,
+        "early_papers": 0,
+        "late_papers": 19
+      },
+      {
+        "method": "Attention mechanism",
+        "share_change": 0.068,
+        "early_papers": 0,
+        "late_papers": 10
+      }
+    ],
+    "declining": [
+      {
+        "method": "Faster R-CNN",
+        "share_change": -0.116,
+        "early_papers": 3,
+        "late_papers": 3
+      },
+      {
+        "method": "ResNet",
+        "share_change": -0.113,
+        "early_papers": 4,
+        "late_papers": 10
+      },
+      {
+        "method": "VGG",
+        "share_change": -0.091,
+        "early_papers": 2,
+        "late_papers": 0
+      },
+      {
+        "method": "CNN",
+        "share_change": -0.09,
+        "early_papers": 5,
+        "late_papers": 20
+      }
+    ]
+  },
+  "topics": {
+    "available": true,
+    "seed": 42,
+    "documents": 298,
+    "papers": 31,
+    "outlier_passages": 79,
+    "years": [
+      2015,
+      2016,
+      2017,
+      2018,
+      2019,
+      2020,
+      2021,
+      2022
+    ],
+    "passages_per_year": {
+      "2015": 32,
+      "2016": 9,
+      "2017": 12,
+      "2018": 15,
+      "2019": 22,
+      "2020": 35,
+      "2021": 160,
+      "2022": 13
+    },
+    "split_year": 2019,
+    "topics": [
+      {
+        "topic": 0,
+        "words": [
+          "transformer",
+          "attention",
+          "image",
+          "vit",
+          "vision",
+          "layer",
+          "model",
+          "feature"
+        ],
+        "passages": 63,
+        "papers": 18,
+        "share_by_year": {
+          "2015": 0.0,
+          "2016": 0.0,
+          "2017": 0.0,
+          "2018": 0.0,
+          "2019": 0.0,
+          "2020": 0.429,
+          "2021": 0.281,
+          "2022": 0.231
+        },
+        "share_change": 0.274
+      },
+      {
+        "topic": 1,
+        "words": [
+          "rcnn",
+          "detection",
+          "object",
+          "mask",
+          "box",
+          "coco",
+          "person",
+          "table"
+        ],
+        "passages": 50,
+        "papers": 12,
+        "share_by_year": {
+          "2015": 0.562,
+          "2016": 0.0,
+          "2017": 0.667,
+          "2018": 0.333,
+          "2019": 0.136,
+          "2020": 0.257,
+          "2021": 0.044,
+          "2022": 0.0
+        },
+        "share_change": -0.373
+      },
+      {
+        "topic": 2,
+        "words": [
+          "training",
+          "table",
+          "results",
+          "models",
+          "model",
+          "accuracy",
+          "performance",
+          "learning"
+        ],
+        "passages": 42,
+        "papers": 16,
+        "share_by_year": {
+          "2015": 0.125,
+          "2016": 0.333,
+          "2017": 0.0,
+          "2018": 0.067,
+          "2019": 0.409,
+          "2020": 0.2,
+          "2021": 0.1,
+          "2022": 0.154
+        },
+        "share_change": 0.03
+      },
+      {
+        "topic": 3,
+        "words": [
+          "segmentation",
+          "medical",
+          "image",
+          "medical image",
+          "image segmentation",
+          "transformer",
+          "unet",
+          "patch"
+        ],
+        "passages": 23,
+        "papers": 4,
+        "share_by_year": {
+          "2015": 0.094,
+          "2016": 0.0,
+          "2017": 0.0,
+          "2018": 0.0,
+          "2019": 0.0,
+          "2020": 0.0,
+          "2021": 0.125,
+          "2022": 0.0
+        },
+        "share_change": 0.043
+      },
+      {
+        "topic": 4,
+        "words": [
+          "conv",
+          "layers",
+          "layer",
+          "3x3",
+          "3x3 conv",
+          "network",
+          "residual",
+          "networks"
+        ],
+        "passages": 21,
+        "papers": 6,
+        "share_by_year": {
+          "2015": 0.094,
+          "2016": 0.667,
+          "2017": 0.0,
+          "2018": 0.533,
+          "2019": 0.0,
+          "2020": 0.0,
+          "2021": 0.013,
+          "2022": 0.154
+        },
+        "share_change": -0.233
+      },
+      {
+        "topic": 5,
+        "words": [
+          "image",
+          "beit",
+          "pretraining",
+          "patches",
+          "tokens",
+          "masked",
+          "selfsupervised",
+          "decoder"
+        ],
+        "passages": 12,
+        "papers": 3,
+        "share_by_year": {
+          "2015": 0.0,
+          "2016": 0.0,
+          "2017": 0.0,
+          "2018": 0.0,
+          "2019": 0.0,
+          "2020": 0.0,
+          "2021": 0.075,
+          "2022": 0.0
+        },
+        "share_change": 0.052
+      },
+      {
+        "topic": 6,
+        "words": [
+          "mlp",
+          "imagenet1k",
+          "convnext",
+          "pretrained",
+          "convolution",
+          "model",
+          "selfattention",
+          "table"
+        ],
+        "passages": 8,
+        "papers": 4,
+        "share_by_year": {
+          "2015": 0.0,
+          "2016": 0.0,
+          "2017": 0.0,
+          "2018": 0.0,
+          "2019": 0.0,
+          "2020": 0.0,
+          "2021": 0.031,
+          "2022": 0.231
+        },
+        "share_change": 0.035
+      }
+    ],
+    "stability": [
+      {
+        "seed": 7,
+        "adjusted_rand_index": 0.741
+      },
+      {
+        "seed": 123,
+        "adjusted_rand_index": 0.737
+      }
+    ]
+  }
+}
