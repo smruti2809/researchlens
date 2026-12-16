@@ -82,6 +82,8 @@ def paper_sentences(folder: Path) -> tuple[int, list[str]]:
     import fitz  # PyMuPDF
 
     pdfs = sorted(folder.glob("*.pdf"))
+    if not pdfs:
+        raise SystemExit(f"No PDFs found in {folder}. Check the folder path (dir /s /b *.pdf shows where they are).")
     sentences: list[str] = []
     for pdf in pdfs:
         with fitz.open(pdf) as doc:
