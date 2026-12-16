@@ -91,7 +91,8 @@ async def trends(
     records = _records(user)
     result = {"summary": trend_analysis.trend_summary(records)}
     if topics:
-        result["topics"] = trend_analysis.topic_trends(records)
+        chunks = vector_store.owner_chunks(user["user_id"])
+        result["topics"] = trend_analysis.topic_trends(records, docs=trend_analysis.passage_docs(records, chunks))
     return result
 
 
