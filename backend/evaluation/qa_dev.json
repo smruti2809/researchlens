@@ -1,0 +1,319 @@
+{
+  "_note": "PRACTICE (dev) set: used to tune the extractive answerer and the relevance cut-off. Disjoint from qa_questions.json, which is the test set and is run once after tuning.",
+  "answerable": [
+    {
+      "id": "d01",
+      "paper": "1512.03385",
+      "question": "What kind of shortcut connections does ResNet use when input and output dimensions are the same?",
+      "answer_terms": [
+        "identity"
+      ]
+    },
+    {
+      "id": "d02",
+      "paper": "1512.03385",
+      "question": "How many layers does the deepest network explored on CIFAR-10 in the ResNet paper have?",
+      "answer_terms": [
+        "1202"
+      ]
+    },
+    {
+      "id": "d03",
+      "paper": "1505.04597",
+      "question": "How long does U-Net take to segment a 512x512 image on a recent GPU?",
+      "answer_terms": [
+        "less than a second"
+      ]
+    },
+    {
+      "id": "d04",
+      "paper": "1506.01497",
+      "question": "What are the reference boxes at multiple scales and aspect ratios called in Faster R-CNN?",
+      "answer_terms": [
+        "anchor"
+      ]
+    },
+    {
+      "id": "d05",
+      "paper": "1608.06993",
+      "question": "Which training problem do dense connections alleviate?",
+      "answer_terms": [
+        "vanishing-gradient|vanishing gradient"
+      ]
+    },
+    {
+      "id": "d06",
+      "paper": "1703.06870",
+      "question": "What does Mask R-CNN predict in parallel with bounding box recognition?",
+      "answer_terms": [
+        "object mask"
+      ]
+    },
+    {
+      "id": "d07",
+      "paper": "1801.04381",
+      "question": "Which lightweight detection framework is introduced alongside MobileNetV2?",
+      "answer_terms": [
+        "SSDLite"
+      ]
+    },
+    {
+      "id": "d08",
+      "paper": "1804.02767",
+      "question": "How fast does YOLOv3 run on a 320x320 input?",
+      "answer_terms": [
+        "22 ms|22ms"
+      ]
+    },
+    {
+      "id": "d09",
+      "paper": "1905.11946",
+      "question": "How much smaller is EfficientNet-B7 than the best existing ConvNet?",
+      "answer_terms": [
+        "8.4x|8.4 x"
+      ]
+    },
+    {
+      "id": "d10",
+      "paper": "1911.05722",
+      "question": "How is the key encoder updated in MoCo?",
+      "answer_terms": [
+        "momentum"
+      ]
+    },
+    {
+      "id": "d11",
+      "paper": "1912.11370",
+      "question": "Which normalization does Big Transfer use instead of batch normalization?",
+      "answer_terms": [
+        "group norm"
+      ]
+    },
+    {
+      "id": "d12",
+      "paper": "2002.05709",
+      "question": "What does SimCLR place between the representation and the contrastive loss?",
+      "answer_terms": [
+        "nonlinear transformation|projection head"
+      ]
+    },
+    {
+      "id": "d13",
+      "paper": "2005.12872",
+      "question": "What overall architecture does DETR use to predict the set of objects?",
+      "answer_terms": [
+        "encoder-decoder"
+      ]
+    },
+    {
+      "id": "d14",
+      "paper": "2010.04159",
+      "question": "What does Deformable DETR attend to around a reference point?",
+      "answer_terms": [
+        "sampling points"
+      ]
+    },
+    {
+      "id": "d15",
+      "paper": "2010.11929",
+      "question": "Which dataset with about 21 thousand classes is used to pre-train ViT?",
+      "answer_terms": [
+        "ImageNet-21k"
+      ]
+    },
+    {
+      "id": "d16",
+      "paper": "2012.12877",
+      "question": "What ImageNet top-1 accuracy does DeiT reach without external data?",
+      "answer_terms": [
+        "83.1"
+      ]
+    },
+    {
+      "id": "d17",
+      "paper": "2101.11986",
+      "question": "By how much does T2T-ViT reduce the parameters and MACs of vanilla ViT?",
+      "answer_terms": [
+        "by half"
+      ]
+    },
+    {
+      "id": "d18",
+      "paper": "2102.04306",
+      "question": "What does TransUNet's Transformer encode as its input sequence?",
+      "answer_terms": [
+        "feature map"
+      ]
+    },
+    {
+      "id": "d19",
+      "paper": "2102.12122",
+      "question": "What does the abbreviation PVT stand for?",
+      "answer_terms": [
+        "Pyramid Vision Transformer"
+      ]
+    },
+    {
+      "id": "d20",
+      "paper": "2103.10504",
+      "question": "As what kind of prediction problem does UNETR reformulate 3D medical image segmentation?",
+      "answer_terms": [
+        "sequence-to-sequence"
+      ]
+    },
+    {
+      "id": "d21",
+      "paper": "2103.14030",
+      "question": "How does Swin Transformer's computational complexity grow with image size?",
+      "answer_terms": [
+        "linear"
+      ]
+    },
+    {
+      "id": "d22",
+      "paper": "2103.15808",
+      "question": "Which component that ViT needs can CvT safely remove?",
+      "answer_terms": [
+        "positional encoding"
+      ]
+    },
+    {
+      "id": "d23",
+      "paper": "2103.17239",
+      "question": "What ImageNet top-1 accuracy does CaiT reach without external data?",
+      "answer_terms": [
+        "86.5"
+      ]
+    },
+    {
+      "id": "d24",
+      "paper": "2104.01136",
+      "question": "How many times faster than EfficientNet on CPU is LeViT at 80% ImageNet accuracy?",
+      "answer_terms": [
+        "5 times"
+      ]
+    },
+    {
+      "id": "d25",
+      "paper": "2104.14294",
+      "question": "What does the name DINO refer to?",
+      "answer_terms": [
+        "no labels"
+      ]
+    },
+    {
+      "id": "d26",
+      "paper": "2105.01601",
+      "question": "What is MLP-Mixer based exclusively on?",
+      "answer_terms": [
+        "multi-layer perceptrons"
+      ]
+    },
+    {
+      "id": "d27",
+      "paper": "2105.05537",
+      "question": "Which application area is Swin-Unet designed for?",
+      "answer_terms": [
+        "medical image segmentation"
+      ]
+    },
+    {
+      "id": "d28",
+      "paper": "2105.15203",
+      "question": "What kind of features does SegFormer's hierarchical encoder output?",
+      "answer_terms": [
+        "multiscale features"
+      ]
+    },
+    {
+      "id": "d29",
+      "paper": "2106.04803",
+      "question": "Which type of convolution does CoAtNet unify with self-attention?",
+      "answer_terms": [
+        "depthwise convolution"
+      ]
+    },
+    {
+      "id": "d30",
+      "paper": "2106.08254",
+      "question": "Into what does BEiT tokenize images for pre-training?",
+      "answer_terms": [
+        "visual tokens"
+      ]
+    },
+    {
+      "id": "d31",
+      "paper": "2110.02178",
+      "question": "By how much does MobileViT outperform MobileNetv3 on ImageNet?",
+      "answer_terms": [
+        "3.2"
+      ]
+    },
+    {
+      "id": "d32",
+      "paper": "2111.06377",
+      "question": "On which patches does the MAE encoder operate?",
+      "answer_terms": [
+        "visible subset"
+      ]
+    },
+    {
+      "id": "d33",
+      "paper": "2201.03545",
+      "question": "What network do the ConvNeXt authors gradually modernize?",
+      "answer_terms": [
+        "standard ResNet"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "id": "du01",
+      "question": "What batch size was used to pre-train BERT-Large?"
+    },
+    {
+      "id": "du02",
+      "question": "How many layers does GPT-2 have?"
+    },
+    {
+      "id": "du03",
+      "question": "Which optimizer does AlphaGo Zero use for self-play training?"
+    },
+    {
+      "id": "du04",
+      "question": "What word error rate does wav2vec 2.0 reach on LibriSpeech?"
+    },
+    {
+      "id": "du05",
+      "question": "Which tokenizer does T5 use?"
+    },
+    {
+      "id": "du06",
+      "question": "How is the text encoder of Stable Diffusion trained?"
+    },
+    {
+      "id": "du07",
+      "question": "What is the capital of Australia?"
+    },
+    {
+      "id": "du08",
+      "question": "Which vaccine trials reported 95% efficacy?"
+    },
+    {
+      "id": "du09",
+      "question": "Which sorting algorithm has the best worst-case time complexity?"
+    },
+    {
+      "id": "du10",
+      "question": "How many parameters does PaLM have?"
+    },
+    {
+      "id": "du11",
+      "question": "What training objective does word2vec use?"
+    },
+    {
+      "id": "du12",
+      "question": "What causes inflation in an economy?"
+    }
+  ]
+}

@@ -47,3 +47,29 @@ def test_rag_eval_scores_retrieval_answers_and_refusals(monkeypatch):
 def test_key_ignores_spacing_and_symbols():
     assert rag_eval.has_terms("16 × 16 patches", ["16x16|16 x 16"])
     assert not rag_eval.has_terms("a 32x32 patch", ["16x16"])
+
+
+def test_relevance_cutoff_refuses_far_questions():
+    from services import generation, prompts
+
+    far = [{"chunk_id": "c", "text": "We train residual networks on ImageNet for many epochs.",
+            "metadata": {"paper_id": "P"}, "distance": 0.9}]
+    assert generation.generate_answer("GPT-3 learning rate?", far, max_distance=0.6)["answer"] == prompts.NO_ANSWER
+    assert generation.generate_answer("residual networks training?", far, max_distance=0.95)["grounded"]
+
+
+def test_sweep_trades_refusals_against_wrong_refusals():
+    report = {"answerable": [{"top_distance": 0.3, "correct": True}, {"top_distance": 0.6, "correct": False}],
+              "unanswerable": [{"top_distance": 0.5}, {"top_distance": 0.8}]}
+    rows = {r["cutoff"]: r for r in rag_eval.sweep(report)}
+    assert rows[0.3]["refuses_out_of_corpus"] == 1.0 and rows[0.3]["wrongly_refuses_answerable"] == 0.5
+    assert rows[0.8]["refuses_out_of_corpus"] == 0.0 and rows[0.8]["wrongly_refuses_answerable"] == 0.0
+
+
+def test_extractive_answer_skips_title_and_table_lines():
+    from services.generation import extractive_answer
+
+    src = [{"ref": "S1", "text": "Deep Residual Learning for Image Recognition Kaiming He Xiangyu Zhang Microsoft Research. "
+            "method top-1 err. VGG 28.07 9.33 ResNet-152 19.38 4.49. "
+            "We evaluate residual nets with a depth of up to 152 layers on the ImageNet dataset."}]
+    assert extractive_answer("How deep are the deepest residual networks on ImageNet?", src, 1).startswith("We evaluate")

@@ -81,19 +81,64 @@ def _content_words(text: str) -> set[str]:
     return {w for w in re.findall(r"[a-z0-9\-]+", text.lower()) if w not in _STOPWORDS and len(w) > 2}
 
 
+_EXPECTS_NUMBER = re.compile(
+    r"\b(how (many|much|long|deep|fast|large|big)|accuracy|error|rate|size|fraction|percentage|"
+    r"score|miou|ap|top-1|top-5|parameters|speed|fps|layers)\b", re.I)
+_REFERENCE_LIKE = re.compile(
+    r"arxiv preprint|\bin proc\b|\bproceedings\b|\bpp\.\s*\d|^\s*\[\d+\]|"
+    r"\bet al\.,.{0,80}\b(19|20)\d\d\b|\b(cvpr|iccv|eccv|neurips|nips|icml|iclr),?\s*(19|20)\d\d", re.I)
+
+
+def _is_prose(sentence: str) -> bool:
+    """Leave out what a reader would not quote as an answer: title and
+    author blocks, table rows, reference-list entries, run-on fragments."""
+    words = sentence.split()
+    if not 6 <= len(words) <= 60 or "@" in sentence:
+        return False
+    if _REFERENCE_LIKE.search(sentence):
+        return False
+    symbols = sum(1 for ch in sentence if not (ch.isalpha() or ch.isspace()))
+    if symbols / max(len(sentence), 1) > 0.2:
+        return False   # tables: numbers and symbols, few words
+    capitalised = sum(1 for w in words if w[:1].isupper())
+    return capitalised / len(words) < 0.5   # title / author / affiliation lines
+
+
 def extractive_answer(question: str, sources: list[dict], max_sentences: int = 3) -> str:
-    """No-LLM fallback: the source sentences sharing the most words with
-    the question, each cited. Cannot hallucinate, but cannot synthesise."""
+    """No-LLM fallback: the source sentences that best match the question,
+    each cited. Cannot hallucinate, but cannot synthesise.
+
+    A question word counts more when few retrieved sentences contain it
+    (inverse document frequency), so "RoIAlign" outweighs "layer". A sentence
+    with a number gets a small bonus when the question asks for one."""
     q_words = _content_words(question)
-    scored = []
-    for source in sources:
+    candidates = []
+    for rank, source in enumerate(sources):
         for sentence in split_sentences(source["text"]):
             sentence = sentence.replace(injection_guard.REMOVED_MARKER, "").strip()
-            if len(sentence) < 15:
-                continue
-            overlap = len(q_words & _content_words(sentence))
-            if overlap:
-                scored.append((overlap, -len(scored), sentence, source["ref"]))
+            if len(sentence) >= 15:
+                candidates.append((rank, sentence, source["ref"], _content_words(sentence)))
+    prose = [c for c in candidates if _is_prose(c[1])]
+    pool = prose or candidates
+    if not pool:
+        return prompts.NO_ANSWER
+
+    import math
+
+    n = len(pool)
+    df = {w: sum(1 for c in pool if w in c[3]) for w in q_words}
+    weight = {w: 1.0 + math.log((n + 1) / (df[w] + 1)) for w in q_words}
+    wants_number = bool(_EXPECTS_NUMBER.search(question))
+    scored = []
+    for i, (rank, sentence, ref, words) in enumerate(pool):
+        matched = q_words & words
+        if not matched:
+            continue
+        score = sum(weight[w] for w in matched)
+        if wants_number and re.search(r"\d", sentence):
+            score += 1.0
+        score += 0.2 / (rank + 1)   # slight preference for better-ranked passages
+        scored.append((score, -i, sentence, ref))
     if not scored:
         return prompts.NO_ANSWER
     scored.sort(reverse=True)
@@ -118,6 +163,7 @@ def generate_answer(
     retrieved_chunks: list[dict],
     llm_call: LLMCall | None = None,
     sanitise: bool = True,
+    max_distance: float | None = None,
 ) -> dict:
     """sanitise=False switches the input guard off - only for the
     evaluation script, which measures the defence with and without it."""
@@ -132,6 +178,15 @@ def generate_answer(
     if not sources:
         return {"answer": prompts.NO_ANSWER, "mode": "none", "grounded": False, "sources": [],
                 "citations": [], "invalid_citations": [], "security": security}
+
+    cutoff = settings.max_answer_distance() if max_distance is None else max_distance
+    distances = [c["distance"] for c in retrieved_chunks if isinstance(c.get("distance"), (int, float))]
+    if cutoff is not None and distances and min(distances) > cutoff:
+        # Even the closest passage is far from the question: the papers do
+        # not cover it. Refuse instead of quoting unrelated text.
+        return {"answer": prompts.NO_ANSWER, "mode": "none", "grounded": False, "sources": sources,
+                "citations": [], "invalid_citations": [], "security": security,
+                "refused": "no passage close enough to the question"}
 
     if llm_call is None and settings.llm_api_key():
         llm_call = _anthropic_call
