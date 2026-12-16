@@ -116,3 +116,14 @@ def llm_api_key() -> str | None:
 
 def llm_model() -> str:
     return os.getenv("LLM_MODEL", "claude-sonnet-4-6")
+
+
+def max_answer_distance() -> float | None:
+    """RELEVANCE_MAX_DISTANCE: if even the best retrieved passage is further
+    than this (cosine distance), /query answers that the papers do not cover
+    the question. Unset = never refuse on distance."""
+    raw = (os.getenv("RELEVANCE_MAX_DISTANCE") or "").strip()
+    try:
+        return float(raw) if raw else None
+    except ValueError:
+        return None

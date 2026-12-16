@@ -2,6 +2,8 @@
 
     python -m evaluation.rag_eval                 # top_k = 5, as /query
     python -m evaluation.rag_eval --show          # list every miss
+    python -m evaluation.rag_eval --questions evaluation/qa_dev.json --sweep --out evaluation/results/rag_dev.json
+                                                  # practice set: tune the relevance cut-off
 
 Runs each question in evaluation/qa_questions.json through the same path as
 POST /query (vector_store.search_multi, then generation.generate_answer) and
@@ -67,7 +69,7 @@ def paper_text(paper_id: str, owner_id: str) -> str:
     return " ".join(got.get("documents") or [])
 
 
-def run(questions: dict, records: list[dict], owner_id: str, top_k: int) -> dict:
+def run(questions: dict, records: list[dict], owner_id: str, top_k: int, max_distance: float | None = None) -> dict:
     ids = paper_map(records)
     all_papers = [r["paper_id"] for r in records]
     rows, invalid = [], []
@@ -83,7 +85,7 @@ def run(questions: dict, records: list[dict], owner_id: str, top_k: int) -> dict
         ranks = [i + 1 for i, h in enumerate(hits) if h["metadata"].get("paper_id") == pid]
         rank = ranks[0] if ranks else None
         passage = any(h["metadata"].get("paper_id") == pid and has_terms(h["text"], q["answer_terms"]) for h in hits)
-        result = generation.generate_answer(q["question"], hits)
+        result = generation.generate_answer(q["question"], hits, max_distance=max_distance)
         cited = {s["paper_id"] for s in result["sources"] if s["ref"] in result["citations"]}
         rows.append({
             "id": q["id"], "question": q["question"], "paper": q["paper"], "rank": rank,
@@ -96,7 +98,7 @@ def run(questions: dict, records: list[dict], owner_id: str, top_k: int) -> dict
     refusals = []
     for q in questions["unanswerable"]:
         hits = vector_store.search_multi(q["question"], all_papers, owner_id=owner_id, top_k=top_k)
-        result = generation.generate_answer(q["question"], hits)
+        result = generation.generate_answer(q["question"], hits, max_distance=max_distance)
         refused = result["answer"].strip() == prompts.NO_ANSWER or not result["grounded"]
         refusals.append({"id": q["id"], "question": q["question"], "refused": refused,
                          "top_distance": round(hits[0]["distance"], 4) if hits else None,
@@ -119,6 +121,28 @@ def run(questions: dict, records: list[dict], owner_id: str, top_k: int) -> dict
     return {"summary": summary, "answerable": rows, "unanswerable": refusals, "invalid": invalid}
 
 
+def sweep(report: dict) -> list[dict]:
+    """What a relevance cut-off would do, from one run without it: an
+    out-of-corpus question is refused when its best distance is above the
+    cut-off; an answerable one is wrongly refused the same way."""
+    ans, una = report["answerable"], report["unanswerable"]
+    dists = sorted({r["top_distance"] for r in ans + una if r["top_distance"] is not None})
+    if not dists:
+        return []
+    lo, hi = dists[0], dists[-1]
+    steps = [round(lo + (hi - lo) * i / 12, 3) for i in range(13)]
+    rows = []
+    for t in steps:
+        kept = [r for r in ans if r["top_distance"] is not None and r["top_distance"] <= t]
+        rows.append({
+            "cutoff": t,
+            "refuses_out_of_corpus": round(sum(r["top_distance"] > t for r in una) / (len(una) or 1), 3),
+            "wrongly_refuses_answerable": round(1 - len(kept) / (len(ans) or 1), 3),
+            "answer_correct": round(sum(r["correct"] for r in kept) / (len(ans) or 1), 3),
+        })
+    return rows
+
+
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--questions", default=HERE / "qa_questions.json")
@@ -126,6 +150,9 @@ def main() -> None:
     parser.add_argument("--owner", help="owner_id, when several accounts uploaded papers")
     parser.add_argument("--top-k", type=int, default=5)
     parser.add_argument("--show", action="store_true", help="List misses and invalid questions.")
+    parser.add_argument("--max-distance", type=float, help="Relevance cut-off (default: the app's setting).")
+    parser.add_argument("--sweep", action="store_true",
+                        help="Run with no cut-off and print what each cut-off would do (use on the dev set only).")
     parser.add_argument("--out", default=HERE / "results" / "rag_eval.json")
     args = parser.parse_args()
 
@@ -134,7 +161,10 @@ def main() -> None:
         raise SystemExit("No uploaded papers found.")
     owner_id = records[0]["owner_id"]
     questions = json.loads(Path(args.questions).read_text(encoding="utf-8"))
-    report = run(questions, records, owner_id, args.top_k)
+    cutoff = float("inf") if args.sweep else args.max_distance
+    report = run(questions, records, owner_id, args.top_k, cutoff)
+    if args.sweep:
+        report["sweep"] = sweep(report)
     s, k = report["summary"], args.top_k
 
     print(f"Questions: {s['valid_questions']} valid, {s['invalid_questions']} invalid (left out); "
@@ -156,6 +186,12 @@ def main() -> None:
         for r in report["unanswerable"]:
             if not r["refused"]:
                 print(f"\n  [{r['id']}] (out of corpus) {r['question']}\n    answer: {r['answer'][:200]}")
+    if args.sweep:
+        print("\nRelevance cut-off sweep (cosine distance of the best passage)")
+        print("  cut-off  refuses out-of-corpus  wrongly refuses answerable  answers correct")
+        for row in report["sweep"]:
+            print(f"  {row['cutoff']:<8} {row['refuses_out_of_corpus']:>12.0%} {row['wrongly_refuses_answerable']:>22.0%}"
+                  f" {row['answer_correct']:>20.0%}")
     for q in report["invalid"]:
         print(f"  invalid [{q['id']}] {q['paper']}: {q['why']}")
 
