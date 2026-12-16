@@ -21,4 +21,5 @@ numpy>=1.26,<2              # chromadb 0.5.x does not support NumPy 2
 PyJWT>=2.8
 
 # Optional: BERTopic topic trends (Member 3) - large install, add when needed
-# bertopic>=0.16
+# bertopic==0.17.4
+# umap-learn<0.6    # umap-learn 0.6 needs numpy 2, which breaks chromadb 0.5.4
