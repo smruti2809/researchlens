@@ -3,8 +3,9 @@
 
 * trend_summary()        - methods per publication year, and which methods
                            are emerging or declining (no ML; works on any corpus)
-* topic_trends()         - BERTopic topics over time (optional: needs
-                           `pip install bertopic` and roughly 30+ papers)
+* topic_trends()         - BERTopic topics over the passages, with each
+                           topic's share per year (optional: needs bertopic,
+                           see requirements.txt, and 30+ papers)
 * trend_signal()         - per-concept 0..1 recency score
 * check_contradictions() - same method + dataset reported with very
                            different % results by different papers
@@ -84,48 +85,116 @@ def trend_signal(records: list[dict]) -> dict[str, float]:
     return {m: round(sum(p) / len(p), 3) for m, p in positions.items()}
 
 
-def topic_trends(records: list[dict], nr_bins: int = 5, embed_fn=None) -> dict:
-    """BERTopic topics and their frequency over publication years.
-
-    Embeddings come from the project's own Sentence Transformer
-    (services.embeddings), so BERTopic does not load a second model.
-    """
-    docs, timestamps = [], []
+def _record_docs(records: list[dict]) -> list[dict]:
+    """One short text per paper (used when passages are not available)."""
+    out = []
     for rec in records:
         fields = as_record_fields(rec.get("fields"))
         text = " ".join([fields["title"], fields["problem"], *fields["results"], *fields["limitations"]]).strip()
         if text and fields["year"]:
-            docs.append(text)
-            timestamps.append(fields["year"])
-    if len(docs) < MIN_PAPERS_FOR_TOPICS:
+            out.append({"text": text, "year": fields["year"], "paper_id": rec["paper_id"]})
+    return out
+
+
+_REFERENCE_HINT = re.compile(r"arxiv preprint|\bin proc|proceedings|\bet al\.,|\b(cvpr|iccv|eccv|neurips|nips|icml|iclr)\b", re.I)
+
+
+def passage_docs(records: list[dict], chunks: list[dict]) -> list[dict]:
+    """Passages (vector-store chunks) as topic-model documents, dated by
+    their paper's year. Reference-list chunks are left out: they would form
+    a topic of author names and venues."""
+    years = {r["paper_id"]: as_record_fields(r.get("fields"))["year"] for r in records}
+    out = []
+    for c in chunks:
+        pid = (c.get("metadata") or {}).get("paper_id")
+        year = years.get(pid)
+        text = c.get("text") or ""
+        if year and len(text.split()) >= 50 and len(_REFERENCE_HINT.findall(text)) < 4:
+            out.append({"text": text, "year": year, "paper_id": pid})
+    return out
+
+
+def _fit_topics(texts: list[str], vectors, seed: int, min_topic_size: int):
+    from bertopic import BERTopic
+    from sklearn.feature_extraction.text import CountVectorizer
+    from umap import UMAP
+
+    umap_model = UMAP(n_neighbors=min(15, len(texts) - 1), n_components=5, min_dist=0.0,
+                      metric="cosine", random_state=seed)
+    vectorizer = CountVectorizer(stop_words="english", ngram_range=(1, 2))
+    model = BERTopic(umap_model=umap_model, vectorizer_model=vectorizer,
+                     min_topic_size=min_topic_size, verbose=False)
+    topics, _ = model.fit_transform(texts, embeddings=vectors)
+    return model, topics
+
+
+def topic_trends(records: list[dict], nr_bins: int = 5, embed_fn=None, docs: list[dict] | None = None,
+                 seed: int = 42, stability_seeds: tuple[int, ...] = ()) -> dict:
+    """BERTopic topics and each topic's share of the passages per year.
+
+    docs: [{"text", "year", "paper_id"}], normally passages from
+    passage_docs(); without it, one short text per paper (too few for good
+    topics on a small corpus). Embeddings come from the project's own
+    Sentence Transformer, so BERTopic does not load a second model. UMAP is
+    seeded, so the same corpus gives the same topics. stability_seeds: re-fit
+    with other seeds and report agreement (adjusted Rand index)."""
+    docs = docs if docs is not None else _record_docs(records)
+    papers = {d["paper_id"] for d in docs}
+    if len(papers) < MIN_PAPERS_FOR_TOPICS:
         return {"available": False,
-                "reason": f"Topic modelling needs at least {MIN_PAPERS_FOR_TOPICS} papers with a year; found {len(docs)}."}
+                "reason": f"Topic modelling needs at least {MIN_PAPERS_FOR_TOPICS} papers with a year; found {len(papers)}."}
     try:
-        from bertopic import BERTopic
+        import bertopic  # noqa: F401
     except ImportError:
-        return {"available": False, "reason": "BERTopic is not installed (pip install bertopic)."}
+        return {"available": False,
+                "reason": 'BERTopic is not installed (pip install bertopic==0.17.4 "umap-learn<0.6" "numpy<2").'}
 
     import numpy as np
 
     if embed_fn is None:
         from services.embeddings import embed_texts as embed_fn
 
-    vectors = np.asarray(embed_fn(docs), dtype=float)
-    model = BERTopic(min_topic_size=3, verbose=False)
-    model.fit_transform(docs, embeddings=vectors)
-    over_time = model.topics_over_time(docs, timestamps, nr_bins=min(nr_bins, len(set(timestamps))))
-    info = model.get_topic_info()
-    return {
-        "available": True,
-        "topics": [
-            {"topic": int(row.Topic), "name": str(row.Name), "papers": int(row.Count)}
-            for row in info.itertuples() if row.Topic != -1
-        ],
-        "over_time": [
-            {"topic": int(row.Topic), "timestamp": str(row.Timestamp), "frequency": int(row.Frequency)}
-            for row in over_time.itertuples() if row.Topic != -1
-        ],
+    texts = [d["text"] for d in docs]
+    vectors = np.asarray(embed_fn(texts), dtype=float)
+    min_size = max(5, len(texts) // 40)
+    model, topics = _fit_topics(texts, vectors, seed, min_size)
+
+    years = sorted({d["year"] for d in docs})
+    per_year = Counter(d["year"] for d in docs)
+    found = sorted(t for t in set(topics) if t != -1)
+    middle = years[len(years) // 2] if years else None
+    result_topics = []
+    for t in found:
+        members = [d for d, k in zip(docs, topics) if k == t]
+        share = {str(y): round(sum(1 for d in members if d["year"] == y) / per_year[y], 3) for y in years}
+        early = [d for d in docs if d["year"] < middle]
+        late = [d for d in docs if d["year"] >= middle]
+        early_share = sum(1 for d in members if d["year"] < middle) / (len(early) or 1)
+        late_share = sum(1 for d in members if d["year"] >= middle) / (len(late) or 1)
+        result_topics.append({
+            "topic": int(t),
+            "words": [w for w, _ in (model.get_topic(t) or [])[:8]],
+            "passages": len(members),
+            "papers": len({d["paper_id"] for d in members}),
+            "share_by_year": share,
+            "share_change": round(late_share - early_share, 3),
+        })
+    result_topics.sort(key=lambda x: -x["passages"])
+
+    out = {
+        "available": True, "seed": seed, "documents": len(texts), "papers": len(papers),
+        "outlier_passages": int(sum(1 for t in topics if t == -1)),
+        "years": years, "passages_per_year": {str(y): per_year[y] for y in years},
+        "split_year": middle, "topics": result_topics,
     }
+    if stability_seeds:
+        from sklearn.metrics import adjusted_rand_score
+
+        out["stability"] = [
+            {"seed": s2, "adjusted_rand_index": round(float(adjusted_rand_score(topics, _fit_topics(texts, vectors, s2, min_size)[1])), 3)}
+            for s2 in stability_seeds
+        ]
+    return out
 
 
 _PERCENT = re.compile(r"(\d{1,3}(?:\.\d+)?)\s?%")

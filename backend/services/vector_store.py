@@ -77,6 +77,14 @@ def search_multi(query: str, paper_ids: list[str], owner_id: str, top_k: int = 5
     return _format_results(results)
 
 
+def owner_chunks(owner_id: str) -> list[dict]:
+    """Every chunk the owner has stored (text + metadata), for corpus-wide
+    analysis such as topic trends."""
+    got = _get_collection().get(where={"owner_id": owner_id}, include=["documents", "metadatas"])
+    return [{"chunk_id": i, "text": t, "metadata": m}
+            for i, t, m in zip(got.get("ids") or [], got.get("documents") or [], got.get("metadatas") or [])]
+
+
 def delete_paper(paper_id: str, owner_id: str) -> None:
     """Remove all of a paper's chunks (only if they belong to owner_id)."""
     _get_collection().delete(where={"$and": [{"owner_id": owner_id}, {"paper_id": paper_id}]})
