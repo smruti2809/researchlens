@@ -261,8 +261,6 @@ function initPapers() {
 
 const EXAMPLES = [
   "Which layer does Mask R-CNN introduce to fix the misalignment of RoIPool?",
-  "What windowing scheme lets Swin Transformer connect neighbouring windows?",
-  "What fraction of image patches does the masked autoencoder mask out?",
   "What learning rate was used to train GPT-3?",
 ];
 
@@ -282,12 +280,18 @@ function renderAnswer(res) {
   const sourceNodes = {};
   const sources = (res.sources || []).map((s) => {
     const cited = (res.citations || []).includes(s.ref);
-    const text = s.text.length > 700 ? s.text.slice(0, 700) + "…" : s.text;
+    const short = s.text.length > 280 ? s.text.slice(0, 280) + "… " : s.text;
+    const body = h("p", {}, short);
+    if (short !== s.text) {
+      const more = h("button", { class: "link small", type: "button" }, "more");
+      more.addEventListener("click", () => { body.textContent = s.text; });
+      body.append(more);
+    }
     const node = h("div", { class: "source", id: `src-${s.ref}` },
       h("div", { class: "src-head" }, h("b", {}, s.ref), titleOf(s.paper_id),
         cited ? h("span", { class: "badge good", style: "margin-left:8px" }, "cited") : null,
-        (s.injection_flags || []).length ? h("span", { class: "badge warn", style: "margin-left:8px" }, "hidden instruction removed") : null),
-      h("p", {}, text));
+        (s.injection_flags || []).length ? h("span", { class: "badge warn", style: "margin-left:8px" }, "cleaned") : null),
+      body);
     sourceNodes[s.ref] = node;
     return node;
   });
@@ -302,12 +306,12 @@ function renderAnswer(res) {
   return [
     h("div", { class: `card ${refused ? "refused" : "answer"}` },
       h("div", {},
-        refused ? h("span", { class: "badge warn" }, "Not covered by your papers")
-          : res.grounded ? h("span", { class: "badge good" }, "Verified by citations") : h("span", { class: "badge warn" }, "Unverified"),
-        refused ? null : h("span", { class: "badge plain" }, res.mode === "llm" ? "LLM answer" : "Quoted from papers"),
-        sec.chunks_sanitised ? h("span", { class: "badge warn" }, `${sec.chunks_sanitised} passage(s) cleaned of hidden instructions`) : null),
+        refused ? h("span", { class: "badge warn" }, "Not in your papers")
+          : res.grounded ? h("span", { class: "badge good" }, "Cited") : h("span", { class: "badge warn" }, "Unverified"),
+        refused ? null : null,
+        sec.chunks_sanitised ? h("span", { class: "badge warn" }, `${sec.chunks_sanitised} cleaned`) : null),
       renderAnswerText(res.answer, flash),
-      refused ? h("p", { class: "muted" }, "No passage was close enough to the question, so the system does not guess. The closest passages are listed below.") : null),
+      null),
     sources.length ? h("h3", { class: "spaced" }, refused ? "Closest passages" : "Sources") : null,
     sources,
   ];
@@ -320,7 +324,7 @@ function initAsk() {
     const question = $("#ask-q").value.trim();
     const btn = $("#ask-btn");
     btn.disabled = true;
-    setContent("#ask-result", loading("Searching your papers..."));
+    setContent("#ask-result", loading("Searching..."));
     try { setContent("#ask-result", renderAnswer(await api("/query", { method: "POST", body: { question } }))); }
     catch (err) { showError("#ask-result", err); }
     finally { btn.disabled = false; }
@@ -375,15 +379,15 @@ function renderGap(gap, rank) {
     h("span", { class: "rank" }, `#${rank}`),
     h("div", { class: "pair" }, a.name, h("span", { class: "type" }, a.type), "  +  ", b.name, h("span", { class: "type" }, b.type)),
     gap.also_with && gap.also_with.length
-      ? h("div", { class: "chips" }, h("span", { class: "muted", style: "font-size:13px" }, "Same evidence also covers:"), gap.also_with.map((o) => h("span", { class: "chip" }, o.name)))
+      ? h("div", { class: "chips" }, h("span", { class: "muted", style: "font-size:13px" }, "Also:"), gap.also_with.map((o) => h("span", { class: "chip" }, o.name)))
       : null,
-    h("p", { class: "muted", style: "margin:8px 0 0" }, `Studied together in ${gap.observed_papers} paper(s); about ${gap.expected_papers} expected by chance.`),
+    h("p", { class: "muted", style: "margin:8px 0 0" }, `Together in ${gap.observed_papers} paper(s) · ${gap.expected_papers} expected`),
     h("div", { class: "scores" },
       scoreCell("Score S", s.total_S, true), scoreCell("Novelty N", s.novelty_N),
       scoreCell("Limitations L", s.limitations_L), scoreCell("Future work F", s.future_work_F), scoreCell("Trend T", s.trend_T)),
     (gap.evidence || []).map((ev) => h("div", { class: "evidence" }, `“${ev.text}”`,
-      h("small", {}, `${titleOf(ev.paper_id)} · ${ev.field.replace("_", " ")} · ${ev.match}`))),
-    h("details", {}, h("summary", {}, "Why this pair?"), h("ul", { class: "reasons" }, (gap.reasons || []).map((r) => h("li", {}, r)))));
+      h("small", {}, `${titleOf(ev.paper_id)} · ${ev.field.replace("_", " ")}`))),
+    h("details", {}, h("summary", {}, "Why"), h("ul", { class: "reasons" }, (gap.reasons || []).map((r) => h("li", {}, r)))));
 }
 
 function initGaps() {
@@ -391,7 +395,7 @@ function initGaps() {
     const btn = $("#gaps-btn");
     btn.disabled = true;
     const semantic = $("#gaps-semantic").checked;
-    setContent("#gaps-result", loading("Building the concept graph..."));
+    setContent("#gaps-result", loading("Finding gaps..."));
     try {
       const [res, base] = await Promise.all([
         api(`/gaps?semantic=${semantic}`),
@@ -399,11 +403,11 @@ function initGaps() {
       ]);
       const g = res.graph;
       const stats = h("div", { class: "stats" },
-        h("div", { class: "stat" }, h("b", {}, res.papers), h("span", {}, "papers analysed")),
-        h("div", { class: "stat" }, h("b", {}, g.concepts), h("span", {}, "concepts in the graph")),
-        h("div", { class: "stat" }, h("b", {}, base ? base.flagged.length : "–"), h("span", {}, "pairs the old frequency method flags")),
-        h("div", { class: "stat" }, h("b", {}, res.candidates.length), h("span", {}, "ranked gaps from our method")));
-      const funnel = h("details", {}, h("summary", {}, `How ${g.candidates} candidate pairs became ${res.candidates.length} (α = ${res.parameters.alpha}, β = ${res.parameters.beta}, set from your papers)`),
+        h("div", { class: "stat" }, h("b", {}, res.papers), h("span", {}, "papers")),
+        h("div", { class: "stat" }, h("b", {}, g.concepts), h("span", {}, "concepts")),
+        h("div", { class: "stat" }, h("b", {}, base ? base.flagged.length : "–"), h("span", {}, "old method")),
+        h("div", { class: "stat" }, h("b", {}, res.candidates.length), h("span", {}, "our gaps")));
+      const funnel = h("details", {}, h("summary", {}, `How ${g.candidates} pairs became ${res.candidates.length}`),
         h("ul", { class: "reasons" },
           h("li", {}, `${g.excluded_above_beta} studied together too often (above β)`),
           h("li", {}, `${g.excluded_low_support} involve a concept found in fewer than ${g.min_concept_papers} papers`),
@@ -455,7 +459,7 @@ function columnsChart(points, title) {
 }
 
 async function loadTrends() {
-  setContent("#trends-result", loading("Counting methods per year..."));
+  setContent("#trends-result", loading("Loading..."));
   try {
     const res = await api("/trends");
     const s = res.summary;
@@ -468,9 +472,9 @@ async function loadTrends() {
     setContent("#trends-result",
       columnsChart(years.map((y) => ({ label: y, value: perYear[y] })), "Papers per year"),
       h("div", { class: "two-col" },
-        up.length ? barChart(up, { title: "Methods gaining share", format: fmt }) : h("div", { class: "empty" }, "Not enough years to compare."),
-        down.length ? barChart(down, { title: "Methods losing share", color: "#888", format: fmt }) : h("div", {})),
-      h("p", { class: "muted" }, "Share = fraction of papers in the later years that use the method, minus the fraction in the earlier years. Trends describe your papers, not the whole field."));
+        up.length ? barChart(up, { title: "Rising methods", format: fmt }) : h("div", { class: "empty" }, "Not enough years to compare."),
+        down.length ? barChart(down, { title: "Falling methods", color: "#888", format: fmt }) : h("div", {})),
+      null);
   } catch (err) { showError("#trends-result", err); }
 }
 
@@ -480,14 +484,14 @@ function initTrends() {
   $("#topics-btn").addEventListener("click", async () => {
     const btn = $("#topics-btn");
     btn.disabled = true;
-    setContent("#topics-result", loading("Running BERTopic on every passage (about a minute)..."));
+    setContent("#topics-result", loading("Running BERTopic..."));
     try {
       const res = await api("/trends?topics=true");
       const t = res.topics;
       if (!t || !t.available) { setContent("#topics-result", h("div", { class: "empty" }, (t && t.reason) || "Topic analysis is not available.")); return; }
       const years = t.years.map(String);
       setContent("#topics-result",
-        h("p", { class: "muted" }, `${t.topics.length} topics from ${t.documents} passages of ${t.papers} papers; ${t.outlier_passages} passages fit no topic.`),
+        h("p", { class: "muted" }, `${t.topics.length} topics · ${t.papers} papers · stability ${t.stability && t.stability.length ? t.stability[0].adjusted_rand_index : "–"}`),
         h("div", { class: "table-wrap" }, h("table", {},
           h("thead", {}, h("tr", {}, h("th", {}, "Topic (top words)"), h("th", {}, "Papers"), years.map((y) => h("th", { class: "num" }, y)), h("th", { class: "num" }, "Change"))),
           h("tbody", {}, t.topics.map((tp) => h("tr", {},
@@ -498,7 +502,7 @@ function initTrends() {
               return h("td", { class: "num", style: `background: rgba(159,28,51,${Math.min(0.85, v * 1.6).toFixed(2)}); color:${v > 0.3 ? "#fff" : "#333"}` }, v ? pct(v) : "");
             }),
             h("td", { class: "num" }, `${tp.share_change > 0 ? "+" : ""}${(tp.share_change * 100).toFixed(0)} pts`)))))),
-        h("p", { class: "muted" }, "Cells: share of that year's passages in the topic (darker = larger). Years with few passages are noisy."));
+        null);
     } catch (err) { showError("#topics-result", err); }
     finally { btn.disabled = false; }
   });
