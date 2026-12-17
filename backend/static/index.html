@@ -12,12 +12,12 @@
   <main id="login-view" class="login" hidden>
     <section class="login-card">
       <h1 class="brand">Research<span>Lens</span></h1>
-      <p class="muted">Analyse your research papers: cited answers, research gaps and trends.</p>
+      <p class="muted">Cited answers, research gaps and trends from your papers.</p>
       <form id="login-form" autocomplete="on">
         <label>Username <input id="login-user" name="username" required minlength="3" autocomplete="username"></label>
         <label>Password <input id="login-pass" name="password" type="password" required autocomplete="current-password"></label>
         <button type="submit" class="primary" id="login-btn">Log in</button>
-        <button type="button" class="link" id="register-btn">Create an account instead</button>
+        <button type="button" class="link" id="register-btn">Create account</button>
       </form>
       <p id="login-msg" class="msg" role="alert"></p>
     </section>
@@ -41,10 +41,9 @@
     <main class="content">
       <!-- Ask -->
       <section id="tab-ask" class="tab">
-        <h2>Ask your papers</h2>
-        <p class="muted">Answers are quoted from your papers. Every sentence shows its source; if no passage is close enough, the system says so.</p>
+        <h2>Ask</h2>
         <form id="ask-form" class="row">
-          <input id="ask-q" placeholder="e.g. Which layer does Mask R-CNN introduce to fix the misalignment of RoIPool?" required minlength="3" maxlength="1000">
+          <input id="ask-q" placeholder="Ask a question about your papers" required minlength="3" maxlength="1000">
           <button class="primary" id="ask-btn">Ask</button>
         </form>
         <div class="examples" id="ask-examples"></div>
@@ -54,18 +53,17 @@
       <!-- Papers -->
       <section id="tab-papers" class="tab" hidden>
         <div class="head-row">
-          <h2>Your papers</h2>
+          <h2>Papers</h2>
           <label class="primary file-btn">Upload PDFs<input type="file" id="upload-input" accept="application/pdf,.pdf" multiple hidden></label>
         </div>
-        <p class="muted">Each upload is checked (real PDF, size and page limits, duplicates), read section by section, and indexed for search.</p>
-        <div id="upload-status"></div>
-        <input id="paper-filter" class="filter" placeholder="Filter by title, method or dataset">
+                <div id="upload-status"></div>
+        <input id="paper-filter" class="filter" placeholder="Filter">
         <div id="papers-list"></div>
       </section>
 
       <!-- Compare -->
       <section id="tab-compare" class="tab" hidden>
-        <h2>Compare papers by method</h2>
+        <h2>Compare by method</h2>
         <form id="compare-form" class="row">
           <input id="compare-method" list="method-list" placeholder="e.g. Transformer" required>
           <datalist id="method-list"></datalist>
@@ -73,8 +71,7 @@
         </form>
         <div id="compare-result"></div>
         <h2 class="spaced">Conflicting numbers</h2>
-        <p class="muted">Papers reporting results for the same method and dataset that differ by more than 5 points. Check the metric and setup before calling it a contradiction.</p>
-        <button id="contra-btn">Check</button>
+                <button id="contra-btn">Check</button>
         <div id="contra-result"></div>
       </section>
 
@@ -84,8 +81,7 @@
           <h2>Research gaps</h2>
           <button class="primary" id="gaps-btn">Find gaps</button>
         </div>
-        <p class="muted">Pairs of ideas that appear together less often than chance predicts, ranked by novelty and by what the papers themselves say in their limitations and future work.</p>
-        <label class="check"><input type="checkbox" id="gaps-semantic"> Use semantic (embedding) evidence <span class="muted">(off = the evaluated setting)</span></label>
+                <label class="check"><input type="checkbox" id="gaps-semantic"> Semantic evidence</label>
         <div id="gaps-result"></div>
       </section>
 
@@ -93,15 +89,14 @@
       <section id="tab-trends" class="tab" hidden>
         <div class="head-row">
           <h2>Trends</h2>
-          <button class="primary" id="trends-btn">Show method trends</button>
+          <button class="primary" id="trends-btn">Refresh</button>
         </div>
         <div id="trends-result"></div>
         <div class="head-row spaced">
           <h2>Topics over time</h2>
-          <button id="topics-btn">Run topic analysis</button>
+          <button id="topics-btn">Run (about 1 min)</button>
         </div>
-        <p class="muted">BERTopic groups every passage into topics and tracks each topic's share per year. Takes about a minute.</p>
-        <div id="topics-result"></div>
+                <div id="topics-result"></div>
       </section>
 
       <!-- Activity -->
@@ -110,8 +105,7 @@
           <h2>Activity log</h2>
           <button id="activity-btn">Refresh</button>
         </div>
-        <p class="muted">Every login, upload, question and deletion on your account is recorded, without storing the contents. Part of the security layer.</p>
-        <div id="activity-result"></div>
+                <div id="activity-result"></div>
       </section>
     </main>
   </div>
