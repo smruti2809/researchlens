@@ -118,6 +118,8 @@ cp ../.env.example ../.env      # fill in your real values, this file is gitigno
 uvicorn main:app --reload       # runs at http://localhost:8000
 ```
 
+Open `http://localhost:8000/` for the **web app** (log in, upload papers, ask questions, compare, research gaps, trends, activity log). It is a single page in `backend/static/` that calls the same API, served with a strict content-security policy; paper text is always shown as plain text.
+
 Visit `http://localhost:8000/docs` for the auto-generated FastAPI Swagger UI —
 useful for testing `/upload` without a frontend yet.
 
