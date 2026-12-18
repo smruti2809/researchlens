@@ -150,3 +150,6 @@ tr.summary-row td { background: #fcf7f8; }
 .summary dt { font-weight: 600; color: var(--accent); }
 .summary dd { margin: 0; }
 .summary ul { margin: 0; padding-left: 18px; }
+
+.from-line { font-size: 14px; color: var(--muted); margin: 6px 0 0; }
+.from-line b { color: var(--accent); }
