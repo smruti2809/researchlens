@@ -370,10 +370,23 @@ function renderAnswer(res) {
         refused ? null : null,
         sec.chunks_sanitised ? h("span", { class: "badge warn" }, `${sec.chunks_sanitised} cleaned`) : null),
       renderAnswerText(res.answer, flash),
+      refused ? null : citedPapersLine(res),
       null),
     sources.length ? h("h3", { class: "spaced" }, refused ? "Closest passages" : "Sources") : null,
     sources,
   ];
+}
+
+/** "From: <paper>, <paper>" for the papers the answer actually cites. */
+function citedPapersLine(res) {
+  const cited = new Set(res.citations || []);
+  const seen = new Set();
+  const titles = [];
+  for (const src of res.sources || []) {
+    if (cited.has(src.ref) && !seen.has(src.paper_id)) { seen.add(src.paper_id); titles.push(titleOf(src.paper_id)); }
+  }
+  if (!titles.length) return null;
+  return h("p", { class: "from-line" }, h("b", {}, "From: "), titles.join(" · "));
 }
 
 function initAsk() {
@@ -384,7 +397,13 @@ function initAsk() {
     const btn = $("#ask-btn");
     btn.disabled = true;
     setContent("#ask-result", loading("Searching..."));
-    try { setContent("#ask-result", renderAnswer(await api("/query", { method: "POST", body: { question } }))); }
+    try {
+      const res = await api("/query", { method: "POST", body: { question } });
+      // Papers uploaded elsewhere (bulk upload, another tab) are not in the
+      // list loaded at login: refresh it so every source shows its title.
+      if ((res.sources || []).some((src) => !state.papers[src.paper_id])) await loadPapers();
+      setContent("#ask-result", renderAnswer(res));
+    }
     catch (err) { showError("#ask-result", err); }
     finally { btn.disabled = false; }
   });
@@ -460,6 +479,7 @@ function initGaps() {
     const semantic = $("#gaps-semantic").checked;
     setContent("#gaps-result", loading("Finding gaps..."));
     try {
+      await loadPapers();
       const [res, base] = await Promise.all([
         api(`/gaps?semantic=${semantic}`),
         api("/gaps/baseline").catch(() => null),
