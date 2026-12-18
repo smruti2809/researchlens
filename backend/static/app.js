@@ -51,6 +51,29 @@ function toast(message) {
   toast.timer = setTimeout(() => { t.hidden = true; }, 4000);
 }
 
+const asList = (v) => (Array.isArray(v) ? v : v ? String(v).split(/;|\n/).map((x) => x.trim()).filter(Boolean) : []);
+
+/** Download rows as a CSV that opens cleanly in Excel. A cell that starts
+ *  with = + - @ (or a tab / carriage return) gets a leading apostrophe, so a
+ *  formula planted in a PDF cannot run when the file is opened (CSV injection). */
+function downloadCsv(filename, header, rows) {
+  const cell = (v) => {
+    let t = Array.isArray(v) ? v.join("; ") : v === null || v === undefined ? "" : String(v);
+    if (/^[=+\-@\t\r]/.test(t)) t = "'" + t;
+    return `"${t.replace(/"/g, '""')}"`;
+  };
+  const text = [header, ...rows].map((r) => r.map(cell).join(",")).join("\r\n");
+  const url = URL.createObjectURL(new Blob(["\ufeff" + text], { type: "text/csv;charset=utf-8" }));
+  const a = h("a", { href: url, download: filename });
+  document.body.append(a);
+  a.click();
+  a.remove();
+  setTimeout(() => URL.revokeObjectURL(url), 2000);
+  toast(`Downloaded ${filename}`);
+}
+
+const stamp = () => new Date().toISOString().slice(0, 10);
+
 const loading = (text) => h("p", { class: "muted" }, h("span", { class: "spinner" }), text);
 const pct = (x) => `${Math.round(x * 100)}%`;
 
@@ -202,15 +225,50 @@ function renderPapers() {
     h("thead", {}, h("tr", {}, h("th", {}, "Year"), h("th", {}, "Paper"), h("th", {}, "Methods, datasets, tasks"), h("th", {}, ""))),
     h("tbody", {}, rows.map((p) => {
       const f = fieldsOf(p);
-      return h("tr", {},
+      const summaryRow = h("tr", { class: "summary-row", hidden: true }, h("td", {}), h("td", { colspan: "3" }, paperSummary(f)));
+      const caret = h("span", { class: "caret" }, "summary ▸");
+      const toggle = h("button", { class: "title-btn", type: "button", "aria-expanded": "false" }, f.title || p.filename, caret);
+      toggle.addEventListener("click", () => {
+        summaryRow.hidden = !summaryRow.hidden;
+        caret.textContent = summaryRow.hidden ? "summary ▸" : "summary ▾";
+        toggle.setAttribute("aria-expanded", String(!summaryRow.hidden));
+      });
+      return [h("tr", {},
         h("td", { class: "num" }, f.year || "–"),
-        h("td", {}, h("b", {}, f.title || p.filename), h("div", { class: "muted" }, p.filename)),
+        h("td", {}, toggle, h("div", { class: "muted" }, p.filename)),
         h("td", {}, h("div", { class: "chips" },
           (f.methods || []).slice(0, 6).map((m) => h("span", { class: "chip method" }, m)),
           (f.datasets || []).slice(0, 4).map((d) => h("span", { class: "chip dataset" }, d)),
           (f.tasks || []).slice(0, 3).map((t) => h("span", { class: "chip task" }, t)))),
-        h("td", {}, deleteButton(p)));
+        h("td", {}, deleteButton(p))), summaryRow];
     })))));
+}
+
+/** One paper's structured summary, from the fields extracted at upload. */
+function paperSummary(f) {
+  const items = [
+    ["Problem", f.problem ? h("span", {}, f.problem) : null],
+    ["Methods", asList(f.methods).length ? h("div", { class: "chips" }, asList(f.methods).map((m) => h("span", { class: "chip method" }, m))) : null],
+    ["Datasets", asList(f.datasets).length ? h("div", { class: "chips" }, asList(f.datasets).map((d) => h("span", { class: "chip dataset" }, d))) : null],
+    ["Tasks", asList(f.tasks).length ? h("div", { class: "chips" }, asList(f.tasks).map((t) => h("span", { class: "chip task" }, t))) : null],
+    ["Results", asList(f.results).length ? h("ul", {}, asList(f.results).map((r) => h("li", {}, r))) : null],
+    ["Limitations", asList(f.limitations).length ? h("ul", {}, asList(f.limitations).map((r) => h("li", {}, r))) : null],
+    ["Future work", asList(f.future_work).length ? h("ul", {}, asList(f.future_work).map((r) => h("li", {}, r))) : null],
+  ].filter(([, v]) => v);
+  if (!items.length) return h("p", { class: "muted" }, "Nothing extracted for this paper.");
+  return h("dl", { class: "summary" }, items.map(([k, v]) => [h("dt", {}, k), h("dd", {}, v)]));
+}
+
+function exportPapers() {
+  const papers = Object.values(state.papers).sort((a, b) => (fieldsOf(a).year || 0) - (fieldsOf(b).year || 0));
+  if (!papers.length) { toast("No papers to export."); return; }
+  downloadCsv(`researchlens-literature-table-${stamp()}.csv`,
+    ["Year", "Title", "File", "Problem", "Methods", "Datasets", "Tasks", "Metrics", "Results", "Limitations", "Future work"],
+    papers.map((p) => {
+      const f = fieldsOf(p);
+      return [f.year || "", f.title || "", p.filename, f.problem || "", asList(f.methods), asList(f.datasets), asList(f.tasks),
+        asList(f.metrics), asList(f.results), asList(f.limitations), asList(f.future_work)];
+    }));
 }
 
 function deleteButton(paper) {
@@ -234,6 +292,7 @@ function deleteButton(paper) {
 
 function initPapers() {
   $("#paper-filter").addEventListener("input", renderPapers);
+  $("#papers-export").addEventListener("click", exportPapers);
   $("#upload-input").addEventListener("change", async (e) => {
     const files = [...e.target.files];
     e.target.value = "";
@@ -341,7 +400,11 @@ function initCompare() {
     try {
       const res = await api(`/compare?method=${encodeURIComponent(method)}`);
       if (!res.rows.length) { setContent("#compare-result", h("div", { class: "empty" }, `No paper uses "${method}". Pick a name from the list.`)); return; }
-      setContent("#compare-result", h("p", { class: "muted" }, `${res.papers} paper(s) use ${res.method}.`),
+      const exportBtn = h("button", { class: "small", type: "button" }, "Export");
+      exportBtn.addEventListener("click", () => downloadCsv(`researchlens-compare-${res.method.replace(/[^\w-]+/g, "_")}-${stamp()}.csv`,
+        ["Year", "Title", "File", "Datasets", "Results", "Limitations"],
+        res.rows.map((r) => [r.year || "", r.title || "", r.filename || "", r.datasets || [], r.results || [], r.limitations || []])));
+      setContent("#compare-result", h("div", { class: "result-head" }, h("p", { class: "muted" }, `${res.papers} paper(s) use ${res.method}.`), exportBtn),
         h("div", { class: "table-wrap" }, h("table", {},
           h("thead", {}, h("tr", {}, ["Year", "Paper", "Datasets", "Results", "Limitations"].map((c) => h("th", {}, c)))),
           h("tbody", {}, res.rows.map((r) => h("tr", {},
@@ -416,7 +479,15 @@ function initGaps() {
           h("li", {}, `${g.excluded_not_novel} not rarer than chance`),
           g.merged_shared_evidence ? h("li", {}, `${g.merged_shared_evidence} merged because they share the same evidence`) : null));
       const warnings = (res.warnings || []).map((w) => h("p", { class: "status-line err" }, w));
-      setContent("#gaps-result", stats, funnel, warnings,
+      const exportBtn = h("button", { class: "small", type: "button" }, "Export gaps");
+      exportBtn.addEventListener("click", () => downloadCsv(`researchlens-gaps-${stamp()}.csv`,
+        ["Rank", "Concept A", "Type A", "Concept B", "Type B", "Also covers", "Papers together", "Expected by chance",
+         "Score S", "Novelty N", "Limitations L", "Future work F", "Trend T", "Evidence", "Evidence paper", "Reasons"],
+        res.candidates.map((gp, i) => [i + 1, gp.concept_a.name, gp.concept_a.type, gp.concept_b.name, gp.concept_b.type,
+          (gp.also_with || []).map((o) => o.name), gp.observed_papers, gp.expected_papers,
+          gp.scores.total_S, gp.scores.novelty_N, gp.scores.limitations_L, gp.scores.future_work_F, gp.scores.trend_T,
+          (gp.evidence || []).map((e) => e.text), (gp.evidence || []).map((e) => titleOf(e.paper_id)), gp.reasons || []])));
+      setContent("#gaps-result", stats, h("div", { class: "result-head" }, funnel, res.candidates.length ? exportBtn : null), warnings,
         res.candidates.length ? res.candidates.map((gap, i) => renderGap(gap, i + 1)) : h("div", { class: "empty" }, "No gap candidates with these settings."));
     } catch (err) { showError("#gaps-result", err); }
     finally { btn.disabled = false; }
