@@ -139,3 +139,14 @@ summary { cursor: pointer; color: var(--accent); font-size: 14px; }
 .spinner { display: inline-block; width: 14px; height: 14px; border: 2px solid #ccc; border-top-color: var(--accent); border-radius: 50%; animation: spin .8s linear infinite; vertical-align: -2px; margin-right: 6px; }
 @keyframes spin { to { transform: rotate(360deg); } }
 .empty { color: var(--muted); padding: 24px; text-align: center; border: 1px dashed var(--line); border-radius: var(--radius); }
+
+.actions { display: flex; gap: 8px; align-items: center; }
+.result-head { display: flex; justify-content: space-between; align-items: center; gap: 12px; margin-top: 8px; }
+button.title-btn { border: 0; background: none; padding: 0; text-align: left; font: inherit; font-weight: 600; color: var(--ink); cursor: pointer; }
+button.title-btn:hover { color: var(--accent); }
+button.title-btn .caret { color: var(--accent); font-weight: 400; margin-left: 6px; font-size: 13px; }
+tr.summary-row td { background: #fcf7f8; }
+.summary { display: grid; grid-template-columns: 140px 1fr; gap: 8px 16px; font-size: 14px; padding: 4px 0; }
+.summary dt { font-weight: 600; color: var(--accent); }
+.summary dd { margin: 0; }
+.summary ul { margin: 0; padding-left: 18px; }

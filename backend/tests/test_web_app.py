@@ -23,3 +23,8 @@ def test_docs_keep_working_without_the_page_policy():
 def test_page_never_inserts_paper_text_as_html():
     js = client.get("/static/app.js").text
     assert "innerHTML" not in js and "insertAdjacentHTML" not in js and "eval(" not in js
+
+
+def test_csv_export_guards_against_formula_injection():
+    js = client.get("/static/app.js").text
+    assert "function downloadCsv" in js and "^[=+\\-@\\t\\r]" in js
