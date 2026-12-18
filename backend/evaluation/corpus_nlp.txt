@@ -1,0 +1,53 @@
+# ResearchLens second corpus: language models and retrieval in NLP (30 papers)
+#
+# A different field from corpus_vision.txt, to show the system is not tied to
+# one set of papers. Sub-areas that share methods and datasets:
+#   word vectors and RNNs | attention and the Transformer | pre-trained
+#   encoders | generative LMs | long context | retrieval and RAG | benchmarks
+#
+# Format: arXiv id, then a short label (used only for printing).
+# Download with:  python -m evaluation.download_arxiv evaluation/corpus_nlp.txt <folder>
+# Upload under a SEPARATE account (e.g. --user demo_nlp), so the saved results
+# for the vision corpus stay unchanged.
+
+# --- Word vectors, RNNs, early attention --------------------------------------
+1301.3781   word2vec (Efficient Estimation of Word Representations)
+1409.3215   Seq2seq (Sequence to Sequence Learning with Neural Networks)
+1409.0473   Bahdanau attention (Neural Machine Translation by Jointly Learning to Align)
+1508.04025  Luong attention (Effective Approaches to Attention-based NMT)
+1802.05365  ELMo (Deep contextualized word representations)
+
+# --- The Transformer and pre-trained encoders ----------------------------------
+1706.03762  Transformer (Attention Is All You Need)
+1810.04805  BERT
+1907.11692  RoBERTa
+1909.11942  ALBERT
+1910.01108  DistilBERT
+2003.10555  ELECTRA
+1906.08237  XLNet
+
+# --- Encoder-decoder and generative language models ----------------------------
+1910.10683  T5 (Exploring the Limits of Transfer Learning)
+1910.13461  BART
+2005.14165  GPT-3 (Language Models are Few-Shot Learners)
+2203.02155  InstructGPT (Training language models to follow instructions)
+2201.11903  Chain-of-Thought Prompting
+2302.13971  LLaMA
+2106.09685  LoRA (Low-Rank Adaptation)
+
+# --- Long context ----------------------------------------------------------------
+1901.02860  Transformer-XL
+2004.05150  Longformer
+2001.04451  Reformer
+
+# --- Retrieval and retrieval-augmented generation ----------------------------------
+1908.10084  Sentence-BERT
+2004.04906  DPR (Dense Passage Retrieval)
+2005.11401  RAG (Retrieval-Augmented Generation)
+2002.08909  REALM
+
+# --- Benchmarks ----------------------------------------------------------------------
+1606.05250  SQuAD
+1804.07461  GLUE
+1905.00537  SuperGLUE
+2009.03300  MMLU (Measuring Massive Multitask Language Understanding)
