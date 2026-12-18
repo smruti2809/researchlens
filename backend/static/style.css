@@ -33,10 +33,10 @@ button:disabled { opacity: .55; cursor: progress; }
 button.link { border: 0; background: none; color: var(--accent); padding: 4px 6px; }
 button.small { padding: 3px 9px; font-size: 13px; }
 button.danger { color: #b00020; }
-input:not([type=checkbox]), select {
+input:not([type=checkbox]) {
   font: inherit; padding: 9px 12px; border: 1px solid var(--line); border-radius: 8px; background: #fff; width: 100%;
 }
-input:focus, select:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+input:focus, button:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
 label { display: block; font-weight: 600; font-size: 14px; }
 label input { margin-top: 4px; font-weight: 400; }
 label.check { display: flex; gap: 8px; align-items: center; font-weight: 400; margin: 6px 0 14px; }
@@ -63,8 +63,7 @@ label.check { display: flex; gap: 8px; align-items: center; font-weight: 400; ma
 .content { max-width: 1080px; margin: 0 auto; padding: 28px 24px 80px; }
 .head-row { display: flex; justify-content: space-between; align-items: center; gap: 12px; }
 .row { display: flex; gap: 10px; margin: 14px 0; }
-.row input, .row select { flex: 1; }
-select { background: #fff; cursor: pointer; }
+.row input { flex: 1; }
 .filter { margin: 12px 0; }
 .examples { display: flex; flex-wrap: wrap; gap: 8px; margin-bottom: 18px; }
 .examples button { font-size: 13px; padding: 4px 10px; border-radius: 999px; color: var(--muted); }
