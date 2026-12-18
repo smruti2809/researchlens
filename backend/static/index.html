@@ -68,8 +68,9 @@
       <section id="tab-compare" class="tab" hidden>
         <h2>Compare by method</h2>
         <form id="compare-form" class="row">
-          <input id="compare-method" list="method-list" placeholder="e.g. Transformer" required>
-          <datalist id="method-list"></datalist>
+          <select id="compare-method" required aria-label="Method to compare">
+            <option value="">Choose a method</option>
+          </select>
           <button class="primary">Compare</button>
         </form>
         <div id="compare-result"></div>
