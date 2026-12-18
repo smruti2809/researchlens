@@ -202,9 +202,14 @@ async function loadPapers() {
   state.papers = await api("/papers");
   const n = Object.keys(state.papers).length;
   $("#who-papers").textContent = `${n} paper${n === 1 ? "" : "s"}`;
-  const methods = new Set();
-  Object.values(state.papers).forEach((p) => (fieldsOf(p).methods || []).forEach((m) => methods.add(m)));
-  setContent("#method-list", [...methods].sort().map((m) => h("option", { value: m })));
+  const counts = new Map();
+  Object.values(state.papers).forEach((p) => (fieldsOf(p).methods || []).forEach((m) => counts.set(m, (counts.get(m) || 0) + 1)));
+  const picker = $("#compare-method");
+  const current = picker.value;
+  const names = [...counts.keys()].sort((a, b) => a.localeCompare(b));
+  setContent(picker, [h("option", { value: "" }, names.length ? "Choose a method" : "Upload papers first"),
+    ...names.map((m) => h("option", { value: m }, `${m} (${counts.get(m)})`))]);
+  if (counts.has(current)) picker.value = current;
   renderPapers();
 }
 
@@ -412,13 +417,17 @@ function initAsk() {
 // ---------------------------------------------------------------- compare
 
 function initCompare() {
+  $("#compare-method").addEventListener("change", () => {
+    if ($("#compare-method").value) $("#compare-form").requestSubmit();
+  });
   $("#compare-form").addEventListener("submit", async (e) => {
     e.preventDefault();
     const method = $("#compare-method").value.trim();
+    if (!method) return;
     setContent("#compare-result", loading("Comparing..."));
     try {
       const res = await api(`/compare?method=${encodeURIComponent(method)}`);
-      if (!res.rows.length) { setContent("#compare-result", h("div", { class: "empty" }, `No paper uses "${method}". Pick a name from the list.`)); return; }
+      if (!res.rows.length) { setContent("#compare-result", h("div", { class: "empty" }, `No paper uses "${method}".`)); return; }
       const exportBtn = h("button", { class: "small", type: "button" }, "Export");
       exportBtn.addEventListener("click", () => downloadCsv(`researchlens-compare-${res.method.replace(/[^\w-]+/g, "_")}-${stamp()}.csv`,
         ["Year", "Title", "File", "Datasets", "Results", "Limitations"],
