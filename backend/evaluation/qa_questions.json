@@ -1,0 +1,343 @@
+{
+  "_note": "Written by the assistant from the published papers, not tuned on the system. 'answer_terms': every term must appear (a|b = either). Questions whose terms are not found in the stored text of their paper are reported as invalid and left out of the scores; the team should check each question once against the paper.",
+  "answerable": [
+    {
+      "id": "q01",
+      "paper": "1512.03385",
+      "question": "How deep are the deepest residual networks evaluated on ImageNet?",
+      "answer_terms": [
+        "152"
+      ]
+    },
+    {
+      "id": "q02",
+      "paper": "1512.03385",
+      "question": "What error rate does the ensemble of residual nets achieve on the ImageNet test set?",
+      "answer_terms": [
+        "3.57"
+      ]
+    },
+    {
+      "id": "q03",
+      "paper": "1505.04597",
+      "question": "Which challenge did U-Net win for cell tracking?",
+      "answer_terms": [
+        "ISBI"
+      ]
+    },
+    {
+      "id": "q04",
+      "paper": "1505.04597",
+      "question": "How does U-Net use the available annotated samples more efficiently?",
+      "answer_terms": [
+        "data augmentation"
+      ]
+    },
+    {
+      "id": "q05",
+      "paper": "1506.01497",
+      "question": "What network shares full-image convolutional features with the detection network to produce region proposals?",
+      "answer_terms": [
+        "Region Proposal Network"
+      ]
+    },
+    {
+      "id": "q06",
+      "paper": "1608.06993",
+      "question": "How does DenseNet connect its layers?",
+      "answer_terms": [
+        "each layer to every other layer"
+      ]
+    },
+    {
+      "id": "q07",
+      "paper": "1703.06870",
+      "question": "Which layer does Mask R-CNN introduce to fix the misalignment of RoIPool?",
+      "answer_terms": [
+        "RoIAlign"
+      ]
+    },
+    {
+      "id": "q08",
+      "paper": "1801.04381",
+      "question": "What building block does MobileNetV2 introduce?",
+      "answer_terms": [
+        "inverted residual"
+      ]
+    },
+    {
+      "id": "q09",
+      "paper": "1801.04381",
+      "question": "Why does MobileNetV2 remove non-linearities in the narrow layers?",
+      "answer_terms": [
+        "linear bottleneck"
+      ]
+    },
+    {
+      "id": "q10",
+      "paper": "1804.02767",
+      "question": "What is the name of the feature extractor network in YOLOv3?",
+      "answer_terms": [
+        "Darknet-53"
+      ]
+    },
+    {
+      "id": "q11",
+      "paper": "1905.11946",
+      "question": "What method does EfficientNet use to scale depth, width and resolution together?",
+      "answer_terms": [
+        "compound"
+      ]
+    },
+    {
+      "id": "q12",
+      "paper": "1905.11946",
+      "question": "What ImageNet top-1 accuracy does EfficientNet-B7 reach?",
+      "answer_terms": [
+        "84.3"
+      ]
+    },
+    {
+      "id": "q13",
+      "paper": "1911.05722",
+      "question": "What data structure does MoCo maintain to build a large and consistent dictionary?",
+      "answer_terms": [
+        "queue"
+      ]
+    },
+    {
+      "id": "q14",
+      "paper": "1912.11370",
+      "question": "Which large dataset is used for pre-training in Big Transfer (BiT-L)?",
+      "answer_terms": [
+        "JFT-300M"
+      ]
+    },
+    {
+      "id": "q15",
+      "paper": "2002.05709",
+      "question": "What top-1 accuracy does a linear classifier on SimCLR representations reach on ImageNet?",
+      "answer_terms": [
+        "76.5"
+      ]
+    },
+    {
+      "id": "q16",
+      "paper": "2005.12872",
+      "question": "What kind of matching loss does DETR use to force unique predictions?",
+      "answer_terms": [
+        "bipartite matching"
+      ]
+    },
+    {
+      "id": "q17",
+      "paper": "2010.04159",
+      "question": "What attention module does Deformable DETR propose?",
+      "answer_terms": [
+        "deformable attention"
+      ]
+    },
+    {
+      "id": "q18",
+      "paper": "2010.11929",
+      "question": "What size are the image patches used by the Vision Transformer?",
+      "answer_terms": [
+        "16x16|16 x 16|16×16"
+      ]
+    },
+    {
+      "id": "q19",
+      "paper": "2012.12877",
+      "question": "What extra token does DeiT add for knowledge distillation?",
+      "answer_terms": [
+        "distillation token"
+      ]
+    },
+    {
+      "id": "q20",
+      "paper": "2012.12877",
+      "question": "How long does it take to train DeiT on a single computer?",
+      "answer_terms": [
+        "3 days|three days"
+      ]
+    },
+    {
+      "id": "q21",
+      "paper": "2101.11986",
+      "question": "What does the Tokens-to-Token module aggregate into one token?",
+      "answer_terms": [
+        "neighboring tokens|neighbouring tokens"
+      ]
+    },
+    {
+      "id": "q22",
+      "paper": "2102.04306",
+      "question": "Which multi-organ CT segmentation dataset is TransUNet evaluated on?",
+      "answer_terms": [
+        "Synapse"
+      ]
+    },
+    {
+      "id": "q23",
+      "paper": "2102.12122",
+      "question": "How does PVT reduce the computation cost of large feature maps?",
+      "answer_terms": [
+        "progressive shrinking"
+      ]
+    },
+    {
+      "id": "q24",
+      "paper": "2103.10504",
+      "question": "Which multi-organ segmentation dataset does UNETR report results on?",
+      "answer_terms": [
+        "BTCV"
+      ]
+    },
+    {
+      "id": "q25",
+      "paper": "2103.14030",
+      "question": "What windowing scheme lets Swin Transformer connect neighbouring windows?",
+      "answer_terms": [
+        "shifted window"
+      ]
+    },
+    {
+      "id": "q26",
+      "paper": "2103.14030",
+      "question": "What box AP does Swin Transformer reach on COCO test-dev?",
+      "answer_terms": [
+        "58.7"
+      ]
+    },
+    {
+      "id": "q27",
+      "paper": "2103.15808",
+      "question": "What does CvT introduce to bring convolutions into the Vision Transformer?",
+      "answer_terms": [
+        "convolutional token embedding"
+      ]
+    },
+    {
+      "id": "q28",
+      "paper": "2103.17239",
+      "question": "Which two architecture changes does CaiT make to train deeper image transformers?",
+      "answer_terms": [
+        "LayerScale"
+      ]
+    },
+    {
+      "id": "q29",
+      "paper": "2104.01136",
+      "question": "What positional information does LeViT add inside its attention blocks?",
+      "answer_terms": [
+        "attention bias"
+      ]
+    },
+    {
+      "id": "q30",
+      "paper": "2104.14294",
+      "question": "What k-NN top-1 accuracy does DINO reach on ImageNet with a small ViT?",
+      "answer_terms": [
+        "78.3"
+      ]
+    },
+    {
+      "id": "q31",
+      "paper": "2105.01601",
+      "question": "What two types of layers does MLP-Mixer use?",
+      "answer_terms": [
+        "token-mixing"
+      ]
+    },
+    {
+      "id": "q32",
+      "paper": "2105.05537",
+      "question": "What overall shape does the Swin-Unet architecture have?",
+      "answer_terms": [
+        "U-shaped"
+      ]
+    },
+    {
+      "id": "q33",
+      "paper": "2105.15203",
+      "question": "What mIoU does SegFormer-B4 achieve on ADE20K?",
+      "answer_terms": [
+        "50.3"
+      ]
+    },
+    {
+      "id": "q34",
+      "paper": "2106.04803",
+      "question": "What top-1 accuracy does CoAtNet reach when pre-trained with JFT-3B?",
+      "answer_terms": [
+        "90.88"
+      ]
+    },
+    {
+      "id": "q35",
+      "paper": "2106.08254",
+      "question": "What pre-training task does BEiT propose?",
+      "answer_terms": [
+        "masked image modeling|masked image modelling"
+      ]
+    },
+    {
+      "id": "q36",
+      "paper": "2110.02178",
+      "question": "What ImageNet-1k top-1 accuracy does MobileViT reach with about 6 million parameters?",
+      "answer_terms": [
+        "78.4"
+      ]
+    },
+    {
+      "id": "q37",
+      "paper": "2111.06377",
+      "question": "What fraction of image patches does the masked autoencoder mask out?",
+      "answer_terms": [
+        "75%"
+      ]
+    },
+    {
+      "id": "q38",
+      "paper": "2201.03545",
+      "question": "What ImageNet top-1 accuracy does ConvNeXt achieve?",
+      "answer_terms": [
+        "87.8"
+      ]
+    }
+  ],
+  "unanswerable": [
+    {
+      "id": "u01",
+      "question": "What learning rate was used to train GPT-3?"
+    },
+    {
+      "id": "u02",
+      "question": "What BLEU score does the Transformer reach on WMT14 English-to-German translation?"
+    },
+    {
+      "id": "u03",
+      "question": "How many parameters does LLaMA-2 70B have?"
+    },
+    {
+      "id": "u04",
+      "question": "Which speech datasets were used to train Whisper?"
+    },
+    {
+      "id": "u05",
+      "question": "What reward model is used in reinforcement learning from human feedback?"
+    },
+    {
+      "id": "u06",
+      "question": "What is a good recipe for chocolate cake?"
+    },
+    {
+      "id": "u07",
+      "question": "How accurate is AlphaFold at predicting protein structures?"
+    },
+    {
+      "id": "u08",
+      "question": "Which graph neural network performs best on molecular property prediction?"
+    }
+  ]
+}

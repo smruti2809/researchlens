@@ -1,0 +1,13 @@
+# Five NEW vision papers that are NOT in corpus_vision.txt, for showing the
+# panel that ResearchLens works on papers it has never seen.
+#
+# Demo: upload ONE of these, ask a question about it, then delete it again,
+# so the saved results for the 32-paper corpus still match the system.
+#
+# Download with:  python -m evaluation.download_arxiv evaluation/corpus_demo_extra.txt <folder>
+
+2203.16527  ViTDet (Exploring Plain Vision Transformer Backbones for Object Detection)
+2103.00020  CLIP (Learning Transferable Visual Models From Natural Language Supervision)
+2304.02643  Segment Anything (SAM)
+2107.08430  YOLOX
+2304.07193  DINOv2

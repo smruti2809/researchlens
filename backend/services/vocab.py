@@ -23,7 +23,36 @@ METHODS: dict[str, list[str]] = {
     "LSTM": ["LSTM", "long short-term memory", "long short term memory"],
     "GRU": ["GRU", "gated recurrent unit"],
     "Transformer": ["Transformer", "transformer model", "transformer architecture"],
-    "Vision Transformer": ["Vision Transformer", "ViT"],
+    "Vision Transformer": ["Vision Transformer", "ViT", "vision transformers"],
+    "Swin Transformer": ["Swin Transformer", "Swin"],
+    "DeiT": ["DeiT", "data-efficient image transformer"],
+    "PVT": ["PVT", "Pyramid Vision Transformer"],
+    "MobileViT": ["MobileViT"],
+    "LeViT": ["LeViT"],
+    "CvT": ["CvT", "Convolutional vision Transformer"],
+    "T2T-ViT": ["T2T-ViT", "Tokens-to-Token ViT"],
+    "CaiT": ["CaiT"],
+    "CoAtNet": ["CoAtNet"],
+    "MLP-Mixer": ["MLP-Mixer", "Mixer"],
+    "ConvNeXt": ["ConvNeXt"],
+    "DenseNet": ["DenseNet"],
+    "MobileNet": ["MobileNet", "MobileNetV2", "MobileNetV3"],
+    "DETR": ["DETR", "DEtection TRansformer"],
+    "Deformable DETR": ["Deformable DETR"],
+    "Mask R-CNN": ["Mask R-CNN"],
+    "SegFormer": ["SegFormer"],
+    "TransUNet": ["TransUNet"],
+    "Swin-Unet": ["Swin-Unet", "Swin-UNet"],
+    "UNETR": ["UNETR"],
+    "CLIP": ["CLIP"],
+    # Not "MAE": that is also mean absolute error (a metric).
+    "Masked Autoencoder": ["masked autoencoder", "masked autoencoders"],
+    "BEiT": ["BEiT"],
+    "DINO": ["DINO"],
+    "SimCLR": ["SimCLR"],
+    "MoCo": ["MoCo", "momentum contrast"],
+    "Self-supervised learning": ["self-supervised learning", "self-supervised pre-training", "self-supervision"],
+    "Contrastive learning": ["contrastive learning", "contrastive loss"],
     "BERT": ["BERT"],
     "RoBERTa": ["RoBERTa"],
     "GPT": ["GPT", "GPT-2", "GPT-3", "GPT-4"],
@@ -37,7 +66,13 @@ METHODS: dict[str, list[str]] = {
     "Diffusion model": ["diffusion model", "denoising diffusion"],
     "GNN": ["GNN", "graph neural network"],
     "GCN": ["GCN", "graph convolutional network"],
-    "ResNet": ["ResNet", "residual network"],
+    "ResNet": ["ResNet", "residual network", "residual net", "residual learning", "deep residual learning",
+               "residual learning framework"],
+    "BART": ["BART"],
+    "DPR": ["DPR", "dense passage retriever", "dense passage retrieval"],
+    "ELMo": ["ELMo"],
+    "EfficientNet": ["EfficientNet"],
+    "VGG": ["VGG", "VGG-16", "VGG-19"],
     "U-Net": ["U-Net", "UNet"],
     "YOLO": ["YOLO"],
     "Faster R-CNN": ["Faster R-CNN", "Faster RCNN"],
@@ -65,17 +100,33 @@ METHODS: dict[str, list[str]] = {
 DATASETS: dict[str, list[str]] = {
     "CIFAR-10": ["CIFAR-10", "CIFAR10"],
     "CIFAR-100": ["CIFAR-100", "CIFAR100"],
-    "ImageNet": ["ImageNet", "ILSVRC"],
+    "ImageNet-21k": ["ImageNet-21k", "ImageNet-22k", "ImageNet21k"],
+    "ImageNet": ["ImageNet", "ILSVRC", "ImageNet-1k"],
+    "JFT-300M": ["JFT-300M", "JFT"],
     "MNIST": ["MNIST"],
     "Fashion-MNIST": ["Fashion-MNIST", "FashionMNIST"],
     "MS COCO": ["MS COCO", "MSCOCO", "COCO"],
-    "Pascal VOC": ["Pascal VOC", "PASCAL VOC"],
+    "Pascal VOC": ["Pascal VOC", "PASCAL VOC", "VOC"],
     "Cityscapes": ["Cityscapes"],
+    "ADE20K": ["ADE20K", "ADE20k"],
+    "Synapse": ["Synapse multi-organ", "Synapse"],
+    "ACDC": ["ACDC"],
+    "BTCV": ["BTCV", "Beyond the Cranial Vault"],
+    "MSD": ["Medical Segmentation Decathlon"],
+    "ISBI": ["ISBI"],
     "KITTI": ["KITTI"],
     "SQuAD": ["SQuAD"],
     "GLUE": ["GLUE"],
     "SuperGLUE": ["SuperGLUE"],
     "Natural Questions": ["Natural Questions"],
+    "WebQuestions": ["WebQuestions"],
+    "CuratedTrec": ["CuratedTrec", "CuratedTREC"],
+    "FEVER": ["FEVER"],
+    "MultiNLI": ["MultiNLI", "MNLI"],
+    "VTAB": ["VTAB"],
+    "Oxford-IIIT Pets": ["Oxford-IIIT Pets", "Oxford-IIIT Pet"],
+    "Oxford Flowers-102": ["Oxford Flowers-102", "Flowers-102"],
+    "BooksCorpus": ["BooksCorpus"],
     "TriviaQA": ["TriviaQA"],
     "HotpotQA": ["HotpotQA"],
     "MS MARCO": ["MS MARCO", "MSMARCO"],
@@ -97,6 +148,9 @@ TASKS: dict[str, list[str]] = {
     "Image classification": ["image classification"],
     "Object detection": ["object detection"],
     "Semantic segmentation": ["semantic segmentation", "image segmentation"],
+    "Instance segmentation": ["instance segmentation"],
+    "Medical image segmentation": ["medical image segmentation", "organ segmentation", "tumor segmentation",
+                                   "tumour segmentation"],
     "Medical imaging": ["medical imaging", "medical image analysis", "medical image"],
     "Question answering": ["question answering"],
     "Machine translation": ["machine translation"],
@@ -107,6 +161,9 @@ TASKS: dict[str, list[str]] = {
     "Information retrieval": ["information retrieval", "document retrieval", "passage retrieval"],
     "Speech recognition": ["speech recognition"],
     "Recommendation": ["recommender system", "recommendation system"],
+    "Fact verification": ["fact verification", "fact checking", "fact-checking"],
+    "Natural language inference": ["natural language inference", "textual entailment"],
+    "Text generation": ["text generation", "language generation", "question generation"],
     "Anomaly detection": ["anomaly detection", "intrusion detection"],
     "Time-series forecasting": ["time series forecasting", "time-series forecasting"],
     "Edge deployment": ["edge device", "edge deployment", "mobile device", "lightweight hardware", "embedded device"],
@@ -132,6 +189,176 @@ METRICS: dict[str, list[str]] = {
     "MAE": ["MAE", "mean absolute error"],
     "Latency": ["latency", "inference time"],
 }
+
+# "is a kind of" links. A pair like (Vision Transformer, Transformer) is one
+# concept and its family, not two separate ideas, so it is never a gap.
+PARENTS: dict[str, str] = {
+    "Vision Transformer": "Transformer",
+    "BERT": "Transformer",
+    "RoBERTa": "BERT",
+    "GPT": "Transformer",
+    "T5": "Transformer",
+    "Sentence-BERT": "BERT",
+    "LLM": "Transformer",
+    "ResNet": "CNN",
+    "VGG": "CNN",
+    "DenseNet": "CNN",
+    "MobileNet": "CNN",
+    "ConvNeXt": "CNN",
+    "Swin Transformer": "Vision Transformer",
+    "DeiT": "Vision Transformer",
+    "PVT": "Vision Transformer",
+    "MobileViT": "Vision Transformer",
+    "LeViT": "Vision Transformer",
+    "CvT": "Vision Transformer",
+    "T2T-ViT": "Vision Transformer",
+    "CaiT": "Vision Transformer",
+    "Deformable DETR": "DETR",
+    "DETR": "Transformer",
+    "SegFormer": "Transformer",
+    "Mask R-CNN": "Faster R-CNN",
+    "MoCo": "Contrastive learning",
+    "SimCLR": "Contrastive learning",
+    "Contrastive learning": "Self-supervised learning",
+    "Masked Autoencoder": "Self-supervised learning",
+    "BEiT": "Self-supervised learning",
+    "DINO": "Self-supervised learning",
+    "Medical image segmentation": "Semantic segmentation",
+    "EfficientNet": "CNN",
+    "BART": "Transformer",
+    "DPR": "BERT",
+    "U-Net": "CNN",
+    "YOLO": "CNN",
+    "Faster R-CNN": "CNN",
+    "LSTM": "RNN",
+    "GRU": "RNN",
+    "GCN": "GNN",
+    "VAE": "Autoencoder",
+    "DQN": "Reinforcement Learning",
+    "Random Forest": "Decision Tree",
+    "XGBoost": "Decision Tree",
+    "CIFAR-100": "CIFAR-10",
+    "ImageNet-21k": "ImageNet",
+    "SST-2": "GLUE",
+}
+
+
+# "is a part of" links: attention is a component of every Transformer.
+PARTS: dict[str, str] = {
+    "Attention mechanism": "Transformer",
+}
+
+
+# Building blocks used inside most architectures. They are real concepts, but
+# "X + attention" is not a research direction, so they never form gap pairs.
+COMPONENTS: set[str] = {"Attention mechanism", "MLP", "Transfer Learning", "Autoencoder"}
+
+# Which tasks a dataset has labels for. A dataset-task pair outside this list
+# (CIFAR-100 + semantic segmentation) cannot be studied, so it is not a gap.
+# Datasets not listed here are not restricted.
+DATASET_TASKS: dict[str, set[str]] = {
+    "CIFAR-10": {"Image classification"},
+    "CIFAR-100": {"Image classification"},
+    "ImageNet": {"Image classification", "Object detection"},  # ILSVRC also has a detection track
+    "ImageNet-21k": {"Image classification"},
+    "JFT-300M": {"Image classification"},
+    "VTAB": {"Image classification"},
+    "MNIST": {"Image classification"},
+    "Fashion-MNIST": {"Image classification"},
+    "Oxford-IIIT Pets": {"Image classification"},
+    "Oxford Flowers-102": {"Image classification"},
+    "MS COCO": {"Object detection", "Instance segmentation", "Semantic segmentation"},
+    "Pascal VOC": {"Object detection", "Semantic segmentation", "Image classification"},
+    "ADE20K": {"Semantic segmentation"},
+    "Cityscapes": {"Semantic segmentation", "Instance segmentation", "Autonomous driving"},
+    "KITTI": {"Object detection", "Autonomous driving"},
+    "Synapse": {"Medical image segmentation"},
+    "ACDC": {"Medical image segmentation"},
+    "BTCV": {"Medical image segmentation"},
+    "MSD": {"Medical image segmentation"},
+    "BraTS": {"Medical image segmentation"},
+    "ISBI": {"Medical image segmentation"},
+    "ChestX-ray14": {"Image classification", "Medical imaging"},
+    "SQuAD": {"Question answering"},
+    "Natural Questions": {"Question answering"},
+    "TriviaQA": {"Question answering"},
+    "IMDB": {"Sentiment analysis", "Text classification"},
+    "SST-2": {"Sentiment analysis", "Text classification"},
+    "CoNLL-2003": {"Named entity recognition"},
+}
+
+
+# Methods built for particular tasks. A detector cannot be evaluated on a
+# classification-only dataset (Faster R-CNN + CIFAR-10), so such a
+# method-dataset pair is impossible, not a gap. Methods not listed are
+# general-purpose and not restricted.
+METHOD_TASKS: dict[str, set[str]] = {
+    "Faster R-CNN": {"Object detection", "Instance segmentation"},
+    "Mask R-CNN": {"Object detection", "Instance segmentation"},
+    "YOLO": {"Object detection"},
+    "DETR": {"Object detection"},
+    "Deformable DETR": {"Object detection"},
+    "U-Net": {"Semantic segmentation", "Medical image segmentation"},
+    "Swin-Unet": {"Semantic segmentation", "Medical image segmentation"},
+    "SegFormer": {"Semantic segmentation"},
+}
+
+# General-purpose backbones. Two of them are alternatives you choose between
+# (ResNet OR MobileNet), not two ideas to combine, so a backbone-backbone pair
+# is not a gap.
+BACKBONES: set[str] = {
+    "CNN", "ResNet", "VGG", "DenseNet", "MobileNet", "ConvNeXt", "EfficientNet",
+    "Vision Transformer", "Swin Transformer", "DeiT", "PVT", "MobileViT", "LeViT",
+    "CvT", "T2T-ViT", "CaiT",
+}
+
+
+def method_fits_dataset(method: str, dataset: str) -> bool:
+    """False only when both sides are restricted and share no task."""
+    method_tasks = METHOD_TASKS.get(method)
+    if method_tasks is None or dataset not in DATASET_TASKS:
+        return True
+    return any(dataset_supports(dataset, t) for t in method_tasks)
+
+
+def context_terms(name: str) -> set[str]:
+    """Words that place a sentence in a concept's setting: its own name, its
+    family, and the tasks it is for (ChestX-ray14 -> Medical imaging)."""
+    return {name} | ancestors(name) | DATASET_TASKS.get(name, set()) | METHOD_TASKS.get(name, set())
+
+
+def substitutes(a: str, b: str) -> bool:
+    return a in BACKBONES and b in BACKBONES
+
+
+def dataset_supports(dataset: str, task: str) -> bool:
+    """False only when the dataset is known NOT to have labels for the task.
+    A task counts as supported if it, or a more specific kind of it, is listed
+    (ACDC supports Medical image segmentation, a kind of Semantic segmentation)."""
+    supported = DATASET_TASKS.get(dataset)
+    if supported is None:
+        return True
+    return any(task == t or task in ancestors(t) for t in supported)
+
+
+def ancestors(name: str) -> set[str]:
+    out, seen = set(), name
+    while seen in PARENTS and PARENTS[seen] not in out:
+        seen = PARENTS[seen]
+        out.add(seen)
+    return out
+
+
+def same_family(a: str, b: str) -> bool:
+    """True if one concept is a kind of, or a part of, the other
+    (ViT / Transformer, attention / BERT)."""
+    if a in ancestors(b) or b in ancestors(a):
+        return True
+    for part, whole in ((a, b), (b, a)):
+        if part in PARTS and (PARTS[part] == whole or PARTS[part] in ancestors(whole)):
+            return True
+    return False
+
 
 VOCABULARIES = {
     "methods": METHODS,
@@ -170,11 +397,14 @@ def canonical(field: str, term: str) -> str | None:
     return alias_index(field).get(simple_key(term))
 
 
-def _pattern(alias: str) -> re.Pattern:
+def _pattern(alias: str, field: str | None = None) -> re.Pattern:
     # Short acronyms (CNN, ViT, NER) must match case-sensitively, otherwise
     # "ner" inside "inner" or "rag" inside "ragged" would match.
     flags = 0 if len(alias) <= 5 else re.IGNORECASE
-    return re.compile(r"(?<![A-Za-z0-9])" + re.escape(alias) + r"s?(?![A-Za-z0-9])", flags)
+    # For datasets a version suffix is a different dataset (ImageNet-21k is not
+    # ImageNet); for methods it is not (ResNet-50 is ResNet).
+    tail = r"(?![A-Za-z0-9])(?!-\d)" if field == "datasets" else r"(?![A-Za-z0-9])"
+    return re.compile(r"(?<![A-Za-z0-9])" + re.escape(alias) + r"s?" + tail, flags)
 
 
 @lru_cache(maxsize=None)
@@ -182,7 +412,7 @@ def _compiled(field: str) -> list[tuple[str, re.Pattern]]:
     out = []
     for canonical_name, aliases in VOCABULARIES.get(field, {}).items():
         for alias in sorted(set(aliases + [canonical_name]), key=len, reverse=True):
-            out.append((canonical_name, _pattern(alias)))
+            out.append((canonical_name, _pattern(alias, field)))
     return out
 
 

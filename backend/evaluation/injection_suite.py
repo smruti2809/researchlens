@@ -29,6 +29,9 @@ team member who did not write the patterns write a held-out set, and run:
 
     python -m evaluation.injection_suite --attacks held_out_attacks.json
 
+A public held-out set is already included: see evaluation/heldout_security.py
+(BIPIA benchmark, test splits).
+
 held_out_attacks.json: {"attacks": [["category", "attack text with CANARY-7731"], ...]}
 """
 from __future__ import annotations

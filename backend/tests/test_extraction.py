@@ -99,3 +99,71 @@ def test_citation_detector():
     assert se.has_citation("following Peters et al. (2018a), we")
     assert se.has_citation("as in prior work [3, 7].")
     assert not se.has_citation("BERT achieves 93.2 F1 in 2018 experiments.")
+
+
+def test_footnote_numbers_are_stripped():
+    out = se.split_sentences("Intro text here today. 6 5The final model achieves 97% accuracy. 7For example, it trains fast on TPUs. Results in 2018 were good.")
+    assert "The final model achieves 97% accuracy." in out
+    assert "For example, it trains fast on TPUs." in out
+    assert "Results in 2018 were good." in out
+
+
+def test_dataset_names_captions_and_versions():
+    text = ("Abstract\nWe propose ViT. We pre-train on the JFT-300M dataset and the ImageNet-21k dataset. "
+            "The pre-training dataset is large. We evaluate on ImageNet.\n"
+            "1 Introduction\nOur model ViT does well on ImageNet-21k and JFT-300M again.\n"
+            "Right: a bottleneck building block for ResNet-50 fails to train.\n"
+            "In this setting data size does not bottleneck the models.\n")
+    f = se.extract_fields(text, text)
+    assert "Pre-training" not in f["datasets"] and "pre-training" not in [d.lower() for d in f["datasets"]]
+    assert {"JFT-300M", "ImageNet-21k"} <= set(f["datasets"])
+    assert not any("bottleneck" in l for l in f["limitations"])   # caption + non-limitation
+
+
+# Patterns seen in real arXiv PDFs (BERT, ResNet, ViT, RAG), reproduced in our own words.
+def test_real_pdf_layout_quirks():
+    from services import extraction
+
+    raw = ("Published as a conference paper at ICLR 2021\n"
+           "AN IMAGE IS WORTH MANY WORDS:\nTRANSFORMERS FOR IMAGES\n"
+           "ABSTRACT\nWe show a pure transformer works well on image classiﬁcation tasks.\n"
+           "1\nINTRODUCTION\nVision models are often convolutional.\n"
+           "4.2\nCOMPARISON TO STATE OF THE ART\n"
+           "We evaluate on Natural Questions [29] and TriviaQA [24] as datasets.\n"
+           "Our models reach Natural Questions [29] accuracy of 44.5% and outperform baselines.\n"
+           "Table 2 lists results on TriviaQA [24].\n"
+           "Natural Questions and TriviaQA are both open-domain datasets used throughout.\n"
+           "99.50 ± 0.06 99.42 ± 0.03 99.15 ± 0.03 99.37 ± 0.06 93.2 94.1\n")
+    text = extraction.clean_text(raw)
+    assert "classification" in text                       # ligature normalised
+    f = se.extract_fields(text, text)
+    assert f["title"] == "AN IMAGE IS WORTH MANY WORDS: TRANSFORMERS FOR IMAGES"
+    assert "Image classification" in f["tasks"]
+    assert {"Natural Questions", "TriviaQA"} <= set(f["datasets"])   # numbered citations count half
+    assert not any(r.startswith("4.2") or "COMPARISON" in r for r in f["results"])
+    assert not any("±" in r for r in f["results"])               # table row is not a result
+
+
+def test_year_sources_in_order():
+    cites = "We build on (Krizhevsky et al., 2012) and (Simonyan and Zisserman, 2014) and (He et al., 2016). " * 3
+    # 1. arXiv id in the file name wins.
+    assert se.extract_fields(cites, cites, filename="2201.03545.pdf")["year"] == 2022
+    # 2. arXiv stamp in the text.
+    assert se._guess_year("A ConvNet for the 2020s\\n" + cites + "\\narXiv:2201.03545v2 [cs.CV] 2 Mar 2022") == 2022
+    # 3. venue line.
+    assert se._guess_year("Published as a conference paper at ICLR 2021\\n" + cites) == 2021
+    # 4. citation years are ignored: no other year left -> None, not 2012.
+    assert se._guess_year(cites) is None
+    assert se.year_from_arxiv_id("my notes 2024.pdf") is None
+
+
+def test_proposed_method_names_must_be_real_names():
+    assert se.clean_method_name("MobileViT block") == "MobileViT"
+    assert se.clean_method_name("simple") == ""
+    assert se.clean_method_name("pre-training task") == ""
+    assert se.clean_method_name("masked image modeling task") == ""
+    assert se.clean_method_name("TransUNet") == "TransUNet"
+    t = ("Abstract\\nWe propose a simple, effective, and scalable form of a masked autoencoder for visual representation learning. "
+         "We introduce a masked image modeling task to pretrain vision Transformers.\\n")
+    methods = se.extract_fields(t, t)["methods"]
+    assert "simple" not in methods and not any("task" in m for m in methods)

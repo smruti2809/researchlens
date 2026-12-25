@@ -1,0 +1,144 @@
+﻿type,name,also_accepted
+method,Attention mechanism,attention mechanism; self-attention
+method,Autoencoder,autoencoder; auto-encoder
+method,BART,
+method,BERT,
+method,BEiT,
+method,BM25,
+method,CLIP,
+method,CNN,convolutional neural network; convolutional network; ConvNet
+method,CaiT,
+method,CoAtNet,
+method,Contrastive learning,contrastive learning; contrastive loss
+method,ConvNeXt,
+method,CvT,Convolutional vision Transformer
+method,DETR,DEtection TRansformer
+method,DINO,
+method,DPR,dense passage retriever; dense passage retrieval
+method,DQN,deep Q-network; deep Q network
+method,Decision Tree,decision tree
+method,Deformable DETR,
+method,DeiT,data-efficient image transformer
+method,DenseNet,
+method,Diffusion model,diffusion model; denoising diffusion
+method,ELMo,
+method,EfficientNet,
+method,Faster R-CNN,Faster RCNN
+method,Federated Learning,federated learning
+method,GAN,generative adversarial network
+method,GCN,graph convolutional network
+method,GNN,graph neural network
+method,GPT,GPT-2; GPT-3; GPT-4
+method,GRU,gated recurrent unit
+method,Knowledge Distillation,knowledge distillation
+method,LLM,large language model
+method,LSTM,long short-term memory; long short term memory
+method,LeViT,
+method,LoRA,low-rank adaptation
+method,Logistic Regression,logistic regression
+method,MLP,multilayer perceptron; multi-layer perceptron
+method,MLP-Mixer,Mixer
+method,Mask R-CNN,
+method,Masked Autoencoder,masked autoencoder; masked autoencoders
+method,MoCo,momentum contrast
+method,MobileNet,MobileNetV2; MobileNetV3
+method,MobileViT,
+method,Naive Bayes,naive Bayes; naïve Bayes
+method,PVT,Pyramid Vision Transformer
+method,Quantum ML,quantum machine learning; QML
+method,RAG,retrieval-augmented generation; retrieval augmented generation
+method,RNN,recurrent neural network
+method,Random Forest,random forest
+method,Reinforcement Learning,reinforcement learning
+method,ResNet,residual network; residual net; residual learning; deep residual learning; residual learning framework
+method,RoBERTa,
+method,SVM,support vector machine
+method,SegFormer,
+method,Self-supervised learning,self-supervised learning; self-supervised pre-training; self-supervision
+method,Sentence-BERT,SBERT; Sentence BERT
+method,SimCLR,
+method,Swin Transformer,Swin
+method,Swin-Unet,Swin-UNet
+method,T2T-ViT,Tokens-to-Token ViT
+method,T5,
+method,TF-IDF,TFIDF
+method,TransUNet,
+method,Transfer Learning,transfer learning
+method,Transformer,transformer model; transformer architecture
+method,U-Net,UNet
+method,UNETR,
+method,VAE,variational autoencoder
+method,VGG,VGG-16; VGG-19
+method,Vision Transformer,ViT; vision transformers
+method,Word2Vec,word2vec
+method,XGBoost,
+method,YOLO,
+method,k-NN,kNN; k-nearest neighbor; k-nearest neighbour; k nearest neighbors
+dataset,ACDC,
+dataset,ADE20K,ADE20k
+dataset,BTCV,Beyond the Cranial Vault
+dataset,BooksCorpus,
+dataset,BraTS,
+dataset,CIFAR-10,CIFAR10
+dataset,CIFAR-100,CIFAR100
+dataset,ChestX-ray14,ChestX-ray8; NIH chest X-ray
+dataset,Cityscapes,
+dataset,CoNLL-2003,CoNLL 2003
+dataset,CuratedTrec,CuratedTREC
+dataset,FEVER,
+dataset,Fashion-MNIST,FashionMNIST
+dataset,GLUE,
+dataset,HotpotQA,
+dataset,IMDB,
+dataset,ISBI,
+dataset,ISIC,
+dataset,ImageNet,ILSVRC; ImageNet-1k
+dataset,ImageNet-21k,ImageNet-22k; ImageNet21k
+dataset,JFT-300M,JFT
+dataset,KITTI,
+dataset,LibriSpeech,
+dataset,MIMIC-III,MIMIC III
+dataset,MNIST,
+dataset,MS COCO,MSCOCO; COCO
+dataset,MS MARCO,MSMARCO
+dataset,MSD,Medical Segmentation Decathlon
+dataset,MultiNLI,MNLI
+dataset,Natural Questions,
+dataset,Oxford Flowers-102,Flowers-102
+dataset,Oxford-IIIT Pets,Oxford-IIIT Pet
+dataset,Pascal VOC,PASCAL VOC; VOC
+dataset,Penn Treebank,
+dataset,SQuAD,
+dataset,SST-2,Stanford Sentiment Treebank
+dataset,SuperGLUE,
+dataset,Synapse,Synapse multi-organ
+dataset,TriviaQA,
+dataset,UCI,UCI repository; UCI Machine Learning Repository
+dataset,VTAB,
+dataset,WMT,
+dataset,WebQuestions,
+dataset,WikiText-103,WikiText
+task,Anomaly detection,anomaly detection; intrusion detection
+task,Autonomous driving,autonomous driving; self-driving
+task,Edge deployment,edge device; edge deployment; mobile device; lightweight hardware; embedded device
+task,Fact verification,fact verification; fact checking; fact-checking
+task,Image classification,image classification
+task,Information retrieval,information retrieval; document retrieval; passage retrieval
+task,Instance segmentation,instance segmentation
+task,Language modelling,language modeling; language modelling
+task,Literature analysis,literature review; research paper analysis; scientific literature
+task,Machine translation,machine translation
+task,Medical image segmentation,medical image segmentation; organ segmentation; tumor segmentation; tumour segmentation
+task,Medical imaging,medical imaging; medical image analysis; medical image
+task,Named entity recognition,named entity recognition; NER
+task,Natural language inference,natural language inference; textual entailment
+task,Object detection,object detection
+task,Question answering,question answering
+task,Recommendation,recommender system; recommendation system
+task,Semantic segmentation,semantic segmentation; image segmentation
+task,Sentiment analysis,sentiment analysis
+task,Speech recognition,speech recognition
+task,Text classification,text classification
+task,Text generation,text generation; language generation; question generation
+task,Text summarization,text summarization; summarisation; summarization
+task,Time-series forecasting,time series forecasting; time-series forecasting

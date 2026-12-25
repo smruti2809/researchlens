@@ -43,7 +43,7 @@ _LIMITATION_CUES = re.compile(
     r"\b(limitation|limited by|drawback|shortcoming|weakness|fails? to|cannot|can not|"
     r"does not (?:generalize|generalise|scale)|struggles?|computationally (?:expensive|costly)|"
     r"high (?:computational|memory) (?:cost|usage|requirements?)|requires? (?:a )?large|"
-    r"is restricted to|only (?:works|applies)|suffers? from|bottleneck)\b",
+    r"is restricted to|only (?:works|applies)|suffers? from)\b",
     re.IGNORECASE,
 )
 _FUTURE_CUES = re.compile(
@@ -72,9 +72,18 @@ _NAMED_DATASET = re.compile(r"\b([A-Z][A-Za-z0-9\-]{2,30}) (?:dataset|benchmark|
 _SENTENCE_SPLIT = re.compile(r"(?<=[.!?])\s+(?=[A-Z0-9(\[])")
 
 
+# Footnote markers glued to the next sentence by PDF extraction: "7For example", "6 5The".
+_FOOTNOTE_PREFIX = re.compile(r"^(?:\d{1,2}\s+)*\d{1,2}(?=[A-Z][a-z])")
+
+
 def split_sentences(text: str) -> list[str]:
     flat = re.sub(r"\s+", " ", text or "").strip()
-    return [s.strip() for s in _SENTENCE_SPLIT.split(flat) if len(s.strip()) > 15]
+    out = []
+    for sentence in _SENTENCE_SPLIT.split(flat):
+        sentence = _FOOTNOTE_PREFIX.sub("", sentence.strip())
+        if len(sentence) > 15:
+            out.append(sentence)
+    return out
 
 
 def _clip(sentence: str, limit: int = 400) -> str:
@@ -85,7 +94,7 @@ def _clip(sentence: str, limit: int = 400) -> str:
 # Public API
 # ---------------------------------------------------------------------------
 
-def extract_fields(context_text: str, full_text: str | None = None) -> dict:
+def extract_fields(context_text: str, full_text: str | None = None, filename: str | None = None) -> dict:
     """Extract a structured record.
 
     Args:
@@ -94,14 +103,22 @@ def extract_fields(context_text: str, full_text: str | None = None) -> dict:
         full_text: the whole cleaned paper, used by the heuristic extractor
             (free to process, and limitations/future work are often deep
             in the paper). Falls back to context_text.
+        filename: the uploaded file name; an arXiv id in it ("2201.03545.pdf")
+            gives the most reliable publication year.
     """
     heuristic = _extract_heuristic(full_text or context_text)
+    year = year_from_arxiv_id(filename or "")
+    if year:
+        heuristic["year"] = year
 
     api_key = settings.llm_api_key()
     if api_key:
         try:
             llm = _extract_llm(context_text, api_key, full_text or context_text)
-            return _merge(llm, heuristic)
+            merged = _merge(llm, heuristic)
+            if year:
+                merged["year"] = year
+            return merged
         except Exception:
             # Never let an LLM/network problem block an upload.
             pass
@@ -178,10 +195,38 @@ _CITATION = re.compile(
 )
 _CONNECTOR_END = re.compile(r"\b(for|of|and|in|on|with|to|the|a|an|via|using|from|by|towards?)$|[:\-]$", re.IGNORECASE)
 _RESULT_VERBS = re.compile(
-    r"\b(achiev\w*|obtain\w*|outperform\w*|improv\w*|surpass\w*|state[- ]of[- ]the[- ]art|"
-    r"reach\w*|attain\w*|yield\w*|score[sd]? of|accuracy of|f1 of|beats?)\b",
+    r"\b(achiev\w*|outperform\w*|improv\w*|surpass\w*|state[- ]of[- ]the[- ]art|"
+    r"score[sd]? of|accuracy of|f1 of|beats?|reduc\w* (?:the )?error)\b",
     re.IGNORECASE,
 )
+# A reported number: 94.1%, 93.2, +1.5, "2.6 points", "3.57% error"
+_RESULT_NUMBER = re.compile(r"\d+(?:\.\d+)?\s?%|\b\d+\.\d+\b|\+\d|\b\d+(?:\.\d+)?\s?(?:points?|pp)\b")
+
+
+_CAPTION = re.compile(r"^(?:fig(?:ure)?\.?|table|left|right|top|bottom|algorithm)\s*[\d:.(]", re.IGNORECASE)
+
+
+def is_table_text(sentence: str) -> bool:
+    """Rows of a table flattened into text ("99.50 ± 0.06 99.42 ± 0.03 ...")
+    are mostly numbers; they are not sentences."""
+    tokens = sentence.split()
+    if len(tokens) < 6:
+        return False
+    numeric = sum(1 for t in tokens if re.fullmatch(r"[\d.,±%()\-−/x×+]+", t))
+    return numeric / len(tokens) > 0.3
+
+
+def is_caption(sentence: str) -> bool:
+    """Figure/table captions describe a picture, not a finding."""
+    return bool(_CAPTION.match(sentence.strip()))
+
+
+def looks_like_dataset_name(name: str) -> bool:
+    """Real dataset names look like JFT-300M, ImageNet-21k, SQuAD, MNIST:
+    a digit, a capital inside the word, or all capitals. Plain words such
+    as "Pre-training" or "Training" (from "pre-training dataset") are not."""
+    core = name.replace("-", "")
+    return bool(re.search(r"\d", name) or re.search(r"[a-z][A-Z]", name) or (core.isupper() and len(core) >= 2))
 
 
 def has_citation(sentence: str) -> bool:
@@ -199,12 +244,32 @@ def _kind(heading: str) -> str:
 _NUMBERED_HEADING = re.compile(r"^\s*(\d{1,2})((?:\.\d{1,2})*)\.?\s+([A-Z][^.!?]{1,60})$")
 
 
+_NUMBER_ONLY = re.compile(r"^\s*(?:\d{1,2}(?:\.\d{1,2})*|[A-H](?:\.\d{1,2})*)\.?\s*$")
+
+
+def _join_split_headings(lines: list[str]) -> list[str]:
+    """PDF extraction often puts a section number on its own line:
+    "4.2" / "COMPARISON TO STATE OF THE ART". Join them back into one line."""
+    out, i = [], 0
+    while i < len(lines):
+        line = lines[i]
+        nxt = lines[i + 1].strip() if i + 1 < len(lines) else ""
+        if _NUMBER_ONLY.match(line) and nxt and len(nxt) <= 60 and nxt[0].isupper() and not nxt.endswith("."):
+            out.append(f"{line.strip()} {nxt}")
+            i += 2
+            continue
+        out.append(line)
+        i += 1
+    return out
+
+
 def split_sections(text: str) -> list[tuple[str, str]]:
     """[(kind, text)] in reading order. Text before the first heading is
     'front' (title, authors, sometimes the abstract)."""
     sections: list[tuple[str, list[str]]] = [("front", [])]
     seen_abstract = False
-    for line in (text or "").splitlines():
+    after_references = False
+    for line in _join_split_headings((text or "").splitlines()):
         stripped = line.strip()
         match = _HEADING.match(stripped) if len(stripped) <= 80 else None
         # A heading line is short; a sentence that merely starts with
@@ -214,6 +279,10 @@ def split_sections(text: str) -> list[tuple[str, str]]:
             kind = _kind(match.group(1))
             if kind == "abstract":
                 seen_abstract = True
+            if kind == "references":
+                after_references = True
+            elif after_references and kind != "appendix":
+                kind = "appendix"  # everything after the references is appendix material
             sections.append((kind, [match.group(2)] if match.group(2) else []))
         elif numbered and len(numbered.group(3).split()) <= 8:
             # "3 BERT", "4.2 Fine-tuning": a section with its own name.
@@ -221,7 +290,10 @@ def split_sections(text: str) -> list[tuple[str, str]]:
             # "2.1 Feature-based approaches" inside Related Work stays related.
             parent = sections[-1][0]
             is_sub = bool(numbered.group(2))
-            kind = parent if is_sub and parent in ("related", "references", "appendix") else "body"
+            if after_references:
+                kind = "appendix"
+            else:
+                kind = parent if is_sub and parent in ("related", "references", "appendix") else "body"
             sections.append((kind, []))
         else:
             sections[-1][1].append(line)
@@ -269,7 +341,10 @@ def _extract_heuristic(text: str) -> dict:
         scores: dict[str, float] = {}
         best: dict[str, tuple[float, int, str]] = {}
         for order, (kind, sentence, cited) in enumerate(sentences):
-            weight = 0 if cited else SECTION_WEIGHTS.get(kind, 1)
+            # A citation next to a dataset/method name is often just its source
+            # ("Natural Questions [29]"), so cited sentences count half - but
+            # Related Work and References still count zero.
+            weight = SECTION_WEIGHTS.get(kind, 1) * (0.5 if cited else 1)
             if weight <= 0:
                 continue
             for name, _ in vocab.find_terms(field, sentence):
@@ -286,7 +361,8 @@ def _extract_heuristic(text: str) -> dict:
             continue
         match = _PROPOSE_METHOD.search(sentence)
         if match:
-            name = _method_name(match.group(2) or match.group(1), sentence)
+            raw = _method_name(match.group(2) or match.group(1), sentence)
+            name = vocab.canonical("methods", raw) or clean_method_name(raw)
             if 2 <= len(name) <= 60 and not vocab.canonical("tasks", name):
                 canon = vocab.canonical("methods", name) or name
                 if canon not in record["methods"]:
@@ -300,12 +376,15 @@ def _extract_heuristic(text: str) -> dict:
             continue
         for match in _NAMED_DATASET.finditer(sentence):
             name = match.group(1)
-            if name.lower() not in {"the", "this", "our", "a", "new", "large", "public", "each", "every"}:
-                add("datasets", vocab.canonical("datasets", name) or name, sentence)
+            canon = vocab.canonical("datasets", name)
+            if canon or looks_like_dataset_name(name):
+                add("datasets", canon or name, sentence)
 
     # Sentence fields: the paper's own, uncited sentences. Preferred sections first.
     def ranked(preferred: tuple[str, ...]) -> list[tuple[str, str]]:
-        own = [(k, s) for k, s, cited in sentences if not cited and SECTION_WEIGHTS.get(k, 1) > 0 and k != "title"]
+        own = [(k, s) for k, s, cited in sentences
+               if not cited and SECTION_WEIGHTS.get(k, 1) > 0 and k != "title"
+               and not is_caption(s) and not is_table_text(s)]
         return [x for x in own if x[0] in preferred] + [x for x in own if x[0] not in preferred]
 
     for kind, sentence in ranked(("limitations", "conclusion")):
@@ -314,7 +393,7 @@ def _extract_heuristic(text: str) -> dict:
         elif _LIMITATION_CUES.search(sentence):
             add("limitations", _clip(sentence, 300), sentence)
     for kind, sentence in ranked(("abstract", "conclusion")):
-        if _RESULT_VERBS.search(sentence) and re.search(r"\d", sentence):
+        if _RESULT_VERBS.search(sentence) and _RESULT_NUMBER.search(sentence):
             add("results", _clip(sentence, 300), sentence)
 
     abstract = next((body for kind, body in sections if kind == "abstract"), "")
@@ -324,13 +403,38 @@ def _extract_heuristic(text: str) -> dict:
     return record
 
 
+_GENERIC_TAIL = re.compile(
+    r"\s+(?:block|blocks|module|modules|layer|layers|network|networks|model|models|architecture|"
+    r"framework|approach|method|strategy|scheme|task|tasks|pipeline|design|family)$",
+    re.IGNORECASE,
+)
+
+
+def clean_method_name(name: str) -> str:
+    """A proposed method only counts if it is a real name: it must contain a
+    capital letter ("MobileViT", "TransUNet", "BERT"), and trailing generic
+    words are dropped ("MobileViT block" -> "MobileViT"). Plain phrases such as
+    "simple", "pre-training task" or "masked image modeling task" give ""."""
+    name = name.strip(" .,;:-")
+    while _GENERIC_TAIL.search(name):
+        name = _GENERIC_TAIL.sub("", name).strip()
+    if not re.search(r"[A-Z]", name):
+        return ""
+    return name
+
+
 def _method_name(phrase: str, sentence: str) -> str:
     """Short name from "a new model called BERT" / "a method named X" /
     "... (ACRONYM)"; otherwise the phrase itself."""
     called = re.search(r"\b(?:called|named|dubbed|termed)\s+([A-Z][A-Za-z0-9\-]{1,30})", sentence)
     if called:
         return called.group(1)
-    acronym = re.findall(r"\b([A-Z][A-Z0-9\-]{1,14})\b", phrase)
+    # "a new simple network architecture, the Transformer, based on..."
+    appositive = re.search(re.escape(phrase.strip()) + r"\s*,\s*(?:the\s+)?([A-Z][A-Za-z0-9\-]{1,30})\b", sentence)
+    if appositive:
+        return appositive.group(1)
+    # Mixed-case, hyphenated names: "MLP-Mixer", "T2T-ViT", "MobileViT", "BERT".
+    acronym = re.findall(r"\b([A-Z][A-Za-z0-9]*[A-Z0-9][A-Za-z0-9]*(?:-[A-Za-z0-9]+)*)", phrase)
     if acronym:
         return acronym[-1]
     return phrase.strip()
@@ -339,7 +443,10 @@ def _method_name(phrase: str, sentence: str) -> str:
 def _guess_title(text: str) -> str:
     lines = [l.strip() for l in (text or "").splitlines()[:20]]
     for i, line in enumerate(lines):
-        if 15 <= len(line) <= 200 and not re.search(r"@|university|institute|department|arxiv|^abstract\b", line, re.I):
+        if 15 <= len(line) <= 200 and not re.search(
+            r"@|university|institute|department|arxiv|^abstract\b|published as|conference paper|"
+            r"proceedings of|preprint|under review|workshop on|accepted (?:at|to)|^\d", line, re.I
+        ):
             # Titles often wrap: "BERT: ... Transformers for" / "Language Understanding".
             nxt = lines[i + 1] if i + 1 < len(lines) else ""
             if _CONNECTOR_END.search(line) and nxt and len(nxt) <= 120 and "@" not in nxt:
@@ -348,14 +455,36 @@ def _guess_title(text: str) -> str:
     return ""
 
 
+def year_from_arxiv_id(text: str) -> int | None:
+    """2201.03545 -> 2022 (new-style arXiv ids are YYMM.NNNNN)."""
+    match = re.search(r"(?<!\d)(\d{2})(0[1-9]|1[0-2])\.\d{4,5}(?:v\d+)?(?!\d)", text or "")
+    if not match:
+        return None
+    year = 2000 + int(match.group(1))
+    return year if 2007 <= year <= date.today().year else None
+
+
 def _guess_year(text: str) -> int | None:
-    head = (text or "")[:4000]
+    """Publication year, most reliable source first:
+    1. the arXiv stamp on page 1 ("arXiv:2201.03545v2 [cs.CV] 2 Mar 2022");
+    2. a venue line ("Published as a conference paper at ICLR 2021", "CVPR 2021");
+    3. the most common year in the first page, ignoring years inside citations
+       ("(Krizhevsky et al., 2012)", "[12]"), which are other papers' years."""
+    text = text or ""
     current = date.today().year
-    arxiv = re.search(r"arXiv:(\d{2})(\d{2})\.\d{4,5}", head)
-    if arxiv:
-        year = 2000 + int(arxiv.group(1))
+    stamp = re.search(r"arXiv:\s*(\d{2})(0[1-9]|1[0-2])\.\d{4,5}", text[:20000])
+    if stamp:
+        year = 2000 + int(stamp.group(1))
         if 2007 <= year <= current:
             return year
+    venue = re.search(
+        r"(?:published (?:as|in)[^\n]{0,60}?|proceedings of[^\n]{0,60}?|\b(?:ICLR|NeurIPS|NIPS|ICML|CVPR|ICCV|ECCV|"
+        r"ACL|EMNLP|NAACL|AAAI|IJCAI|MICCAI|KDD|WACV|BMVC)\s*['’]?)((?:19|20)\d{2})\b",
+        text[:4000], re.IGNORECASE,
+    )
+    if venue and int(venue.group(1)) <= current:
+        return int(venue.group(1))
+    head = _CITATION.sub(" ", text[:4000])
     years = [int(y) for y in re.findall(r"\b(19[89]\d|20[0-4]\d)\b", head) if int(y) <= current]
     if not years:
         return None

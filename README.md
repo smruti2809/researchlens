@@ -118,8 +118,10 @@ cp ../.env.example ../.env      # fill in your real values, this file is gitigno
 uvicorn main:app --reload       # runs at http://localhost:8000
 ```
 
+Open `http://localhost:8000/` for the **web app** (log in, upload papers, ask questions, compare, research gaps, trends, activity log). It is a single page in `backend/static/` that calls the same API, served with a strict content-security policy; paper text is always shown as plain text.
+
 Visit `http://localhost:8000/docs` for the auto-generated FastAPI Swagger UI —
-useful for testing `/upload` without a frontend yet.
+useful for testing each endpoint directly.
 
 ## 3. Frontend environment setup (Adiya, or anyone testing the UI)
 
@@ -192,6 +194,17 @@ Papers uploaded before v2 have no owner and are hidden: upload them again.
 | `GET /compare`, `GET /compare/all` | Cross-paper comparison |
 | `GET /trends`, `GET /contradictions` | Methods over time, BERTopic topics (`?topics=true`), conflicting results |
 
+### Upload a whole folder of papers
+
+```bash
+cd backend
+python -m evaluation.bulk_upload C:\path\to\papers --user yourname
+```
+
+Uploads every PDF once (duplicates are refused), waits out rate limits and
+prints what was extracted from each paper. Gap discovery needs a corpus of
+related papers (about 20-30+ on one topic); below that the API adds warnings.
+
 ### Evaluate gap discovery
 
 ```bash
@@ -223,7 +236,7 @@ patterns; they are still delimited in the prompt and checked at the output.
 
 ### Security summary
 
-- Uploads: PDF signature check, size and page limits, extraction timeout,
+- Uploads: PDF signature check, size (50 MB) and page (200) limits, extraction timeout,
   encrypted PDFs refused, safe filenames, processed in memory.
 - Accounts: PBKDF2-hashed passwords, expiring JWTs, login rate limit,
   identical errors for unknown user and wrong password.

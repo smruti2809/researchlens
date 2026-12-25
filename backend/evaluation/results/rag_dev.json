@@ -1,0 +1,615 @@
+{
+  "summary": {
+    "valid_questions": 33,
+    "invalid_questions": 0,
+    "top_k": 5,
+    "answer_mode": "extractive",
+    "hit@1": 0.788,
+    "hit@5": 0.939,
+    "mrr": 0.842,
+    "passage_hit@5": 0.727,
+    "answer_correct": 0.455,
+    "cites_right_paper": 0.909,
+    "grounded": 1.0,
+    "unanswerable": 12,
+    "refusal_rate": 0.167
+  },
+  "answerable": [
+    {
+      "id": "d01",
+      "question": "What kind of shortcut connections does ResNet use when input and output dimensions are the same?",
+      "paper": "1512.03385",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4404,
+      "answer": "The identity shortcuts (Eqn.(1)) can be directly used when the input and output are of the same dimensions (solid line shortcuts in Fig. [S1] Compared with (1) this expression has an extra term, as indeed we have an extra 1 × 1 convolution, however the nature of our networks allows us to utilize much smaller input and output dimensions. [S3] Based on the above plain network, we insert shortcut con"
+    },
+    {
+      "id": "d02",
+      "question": "How many layers does the deepest network explored on CIFAR-10 in the ResNet paper have?",
+      "paper": "1512.03385",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4479,
+      "answer": "The benefits of deep supervision have previously been shown in deeply-supervised nets (DSN; [20]), which have classifiers attached to every hidden layer, enforcing the intermediate layers to learn discriminative features. [S4] Middle: a plain network with 34 parameter layers (3.6 billion FLOPs). [S1] Right: a residual network with 34 parameter layers (3.6 billion FLOPs). [S1]"
+    },
+    {
+      "id": "d03",
+      "question": "How long does U-Net take to segment a 512x512 image on a recent GPU?",
+      "paper": "1505.04597",
+      "rank": 1,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.432,
+      "answer": "To minimize the overhead and make maximum use of the GPU memory, we favor large input tiles over a large batch size and hence reduce the batch to a single image. [S1] To minimize the overhead and make maximum use of the GPU memory, we favor large input tiles over a large batch size and hence reduce the batch to a single image. [S4] The training data is a set of 30 images (512x512 pixels) from seri"
+    },
+    {
+      "id": "d04",
+      "question": "What are the reference boxes at multiple scales and aspect ratios called in Faster R-CNN?",
+      "paper": "1506.01497",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.3766,
+      "answer": "(c) We use pyramids of reference boxes in the regression functions. pyramids of images (Figure 1, a) or pyramids of filters (Figure 1, b), we introduce novel “anchor” boxes that serve as references at multiple scales and aspect ratios. [S1] Our method classifies and regresses bounding boxes with reference to anchor boxes of multiple scales and aspect ratios. [S2] Our scheme can be thought of as a "
+    },
+    {
+      "id": "d05",
+      "question": "Which training problem do dense connections alleviate?",
+      "paper": "1608.06993",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.541,
+      "answer": "DenseNets have several compelling advantages: they alleviate the vanishing-gradient problem, strengthen feature propagation, encourage feature reuse, and substantially reduce the number of parameters. [S1] As CNNs become increasingly deep, a new research problem emerges: as information about the input or gradient passes through many layers, it can vanish and “wash out” by the time it reaches the e"
+    },
+    {
+      "id": "d06",
+      "question": "What does Mask R-CNN predict in parallel with bounding box recognition?",
+      "paper": "1703.06870",
+      "rank": 2,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.3412,
+      "answer": "The method, called Mask R-CNN, extends Faster R-CNN by adding a branch for predicting an object mask in parallel with the existing branch for bounding box recognition. [S3] Our method, called Mask R-CNN, extends Faster R-CNN [36] by adding a branch for predicting segmentation masks on each Region of Interest (RoI), in parallel with the existing branch for classification and bounding box regression"
+    },
+    {
+      "id": "d07",
+      "question": "Which lightweight detection framework is introduced alongside MobileNetV2?",
+      "paper": "1801.04381",
+      "rank": 2,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4317,
+      "answer": "We also describe efficient ways of applying these mobile models to object detection in a novel framework we call SSDLite. [S4] Object Detection We evaluate and compare the performance of MobileNetV2 and MobileNetV1 as feature extractors [33] for object detection with a modified version of the Single Shot Detector (SSD) [34] on COCO dataset [2]. [S2] The intermediate expansion layer uses lightweigh"
+    },
+    {
+      "id": "d08",
+      "question": "How fast does YOLOv3 run on a 320x320 input?",
+      "paper": "1804.02767",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4381,
+      "answer": "Remarkably, Mixer-H/14 runs 2.5 times faster than ViT-H/14 and almost twice as fast as BiT. [S2] At 320 × 320 YOLOv3 runs in 22 ms at 28.2 mAP, as accurate as SSD but three times faster. [S1] When we look at the old .5 IOU mAP detection metric YOLOv3 is quite good. [S1]"
+    },
+    {
+      "id": "d09",
+      "question": "How much smaller is EfficientNet-B7 than the best existing ConvNet?",
+      "paper": "1905.11946",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.2119,
+      "answer": "In particular, our EfficientNet-B7 achieves state-of-the-art 84.3% top-1 accuracy on ImageNet, while being 8.4x smaller and 6.1x faster on inference than the best existing ConvNet. [S4] In particular, EfficientNet-B7 achieves new state-of-the-art 84.3% top-1 accuracy but being 8.4x smaller and 6.1x faster than GPipe. [S4] Unlike regular ConvNet designs that mostly focus on finding the best layer a"
+    },
+    {
+      "id": "d10",
+      "question": "How is the key encoder updated in MoCo?",
+      "paper": "1911.05722",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.5373,
+      "answer": "In experiments, a relatively large momentum (e.g., m = 0.999, our default) works much better than a smaller value (e.g., m = 0.9), suggesting that a slowly evolving key encoder is a core to making use of a queue. [S1] For the key encoder fk, we shuffle the sample order in the current mini-batch before distributing it among GPUs (and shuffle back after encoding); the sample order of the mini-batch "
+    },
+    {
+      "id": "d11",
+      "question": "Which normalization does Big Transfer use instead of batch normalization?",
+      "paper": "1912.11370",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4228,
+      "answer": "We Big Transfer (BiT): General Visual Representation Learning show that we can attain even better performance with ResNet using JFT-300M with appropriate adjustments presented in Section 2. [S1] Many known algorithms for training with large batch sizes use Batch Normalization (BN) [21] as a component [12] or even highlight it as the key instrument required for large batch training [9]. [S1] The tr"
+    },
+    {
+      "id": "d12",
+      "question": "What does SimCLR place between the representation and the contrastive loss?",
+      "paper": "2002.05709",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4768,
+      "answer": "We conjecture that the importance of using the representation before the nonlinear projection is due to loss of information induced by the contrastive loss. [S4] With similarity measured by dot product, a form of a contrastive loss function, called InfoNCE [46], is considered in this paper: Lq = −log exp(q·k+/τ) PK i=0 exp(q·ki/τ) (1) where τ is a temperature hyper-parameter per [61]. [S3] Contras"
+    },
+    {
+      "id": "d13",
+      "question": "What overall architecture does DETR use to predict the set of objects?",
+      "paper": "2005.12872",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4263,
+      "answer": "Since we predict a fixed-size set of N bounding boxes, where N is usually much larger than the actual number of objects of interest in an image, an additional special class label ∅is used to represent that no object is detected within a slot. [S1] This modification increases the resolution by a factor of two, thus improving performance for small objects, at the cost of a 16x higher cost in the sel"
+    },
+    {
+      "id": "d14",
+      "question": "What does Deformable DETR attend to around a reference point?",
+      "paper": "2010.04159",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4811,
+      "answer": "To mitigate these issues, we proposed Deformable DETR, whose attention modules only attend to a small set of key sampling points around a reference. [S3] A.3 BOUNDING BOX PREDICTION IN DEFORMABLE DETR Since the multi-scale deformable attention module extracts image features around the reference point, we design the detection head to predict the bounding box as relative offsets wrt. the reference p"
+    },
+    {
+      "id": "d15",
+      "question": "Which dataset with about 21 thousand classes is used to pre-train ViT?",
+      "paper": "2010.11929",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.435,
+      "answer": "First, we pre-train ViT models on datasets of increasing size: ImageNet, ImageNet-21k, and JFT- 300M. [S1] Finally, the ViT-L/16 model pre-trained on the public ImageNet-21k dataset performs well on most datasets too, while taking fewer resources to pre-train: it could be trained using a standard cloud TPUv3 with 8 cores in approximately 30 days. [S1] BiT-M is trained on the full ImageNet-21k data"
+    },
+    {
+      "id": "d16",
+      "question": "What ImageNet top-1 accuracy does DeiT reach without external data?",
+      "paper": "2012.12877",
+      "rank": 5,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.3717,
+      "answer": "DeiT and of several state-of-the-art convnets, for models trained with no external data. [S5] ImageNet validation top-1 accuracy vs. total pre-training compute (left) and throughput (right) of ViT, BiT, and Mixer models at various scales. [S1] When trained from scratch on ImageNet, Mixer-B/16 achieves a reasonable top-1 accuracy of 76.44%. [S1]"
+    },
+    {
+      "id": "d17",
+      "question": "By how much does T2T-ViT reduce the parameters and MACs of vanilla ViT?",
+      "paper": "2101.11986",
+      "rank": 1,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.3872,
+      "answer": "Our T2T-ViT is much smaller than ViT in number of parameters and MACs, yet giving higher performance. [S4] So the Ghost operation can further reduce the parameters and MACs of T2T-ViT with smaller performance degradation than ResNet. [S2] Dense connection hurts performance of both ViT and T2T-ViT: Compared with the ResNet50, DenseNet201 has smaller parameters and comparable MACs, while it has high"
+    },
+    {
+      "id": "d18",
+      "question": "What does TransUNet's Transformer encode as its input sequence?",
+      "paper": "2102.04306",
+      "rank": 1,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4331,
+      "answer": "It can be seen that: 1) pure CNN-based methods U-Net and AttnUNet are more likely to over-segment or under-segment the organs (e.g., in the second row, the spleen is over-segmented by AttnUNet while under-segmented by UNet), which shows that Transformer-based models, e.g., our TransUNet or R50-ViT-CUP have stronger power to encode global contexts and distinguish the semantics. [S1] Swin-Unet: Unet"
+    },
+    {
+      "id": "d19",
+      "question": "What does the abbreviation PVT stand for?",
+      "paper": "2102.12122",
+      "rank": 1,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.648,
+      "answer": "We build a pure Transformer detector by combining PVT and Trans2Seg [72]. [S1] When using fine-grained image patches (e.g., 4×4 pixels per patch) as input like our PVT, ViT will exhaust the GPU memory (32G). [S1] Under similar parameter nubmer and GFLOPs, our PVT outperform the CNN backbone w/ Non-Local (ResNet50+GC r4) by 1.6 APm (37.8 vs. [S1]"
+    },
+    {
+      "id": "d20",
+      "question": "As what kind of prediction problem does UNETR reformulate 3D medical image segmentation?",
+      "paper": "2103.10504",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4183,
+      "answer": "In particular, we reformulate the task of 3D segmentation as a 1D sequence-to-sequence prediction problem and use a transformer as the encoder to learn contextual information from the embedded input patches. [S3] In this work, we propose to leverage the power of transformers for volumetric medical image segmentation and introduce a novel architecture dubbed as UNEt TRansformers (UNETR). [S3] Relat"
+    },
+    {
+      "id": "d21",
+      "question": "How does Swin Transformer's computational complexity grow with image size?",
+      "paper": "2103.14030",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4413,
+      "answer": "Accuracy of Swin Transformer using different methods for self-attention computation on three benchmarks. sentation and has linear computational complexity with respect to input image size. [S3] Image classification with different input size Table 8 lists the performance of Swin Transformers with different input image sizes from 2242 to 3842. [S1] Swin Transformers with different input image size o"
+    },
+    {
+      "id": "d22",
+      "question": "Which component that ViT needs can CvT safely remove?",
+      "paper": "2103.15808",
+      "rank": null,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": false,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.5717,
+      "answer": "After that, methods such as Swin [9], CvT [58], CoaT [59], LeViT [60] and Twins [10] enhance the local continuity of features and remove fixed size position embedding to improve the performance of Transformers in dense prediction tasks. [S2] SE block improves both ViT and T2T-ViT: From red rows in Tab. [S1] The SE module can improve performance on both CNN and ViT, which means applying attention t"
+    },
+    {
+      "id": "d23",
+      "question": "What ImageNet top-1 accuracy does CaiT reach without external data?",
+      "paper": "2103.17239",
+      "rank": 3,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": false,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4256,
+      "answer": "ImageNet validation top-1 accuracy vs. total pre-training compute (left) and throughput (right) of ViT, BiT, and Mixer models at various scales. [S1] When trained from scratch on ImageNet, Mixer-B/16 achieves a reasonable top-1 accuracy of 76.44%. [S1] on original ImageNet (Table 3) and only run inference on the different validation sets, without any specialized fine-tuning. [S5]"
+    },
+    {
+      "id": "d24",
+      "question": "How many times faster than EfficientNet on CPU is LeViT at 80% ImageNet accuracy?",
+      "paper": "2104.01136",
+      "rank": null,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": false,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.3273,
+      "answer": "Discussion To disentangle the contribution of our proposed scaling method from the EfficientNet architecture, Figure 8 compares the ImageNet performance of different scaling meth- FLOPS (Billions) ImageNet Top-1 Accuracy(%) scale by width scale by depth scale by resolution compound scaling Figure 8. [S5] ImageNet Accuracy – Similar to Figure 1 except it compares FLOPS rather than model size. [S2] "
+    },
+    {
+      "id": "d25",
+      "question": "What does the name DINO refer to?",
+      "paper": "2104.14294",
+      "rank": 1,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.6911,
+      "answer": "We also refer the reader to Appendix for additional studies. [S4] potpie burrito red wine espresso cup eggnog alp bubble cliff coral reef geyser lakeside promontory sandbar seashore valley volcano ballplayer groom scuba diver rapeseed daisy yellow ladys slipper corn acorn hip buckeye coral fungus agaric gyromitra stinkhorn earthstar hen-of-the-woods bolete ear toilet tissue Figure 11: t-SNE visual"
+    },
+    {
+      "id": "d26",
+      "question": "What is MLP-Mixer based exclusively on?",
+      "paper": "2105.01601",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.5181,
+      "answer": "We present MLP-Mixer, an architecture based exclusively on multi-layer perceptrons (MLPs). [S2] While Convolutional Neural Networks (CNNs) have been the de-facto standard for computer vision, recently Vision Transformers [14] (ViT), an alternative based on self-attention layers, attained state-of-the-art performance. [S2] Instead, Mixer’s architecture is based entirely on multi-layer perceptrons ("
+    },
+    {
+      "id": "d27",
+      "question": "Which application area is Swin-Unet designed for?",
+      "paper": "2105.05537",
+      "rank": 4,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.6861,
+      "answer": "Effect of up-sampling: Corresponding to the patch merging layer in the encoder, we specially designed a patch expanding layer in the decoder to perform up-sampling and feature dimension increase. [S5] Swin-Unet: Unet-like Pure Transformer for Medical Image Segmentation Patch merging layer : The input patches are divided into 4 parts and concatenated together by the patch merging layer. [S4] 4.2 Im"
+    },
+    {
+      "id": "d28",
+      "question": "What kind of features does SegFormer's hierarchical encoder output?",
+      "paper": "2105.15203",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.5469,
+      "answer": "In addition, the hierarchical part enables the encoder to generate both high-resolution fine features and low-resolution coarse features, this is in contrast to ViT that can only produce single low-resolution feature maps with fixed resolutions. [S4] The key novelties of our approach are: • A novel positional-encoding-free and hierarchical Transformer encoder. • A lightweight All-MLP decoder desig"
+    },
+    {
+      "id": "d29",
+      "question": "Which type of convolution does CoAtNet unify with self-attention?",
+      "paper": "2106.04803",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": true,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.3359,
+      "answer": "To effectively combine the strengths from both architectures, we present CoAtNets (pronounced “coat” nets), a family of hybrid models built from two key insights: (1) depthwise Convolution and self-Attention can be naturally unified via simple relative attention; (2) vertically stacking convolution layers and attention layers in a principled way is surprisingly effective in improving generalizatio"
+    },
+    {
+      "id": "d30",
+      "question": "Into what does BEiT tokenize images for pre-training?",
+      "paper": "2106.08254",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.384,
+      "answer": "In addition, we demonstrate that self-supervised BEIT can learn reasonable semantic regions via pre-training, unleashing the rich supervision signals contained in images. [S2] The probing images are taken from the MS COCO [LMB+14] corpus to avoid appearing in the pre-training data. [S1] Pre-training vision Transformers has received significant attention recently due to the data-hungry issue. iGPT "
+    },
+    {
+      "id": "d31",
+      "question": "By how much does MobileViT outperform MobileNetv3 on ImageNet?",
+      "paper": "2110.02178",
+      "rank": 1,
+      "passage_hit": true,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.3395,
+      "answer": "MobileViT Top 1 accuracy (ImageNet) mAP (MS COCO) 5.1 M 4.3 M 4.9 M 4.9 M 4.5 M 2.7M 5.7 M Better : 1.8% Smaller : 1.8 × Backbones Mobilenetv1 MobileNetv2 MobileNetv3 MNASNet MixNet MobileViT (Ours) Figure 2: MobileViT shows better task-level generalization properties as compared to light-weight CNN models. [S4] For instance, for a model size of about 2.5 million parameters (Figure 6b), MobileViT "
+    },
+    {
+      "id": "d32",
+      "question": "On which patches does the MAE encoder operate?",
+      "paper": "2111.06377",
+      "rank": 1,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4887,
+      "answer": "By removing the mask token from the encoder, we constrain the encoder to always see real patches and thus improve accuracy. [S1] This process produces a small subset of tokens for the encoder and is equivalent to sampling patches without replacement. [S4] An important design of our MAE is to skip the mask token [M] in the encoder and apply it later in the lightweight decoder. [S1]"
+    },
+    {
+      "id": "d33",
+      "question": "What network do the ConvNeXt authors gradually modernize?",
+      "paper": "2201.03545",
+      "rank": 1,
+      "passage_hit": false,
+      "correct": false,
+      "cites_right_paper": true,
+      "grounded": true,
+      "mode": "extractive",
+      "top_distance": 0.4937,
+      "answer": "Figure 2(a) illustrate a representative ConvNet, where the spatial dimension is gradually shrunk but the channel dimension is expanded over layers, for example, from initial input shape ⟨224, 224, 3⟩to final output shape ⟨7, 7, 512⟩. [S3] while our ConvNeXt model itself is not completely new — many design choices have all been examined separately over the last decade, but not collectively. [S1] Al"
+    }
+  ],
+  "unanswerable": [
+    {
+      "id": "du01",
+      "question": "What batch size was used to pre-train BERT-Large?",
+      "refused": false,
+      "top_distance": 0.6365,
+      "answer": "We tested large batch training using 128 accelerator chips and a batch size of 4096. [S1] On the other hand, BatchNorm and LayerNorm have almost the same performance, while BatchNorm is 10 - 20% faster on TPU depending on the per-core batch size. [S2] Specialized Representations Rather than pre-trai"
+    },
+    {
+      "id": "du02",
+      "question": "How many layers does GPT-2 have?",
+      "refused": false,
+      "top_distance": 0.5985,
+      "answer": "The two lite TiT-ViT have no special designs or tricks like efficient convolution [26] and simply reduce the layer depth, hidden dimension, and MLP ratio. [S1] ResNet For fair comparisons, we set up three T2T-ViT models that have similar model size and MACs with ResNet50, ResNet101 and ResNet152. [S"
+    },
+    {
+      "id": "du03",
+      "question": "Which optimizer does AlphaGo Zero use for self-play training?",
+      "refused": false,
+      "top_distance": 0.5797,
+      "answer": "The learning rate of the AdamW optimizer [44] is set to 0.001 and associated with a cosine training schedule, 5 epochs of warmup and a weight decay of 0.05. [S3] Methods ViT-B [15] DeiT-B Epochs Batch size Optimizer AdamW AdamW learning rate 0.003 0.0005 × batchsize Learning rate decay cosine cosine"
+    },
+    {
+      "id": "du04",
+      "question": "What word error rate does wav2vec 2.0 reach on LibriSpeech?",
+      "refused": false,
+      "top_distance": 0.6402,
+      "answer": "Specifically, we train all of our models for 30 epochs using a batch size of 256 with stochastic gradient descent, 0.08 initial learning rate, 0.9 momentum and 10−4 weight decay. [S3] We decrease the initial learning rate by a factor of 10 at epochs number 16 and 22. [S3] The first word always repre"
+    },
+    {
+      "id": "du05",
+      "question": "Which tokenizer does T5 use?",
+      "refused": false,
+      "top_distance": 0.6154,
+      "answer": "to [RPG+21] for more training details of the image tokenizer. [S3] In our work, we directly use the publicly available2 image tokenizer described in [RPG+21]. [S3] We also compare it with a re-implemented tokenizer in Appendix C. [S3]"
+    },
+    {
+      "id": "du06",
+      "question": "How is the text encoder of Stable Diffusion trained?",
+      "refused": false,
+      "top_distance": 0.5529,
+      "answer": "We directly borrow the image tokenizer trained by [RPG+21]. [S5] They became a staple in speech recognition too [45, 36], being it in encoder and sequence criterion or encoder-decoder seq2seq [60] conformations, and hold the state of the art to this day [73, 77] with models 36 blocks deep. [S1] We h"
+    },
+    {
+      "id": "du07",
+      "question": "What is the capital of Australia?",
+      "refused": true,
+      "top_distance": 0.8419,
+      "answer": "The uploaded papers do not answer this question."
+    },
+    {
+      "id": "du08",
+      "question": "Which vaccine trials reported 95% efficacy?",
+      "refused": false,
+      "top_distance": 0.7864,
+      "answer": "Error rates (%) of single-model results on the ImageNet validation set (except † reported on the test set). method top-5 err. [S2] The top-5 error is on the test set of ImageNet and reported by the test server. [S2] Shifted windows Ablations of the shifted window approach on the three tasks are repo"
+    },
+    {
+      "id": "du09",
+      "question": "Which sorting algorithm has the best worst-case time complexity?",
+      "refused": false,
+      "top_distance": 0.709,
+      "answer": "Our CvT-W24 model is able to obtain the best performance across all the downstream tasks considered, even when compared to the large BiT-R152x4 [18] model, which has more than 3× the number of parameters as CvT-W24. [S5] Note that the speedup can be >4× for a masking ratio of 75%, partially because "
+    },
+    {
+      "id": "du10",
+      "question": "How many parameters does PaLM have?",
+      "refused": false,
+      "top_distance": 0.6819,
+      "answer": "Further, SSDLite with MobileViT outperforms standard SSD-300 with heavy-weight backbones while learning significantly fewer parameters (Table 1b). [S1] Also, MobileViT gives competitive performance to model with ResNet-101 while requiring 9× fewer parameters; suggesting MobileViT is a powerful backb"
+    },
+    {
+      "id": "du11",
+      "question": "What training objective does word2vec use?",
+      "refused": false,
+      "top_distance": 0.6163,
+      "answer": "Table 2 shows the objective function as well as the gradient to the input of the loss function. [S4] Looking at the gradient, we observe 1) l2 normalization (i.e. cosine similarity) along with temperature effectively weights different examples, and an appropriate temperature can help the model learn"
+    },
+    {
+      "id": "du12",
+      "question": "What causes inflation in an economy?",
+      "refused": true,
+      "top_distance": 0.8716,
+      "answer": "The uploaded papers do not answer this question."
+    }
+  ],
+  "invalid": [],
+  "sweep": [
+    {
+      "cutoff": 0.212,
+      "refuses_out_of_corpus": 1.0,
+      "wrongly_refuses_answerable": 0.97,
+      "answer_correct": 0.03
+    },
+    {
+      "cutoff": 0.267,
+      "refuses_out_of_corpus": 1.0,
+      "wrongly_refuses_answerable": 0.97,
+      "answer_correct": 0.03
+    },
+    {
+      "cutoff": 0.322,
+      "refuses_out_of_corpus": 1.0,
+      "wrongly_refuses_answerable": 0.97,
+      "answer_correct": 0.03
+    },
+    {
+      "cutoff": 0.377,
+      "refuses_out_of_corpus": 1.0,
+      "wrongly_refuses_answerable": 0.788,
+      "answer_correct": 0.121
+    },
+    {
+      "cutoff": 0.432,
+      "refuses_out_of_corpus": 1.0,
+      "wrongly_refuses_answerable": 0.545,
+      "answer_correct": 0.182
+    },
+    {
+      "cutoff": 0.487,
+      "refuses_out_of_corpus": 1.0,
+      "wrongly_refuses_answerable": 0.303,
+      "answer_correct": 0.333
+    },
+    {
+      "cutoff": 0.542,
+      "refuses_out_of_corpus": 1.0,
+      "wrongly_refuses_answerable": 0.152,
+      "answer_correct": 0.424
+    },
+    {
+      "cutoff": 0.597,
+      "refuses_out_of_corpus": 0.833,
+      "wrongly_refuses_answerable": 0.091,
+      "answer_correct": 0.424
+    },
+    {
+      "cutoff": 0.652,
+      "refuses_out_of_corpus": 0.417,
+      "wrongly_refuses_answerable": 0.061,
+      "answer_correct": 0.424
+    },
+    {
+      "cutoff": 0.707,
+      "refuses_out_of_corpus": 0.333,
+      "wrongly_refuses_answerable": 0.0,
+      "answer_correct": 0.455
+    },
+    {
+      "cutoff": 0.762,
+      "refuses_out_of_corpus": 0.25,
+      "wrongly_refuses_answerable": 0.0,
+      "answer_correct": 0.455
+    },
+    {
+      "cutoff": 0.817,
+      "refuses_out_of_corpus": 0.167,
+      "wrongly_refuses_answerable": 0.0,
+      "answer_correct": 0.455
+    },
+    {
+      "cutoff": 0.872,
+      "refuses_out_of_corpus": 0.0,
+      "wrongly_refuses_answerable": 0.0,
+      "answer_correct": 0.455
+    }
+  ]
+}

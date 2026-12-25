@@ -61,11 +61,11 @@ def chroma_dir() -> Path:
 # --- Upload limits -------------------------------------------------------
 
 def max_upload_bytes() -> int:
-    return _int("MAX_UPLOAD_MB", 20) * 1024 * 1024
+    return _int("MAX_UPLOAD_MB", 50) * 1024 * 1024
 
 
 def max_pdf_pages() -> int:
-    return _int("MAX_PDF_PAGES", 100)
+    return _int("MAX_PDF_PAGES", 200)
 
 
 def extraction_timeout_seconds() -> float:
@@ -92,7 +92,7 @@ def jwt_expire_minutes() -> int:
 
 DEFAULT_RATE_LIMITS = {
     "login": "10/300",
-    "upload": "10/60",
+    "upload": "60/60",
     "query": "20/60",
     "search": "30/60",
     "analysis": "30/60",
@@ -116,3 +116,22 @@ def llm_api_key() -> str | None:
 
 def llm_model() -> str:
     return os.getenv("LLM_MODEL", "claude-sonnet-4-6")
+
+
+# Chosen on the practice question set (evaluation/qa_dev.json, --sweep):
+# at 0.54 all 12 out-of-corpus questions were refused and 15% of answerable
+# ones, with answer accuracy 42% vs 46% without a cut-off.
+DEFAULT_MAX_ANSWER_DISTANCE = 0.54
+
+
+def max_answer_distance() -> float | None:
+    """RELEVANCE_MAX_DISTANCE: if even the best retrieved passage is further
+    than this (cosine distance), /query answers that the papers do not cover
+    the question. Default 0.54; set it to "off" to never refuse on distance."""
+    raw = (os.getenv("RELEVANCE_MAX_DISTANCE") or "").strip().lower()
+    if raw in {"off", "none", "0"}:
+        return None
+    try:
+        return float(raw) if raw else DEFAULT_MAX_ANSWER_DISTANCE
+    except ValueError:
+        return DEFAULT_MAX_ANSWER_DISTANCE

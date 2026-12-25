@@ -21,10 +21,12 @@ Labels file:  {"gaps": [["concept A", "concept B"], ...]}       (manually labell
 from __future__ import annotations
 
 import argparse
+import csv
 import json
 from pathlib import Path
 
 from services import gap_discovery as gd
+from evaluation.export_labelling_sheet import load_records
 from services import vocab
 
 HERE = Path(__file__).resolve().parent
@@ -45,6 +47,19 @@ def pair(a: str, b: str) -> frozenset:
 def raw_pair(a: str, b: str) -> frozenset:
     """Exact lower-case strings: the baseline has no alias knowledge."""
     return frozenset({a.strip().lower(), b.strip().lower()})
+
+
+def listed_pairs(candidates: list[dict]) -> list[frozenset]:
+    """Every pair the output claims, in rank order. A grouped gap lists its
+    merged partners under also_with; those are claims too, so they are scored
+    (right after their group's leader) exactly as before grouping."""
+    out = []
+    for g in candidates:
+        a, b = g["concept_a"]["name"], g["concept_b"]["name"]
+        out.append(pair(a, b))
+        for other in g.get("also_with", []):
+            out.append(pair(other["paired_with"], other["name"]))
+    return out
 
 
 def scores(predicted: list[frozenset], gold: set[frozenset], k: int) -> dict:
@@ -69,7 +84,7 @@ def _no_alias_mapping(records):
     return mapping
 
 
-def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None) -> dict:
+def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None, min_novelty: float = 0.2) -> dict:
     gold = {pair(a, b) for a, b in gold_pairs}
     gold_raw = {raw_pair(a, b) for a, b in gold_pairs}
     results = {}
@@ -78,7 +93,7 @@ def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None)
     flagged = gd.frequency_baseline(records, threshold=1)
     results["1_baseline"] = scores([raw_pair(g["method"], g["dataset"]) for g in flagged], gold_raw, k)
 
-    config = gd.GapConfig(top_k=1000)
+    config = gd.GapConfig(top_k=1000, min_novelty=min_novelty)
 
     # 2. Graph + thresholds without normalisation or evidence (rank by novelty only).
     mapping = _no_alias_mapping(records)
@@ -91,38 +106,80 @@ def run(records: list[dict], gold_pairs: list[list[str]], k: int, embed_fn=None)
     )
 
     # 3. + normalisation (novelty-only ranking).
-    no_evidence = gd.GapConfig(top_k=1000, weights=(1.0, 0.0, 0.0, 0.0))
+    no_evidence = gd.GapConfig(top_k=1000, weights=(1.0, 0.0, 0.0, 0.0), min_novelty=min_novelty)
     out = gd.find_gaps(records, no_evidence, embed_fn)
-    results["3_graph+norm"] = scores(
-        [pair(g["concept_a"]["name"], g["concept_b"]["name"]) for g in out["candidates"]], gold, k
-    )
+    results["3_graph+norm"] = scores(listed_pairs(out["candidates"]), gold, k)
 
     # 4. Full method.
     out = gd.find_gaps(records, config, embed_fn)
-    results["4_full"] = scores(
-        [pair(g["concept_a"]["name"], g["concept_b"]["name"]) for g in out["candidates"]], gold, k
-    )
+    results["4_full"] = scores(listed_pairs(out["candidates"]), gold, k)
     results["_parameters"] = out["parameters"]
     return results
+
+
+def load_labels(path: Path) -> list[list[str]]:
+    """JSON {"gaps": [[a, b], ...]} or a labelling CSV. In a CSV only rows
+    marked agreed = yes count when that column is filled in anywhere."""
+    if path.suffix.lower() != ".csv":
+        return json.loads(path.read_text(encoding="utf-8"))["gaps"]
+    with path.open(newline="", encoding="utf-8-sig") as fh:
+        rows = [r for r in csv.DictReader(fh) if (r.get("concept_a") or "").strip() and (r.get("concept_b") or "").strip()]
+    rows = [r for r in rows if not (r.get("reason") or "").startswith("EXAMPLE ROW")]
+    if any((r.get("agreed") or "").strip() for r in rows):
+        rows = [r for r in rows if (r.get("agreed") or "").strip().lower() in {"yes", "y", "true", "1"}]
+    return [[r["concept_a"].strip(), r["concept_b"].strip()] for r in rows]
+
+
+def print_agreement(paths: list[str]) -> None:
+    """Pairwise overlap between labellers (Jaccard). Low agreement means the
+    gap definition needs discussing before the labels are merged."""
+    sets = {Path(p).stem: {pair(a, b) for a, b in load_labels(Path(p))} for p in paths}
+    names = list(sets)
+    empty = [n for n in names if not sets[n]]
+    if empty:
+        print(f"Not labelled yet: {', '.join(empty)}. Open each labels_<name>.csv in Excel, delete the "
+              "example row, add one row per gap, save as CSV, then run this again.")
+        return
+    for name in names:
+        print(f"{name}: {len(sets[name])} gaps")
+    for i, x in enumerate(names):
+        for y in names[i + 1:]:
+            both, either = sets[x] & sets[y], sets[x] | sets[y]
+            j = len(both) / len(either) if either else 0.0
+            print(f"{x} vs {y}: {len(both)} in common, Jaccard = {j:.2f}")
 
 
 def main() -> None:
     parser = argparse.ArgumentParser(description=__doc__, formatter_class=argparse.RawDescriptionHelpFormatter)
     parser.add_argument("--records", default=HERE / "sample_records.json")
     parser.add_argument("--labels", default=HERE / "sample_labels.json")
+    parser.add_argument("--owner", help="owner_id, when several accounts uploaded papers")
+    parser.add_argument("--agreement", nargs="+", metavar="LABELS_CSV",
+                        help="Only report how far labellers agree (two or more labels_<name>.csv).")
     parser.add_argument("--k", type=int, default=5)
     parser.add_argument("--semantic", action="store_true", help="Use Sentence Transformers embeddings.")
+    parser.add_argument("--min-novelty", type=float, default=0.2,
+                        help="Novelty filter (default 0.2). Tiny or synthetic corpora may need 0.")
     args = parser.parse_args()
 
-    records = json.loads(Path(args.records).read_text())["records"]
-    labels = json.loads(Path(args.labels).read_text())["gaps"]
+    if args.agreement:
+        print_agreement(args.agreement)
+        return
+    if not Path(args.labels).exists():
+        raise SystemExit(f"{args.labels} does not exist yet. Make it after the labelling meeting: copy the "
+                         "rows from every labels_<name>.csv into it and write yes in 'agreed' for the gaps "
+                         "the team accepts.")
+    records = load_records(Path(args.records), args.owner)
+    labels = load_labels(Path(args.labels))
+    if not labels:
+        raise SystemExit(f"{args.labels} has no agreed gaps yet (write yes in the 'agreed' column).")
     embed_fn = None
     if args.semantic:
         from services.embeddings import embed_texts
 
         embed_fn = embed_texts
 
-    results = run(records, labels, args.k, embed_fn)
+    results = run(records, labels, args.k, embed_fn, args.min_novelty)
     params = results.pop("_parameters")
     print(f"Papers: {len(records)}   Reference gaps: {len(labels)}   "
           f"alpha={params['alpha']} beta={params['beta']}   semantic={params['semantic_matching']}\n")
@@ -131,6 +188,10 @@ def main() -> None:
     print("-" * len(header))
     for name, s in results.items():
         print(f"{name:<15}{s['predicted']:>10}{s['correct']:>9}{s['precision']:>11}{s['recall']:>8}{s['f1']:>7}{s[f'precision@{args.k}']:>7}")
+    if any(s["predicted"] == 0 for s in results.values()):
+        print("\nNote: a variant predicted no gaps. On a small corpus no pair is rarer than chance, so the "
+              "novelty filter removes everything. Use a real corpus (20+ papers), or --min-novelty 0 to "
+              "see the ranking without the filter.")
 
 
 if __name__ == "__main__":

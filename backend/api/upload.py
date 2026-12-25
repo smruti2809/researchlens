@@ -19,6 +19,7 @@ The PDF is processed in memory and never written to disk.
 from __future__ import annotations
 
 import asyncio
+import hashlib
 from uuid import uuid4
 
 import fitz  # PyMuPDF
@@ -65,6 +66,18 @@ async def upload_paper(file: UploadFile, user: dict = Depends(get_current_user))
         audit.log_event("upload", user_id=user_id, status=f"rejected_{exc.reason}")
         raise HTTPException(status_code=exc.status_code, detail=exc.detail)
 
+    # Same PDF uploaded twice would count as two papers and distort gap
+    # discovery, so refuse it and point to the existing copy.
+    content_hash = hashlib.sha256(data).hexdigest()
+    existing = paper_store.find_by_hash(content_hash, user_id)
+    if existing:
+        audit.log_event("upload", user_id=user_id, paper_id=existing["paper_id"], status="rejected_duplicate")
+        raise HTTPException(
+            status_code=409,
+            detail=f"You already uploaded this PDF as paper {existing['paper_id']}. "
+                   f"Delete that one first if you want to re-process it.",
+        )
+
     paper_id = str(uuid4())
 
     # 2. Extract text, with a timeout so a malformed PDF cannot hang the server.
@@ -95,7 +108,7 @@ async def upload_paper(file: UploadFile, user: dict = Depends(get_current_user))
 
     # 4. Structured extraction v2 (lists + evidence + year).
     context = chunking.get_boundary_chunks_text(chunks, n_start=4, n_end=3)
-    fields = await asyncio.to_thread(structured_extraction.extract_fields, context, clean_text)
+    fields = await asyncio.to_thread(structured_extraction.extract_fields, context, clean_text, filename)
 
     # 5. Embed and index, tagged with the owner.
     try:
@@ -111,7 +124,7 @@ async def upload_paper(file: UploadFile, user: dict = Depends(get_current_user))
     vector_store.index_chunks(chunks, chunk_embeddings, owner_id=user_id)
 
     # 6. Store the record, tagged with the owner.
-    paper_store.save_paper(paper_id, filename=filename, fields=fields, owner_id=user_id)
+    paper_store.save_paper(paper_id, filename=filename, fields=fields, owner_id=user_id, content_hash=content_hash)
     audit.log_event(
         "upload", user_id=user_id, paper_id=paper_id,
         pages=page_count, chunks=len(chunks), size_bytes=len(data),
@@ -139,6 +152,21 @@ async def upload_paper(file: UploadFile, user: dict = Depends(get_current_user))
 async def list_papers(user: dict = Depends(get_current_user)):
     """List the logged-in user's papers."""
     return paper_store.list_papers(user["user_id"])
+
+
+@router.delete("/papers/duplicates")
+async def delete_duplicates(user: dict = Depends(get_current_user)):
+    """Remove duplicate uploads of the same paper, keeping the newest copy.
+    Duplicates make co-occurrence counts (and so gap discovery) wrong."""
+    user_id = user["user_id"]
+    removed = []
+    for group in paper_store.duplicate_groups(user_id):
+        for paper in group[1:]:
+            vector_store.delete_paper(paper["paper_id"], owner_id=user_id)
+            paper_store.delete_paper(paper["paper_id"], owner_id=user_id)
+            audit.log_event("delete", user_id=user_id, paper_id=paper["paper_id"], status="duplicate")
+            removed.append({"paper_id": paper["paper_id"], "filename": paper.get("filename"), "kept": group[0]["paper_id"]})
+    return {"removed": len(removed), "details": removed, "papers_left": len(paper_store.list_papers(user_id))}
 
 
 @router.get("/papers/{paper_id}")
