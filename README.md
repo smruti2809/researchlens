@@ -5,10 +5,10 @@ structured, searchable knowledge base for cross-paper comparison, gap discovery,
 and trend/contradiction analysis.
 
 **Team**
-- Smruti Desai — Data Ingestion & Structured Paper Understanding
-- Anushka Pawar — RAG Generation & Automated Gap Discovery
-- Diya Singh — Embeddings, Vector DB & Multi-Paper Comparison
-- Aditya Nirantar — Frontend, Integration & Trend/Contradiction Analysis
+- Smruti Desai — Research-gap discovery algorithm, evaluation framework & integration
+- Diya Singh — Section-aware ingestion, chunking, embeddings, ChromaDB retrieval & grounded question answering
+- Anushka Pawar — Security layer: authentication, upload checks, rate limits, activity log & prompt-injection guard
+- Aditya Nirantar — Trend analysis (BERTopic), web application & exports
 
 ## Repo layout
 
